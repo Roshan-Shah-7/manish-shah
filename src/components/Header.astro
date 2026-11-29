@@ -1,0 +1,164 @@
+---
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/experience", label: "Experience & Community" },
+  { href: "/contact", label: "Contact" },
+];
+---
+
+<header class="site-header" data-site-header>
+  <div class="container">
+    <a class="site-brand" href="/">Manish Shah</a>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Toggle navigation menu"
+    >
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="site-nav"
+      aria-label="Main navigation"
+    >
+      <ul>
+        {
+          navLinks.map((link) => {
+            const isActive = currentPath === link.href;
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  class={isActive ? "active" : undefined}
+                  aria-current={isActive ? "page" : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0.5rem;
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  .nav-toggle:hover {
+    background-color: rgba(15, 42, 67, 0.05);
+    border-color: var(--color-primary);
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-primary);
+    border-radius: 2px;
+    transition: transform 150ms ease, opacity 150ms ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav a.active {
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .nav-toggle {
+      display: none;
+    }
+
+    .site-nav,
+    .site-nav.is-open {
+      display: block;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const header = document.querySelector("[data-site-header]");
+    const toggle = header?.querySelector(".nav-toggle");
+    const nav = header?.querySelector("#primary-navigation");
+
+    const updateScrolled = () => {
+      if (!header) return;
+      header.classList.toggle("scrolled", window.scrollY > 8);
+    };
+
+    updateScrolled();
+    window.addEventListener("scroll", updateScrolled, { passive: true });
+
+    if (!toggle || !nav) return;
+
+    const closeMenu = (restoreFocus = false) => {
+      toggle.setAttribute("aria-expanded", "false");
+      nav.classList.remove("is-open");
+      if (restoreFocus) toggle.focus();
+    };
+
+    toggle.addEventListener("click", () => {
+      const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!isExpanded));
+      nav.classList.toggle("is-open", !isExpanded);
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeMenu(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggle.getAttribute("aria-expanded") === "true"
+      ) {
+        closeMenu(true);
+      }
+    });
+  })();
+</script>

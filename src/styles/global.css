@@ -1,0 +1,548 @@
+/* ==========================================================================
+   Global Stylesheet — Calm Clinical Design System
+   ========================================================================== */
+
+:root {
+  --color-primary: #0F2A43;
+  --color-accent: #2E7D6B;
+  --color-bg: #F7F5F1;
+  --color-surface: #ffffff;
+  --color-text: #263238;
+  --color-muted: rgba(38, 50, 56, 0.72);
+  --color-border: rgba(15, 42, 67, 0.12);
+  --color-shadow: rgba(15, 42, 67, 0.08);
+  --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+  --container-width: 1100px;
+  --radius: 12px;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Box Sizing
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Base Typography & Document Body
+   -------------------------------------------------------------------------- */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  margin-bottom: var(--space-2);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.2;
+  margin-bottom: var(--space-2);
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--space-1);
+}
+
+h4 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  margin-bottom: var(--space-1);
+}
+
+.eyebrow {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+p {
+  max-width: 68ch;
+  margin-bottom: var(--space-2);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+ul,
+ol {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-3);
+}
+
+li + li {
+  margin-top: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   Links & Accessible Focus States
+   -------------------------------------------------------------------------- */
+
+a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Skip Link
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-2);
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 0;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Layout Container, Sections & Hero Surface
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--space-2);
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+}
+
+.site-main {
+  flex: 1;
+}
+
+.section {
+  padding-block: var(--space-4);
+  background-color: var(--color-bg);
+}
+
+.section:nth-of-type(even) {
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--space-5);
+  }
+}
+
+.hero {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(
+      circle at 14% 20%,
+      rgba(46, 125, 107, 0.1),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 86% 18%,
+      rgba(15, 42, 67, 0.08),
+      transparent 48%
+    );
+}
+
+/* --------------------------------------------------------------------------
+   Site Header & Navigation (Sticky + Responsive)
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  transition: box-shadow 150ms ease, border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.site-header.scrolled {
+  border-bottom-color: rgba(15, 42, 67, 0.08);
+  box-shadow: 0 8px 24px var(--color-shadow);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 0.75rem;
+}
+
+.site-brand {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+  padding-block: 0.25rem;
+  transition: color 150ms ease;
+}
+
+.site-brand:hover {
+  color: var(--color-accent);
+}
+
+.site-nav {
+  width: 100%;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: var(--space-1) 0 0;
+}
+
+.site-nav li {
+  margin-top: 0;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.site-nav a:hover {
+  background-color: rgba(15, 42, 67, 0.06);
+  color: var(--color-primary);
+}
+
+.site-nav a[aria-current="page"] {
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .site-header .container {
+    flex-wrap: nowrap;
+  }
+
+  .site-nav {
+    width: auto;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+  }
+
+  .site-nav a {
+    width: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Site Footer (Dark Inverted Navy)
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  background-color: var(--color-primary);
+  color: rgba(247, 245, 241, 0.88);
+  padding-block: var(--space-4);
+  font-size: 0.9375rem;
+}
+
+.site-footer a {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.site-footer a:hover {
+  color: #9de4d3;
+  text-decoration-color: #9de4d3;
+}
+
+.site-footer :focus-visible {
+  outline-color: #9de4d3;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: 0.7rem 1.35rem;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius);
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.btn:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 42, 67, 0.14);
+}
+
+.btn:active {
+  transform: translateY(0);
+  background-color: #236153;
+  border-color: #236153;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.btn--secondary,
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-border);
+}
+
+.btn--secondary:hover,
+.btn-secondary:hover {
+  background-color: var(--color-bg);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--secondary:active,
+.btn-secondary:active {
+  background-color: rgba(15, 42, 67, 0.06);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Reusable Card Components
+   -------------------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  box-shadow: 0 2px 10px rgba(15, 42, 67, 0.05);
+  transition: transform 200ms ease, box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--color-accent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 42, 67, 0.12);
+  border-color: rgba(15, 42, 67, 0.18);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-title {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: var(--space-1);
+}
+
+.card-meta {
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-bottom: var(--space-2);
+}
+
+.card-meta:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-Reveal Motion System
+   -------------------------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn:hover,
+  .card:hover {
+    transform: none;
+  }
+}

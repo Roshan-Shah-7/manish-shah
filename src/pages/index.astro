@@ -1,0 +1,1305 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const highlights = [
+  {
+    accent: "teal",
+    category: "Community Mental Health",
+    role: "Social Worker / Mental Health Clinician",
+    organisation: "Bankstown Older Persons Mental Health, NSW Health",
+    date: "October 2026 – Present",
+    summary:
+      "Working within a multidisciplinary team to support older people experiencing mental health challenges.",
+  },
+  {
+    accent: "amber",
+    category: "Dementia and Aged Care",
+    role: "Specialised Dementia Carer",
+    organisation: "HammondCare",
+    date: "May 2025 – Present",
+    summary:
+      "Supporting older people living with dementia and cognitive impairment through person-centred care.",
+  },
+  {
+    accent: "info",
+    category: "Community Engagement and Advocacy",
+    role: "Student Program – Program Support",
+    organisation: "United Nations Association of Australia, NSW Division",
+    date: "July 2026 – Present",
+    summary:
+      "Supporting student communication, program activities and projects related to community development, research and advocacy.",
+  },
+];
+
+const practiceAreas = [
+  "Older People's Mental Health",
+  "Mental Health and Psychosocial Support",
+  "Dementia and Cognitive Health",
+  "Psychosocial Assessment and Casework",
+  "Recovery-Oriented Practice",
+  "Person-Centred and Trauma-Informed Practice",
+  "Social Inclusion and Community Development",
+  "Advocacy and Social Justice",
+  "Refugee and Migrant Support",
+  "Social Isolation and Loneliness",
+];
+
+const heroStats = [
+  { value: "6", label: "Organisations" },
+  { value: "10", label: "Practice Areas" },
+  { value: "9", label: "Qualifications & Checks" },
+];
+---
+
+<BaseLayout
+  title="Manish Shah | Social Worker | Mental Health Clinician"
+  description="Manish Shah is a Sydney-based Social Worker and Mental Health Clinician working in older people's mental health, psychosocial support, dementia care, aged care and community development."
+>
+  <div class="page-home">
+    <section class="section hero-band" aria-labelledby="hero-heading">
+      <div class="aurora-layer" aria-hidden="true">
+        <span class="aurora-blob aurora-blob--teal" data-parallax="0.6"></span>
+        <span class="aurora-blob aurora-blob--amber" data-parallax="-0.5"></span>
+      </div>
+      <div class="grain-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow" data-reveal data-reveal-delay="0">
+              Social Work &middot; Mental Health &middot; Community
+            </p>
+            <h1 id="hero-heading" data-reveal data-reveal-delay="80">
+              Manish Shah
+            </h1>
+            <p class="hero-role" data-reveal data-reveal-delay="160">
+              Social Worker | Mental Health Clinician
+            </p>
+            <p class="hero-focus" data-reveal data-reveal-delay="240">
+              Older People's Mental Health &middot; Psychosocial Practice &middot;
+              Community Development
+            </p>
+            <p class="hero-tagline" data-reveal data-reveal-delay="320">
+              Supporting People. Strengthening Communities. Promoting Wellbeing.
+            </p>
+            <p class="hero-intro" data-reveal data-reveal-delay="400">
+              I am a qualified Social Work professional based in Sydney,
+              Australia, with a passion for mental health, social inclusion and
+              improving people's wellbeing.
+            </p>
+
+            <div class="hero-actions" data-reveal data-reveal-delay="480">
+              <a class="btn btn-amber" href="/contact">Let's Connect</a>
+              <a class="btn btn-ghost-light" href="/experience">
+                View Experience
+              </a>
+            </div>
+
+            <ul
+              class="credential-chips"
+              aria-label="Key credentials"
+              data-reveal
+              data-reveal-delay="560"
+            >
+              <li>MSW (Qualifying), ACAP</li>
+              <li>AASW Current Member</li>
+              <li>NSW Health — Older Persons' Mental Health</li>
+            </ul>
+          </div>
+
+          <div
+            class="hero-visual"
+            aria-hidden="true"
+            data-reveal
+            data-reveal-delay="240"
+          >
+            <div class="emblem-stage" data-parallax="0.35">
+              <svg
+                class="listening-emblem"
+                viewBox="0 0 360 360"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="156"
+                  stroke="#7BA098"
+                  stroke-opacity="0.24"
+                  stroke-width="1.5"
+                  stroke-dasharray="6 8"
+                />
+                <path
+                  d="M72 180C72 120.353 120.353 72 180 72C239.647 72 288 120.353 288 180"
+                  stroke="#3FA98C"
+                  stroke-opacity="0.72"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M288 180C288 239.647 239.647 288 180 288C120.353 288 72 239.647 72 180"
+                  stroke="#E8A13D"
+                  stroke-opacity="0.65"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-dasharray="10 10"
+                />
+                <path
+                  d="M108 180C108 140.235 140.235 108 180 108C219.765 108 252 140.235 252 180C252 219.765 219.765 252 180 252"
+                  stroke="#7BA098"
+                  stroke-opacity="0.8"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M140 180C140 157.909 157.909 140 180 140C202.091 140 220 157.909 220 180C220 202.091 202.091 220 180 220"
+                  stroke="#3FA98C"
+                  stroke-opacity="0.9"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="24"
+                  fill="#0B1F33"
+                  stroke="#E8A13D"
+                  stroke-opacity="0.45"
+                  stroke-width="1.5"
+                />
+                <circle cx="180" cy="180" r="8" fill="#E8A13D" />
+              </svg>
+
+              <div class="floating-glass floating-glass--top">
+                Person-centred
+              </div>
+              <div class="floating-glass floating-glass--left">
+                Trauma-informed
+              </div>
+              <div class="floating-glass floating-glass--bottom">
+                Recovery-oriented
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <dl class="hero-stats" aria-label="Career overview">
+            {
+              heroStats.map((stat) => (
+                <div class="hero-stat">
+                  <dt>{stat.label}</dt>
+                  <dd>{stat.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+
+          <a
+            class="scroll-cue"
+            href="#about"
+            aria-label="Scroll to About Me section"
+          >
+            <span>Scroll</span>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 5v14m0 0-6-6m6 6 6-6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <aside class="about-sidebar" data-reveal>
+            <span class="eyebrow">01 — About</span>
+            <h2 id="about-heading">About Me</h2>
+
+            <div class="monogram-card">
+              <svg
+                class="monogram-arcs"
+                viewBox="0 0 220 220"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M30 190C30 101.634 101.634 30 190 30"
+                  stroke="#3FA98C"
+                  stroke-opacity="0.25"
+                  stroke-width="2"
+                />
+                <path
+                  d="M72 190C72 124.83 124.83 72 190 72"
+                  stroke="#E8A13D"
+                  stroke-opacity="0.3"
+                  stroke-width="2"
+                  stroke-dasharray="6 6"
+                />
+                <path
+                  d="M115 190C115 148.579 148.579 115 190 115"
+                  stroke="#7BA098"
+                  stroke-opacity="0.3"
+                  stroke-width="2"
+                />
+              </svg>
+              <p class="monogram-mark" aria-hidden="true">MS</p>
+              <p class="monogram-location">Sydney, NSW, Australia</p>
+              <p class="monogram-role">
+                Social Worker / Mental Health Clinician, NSW Health
+              </p>
+            </div>
+          </aside>
+
+          <div class="about-body" data-reveal data-reveal-delay="120">
+            <p>
+              I hold a Master of Social Work from ACAP University College,
+              Australia, and a Bachelor of Social Work from Tribhuvan University,
+              Nepal.
+            </p>
+            <p>
+              My professional journey has given me experience across older
+              people's mental health, psychosocial support, dementia care, aged
+              care, community services, advocacy and community development.
+            </p>
+            <p>
+              I currently work as a Social Worker / Mental Health Clinician with
+              Bankstown Older Persons Mental Health, NSW Health. I work
+              alongside consumers, families, carers and healthcare professionals
+              to support older people experiencing mental health challenges. My
+              work focuses on understanding individual needs, supporting recovery
+              and helping people access appropriate care and services.
+            </p>
+            <p>
+              I have also gained valuable experience through HammondCare, Jesuit
+              Refugee Service Australia, SummitCare and the United Nations
+              Association of Australia – NSW Division.
+            </p>
+            <blockquote class="about-pullquote">
+              <p>
+                I believe social work is not simply about providing services. It
+                is about listening to people, understanding their experiences,
+                recognising their strengths and ensuring they are treated with
+                dignity and respect.
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="highlights"
+      class="section highlights-section"
+      aria-labelledby="highlights-heading"
+    >
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Current Practice</span>
+          <h2 id="highlights-heading">Current Professional Highlights</h2>
+        </div>
+
+        <div class="highlights-grid">
+          {
+            highlights.map((item, idx) => (
+              <article
+                class={`card highlight-card highlight-card--${item.accent}`}
+                data-reveal
+                data-reveal-delay={String(idx * 100)}
+              >
+                <p class="highlight-category">{item.category}</p>
+                <h3 class="card-title">{item.role}</h3>
+                <p class="highlight-org">{item.organisation}</p>
+                <p class="highlight-date-wrap">
+                  <span class="date-pill">{item.date}</span>
+                </p>
+                <p class="highlight-summary">{item.summary}</p>
+              </article>
+            ))
+          }
+        </div>
+
+        <p class="highlights-link-wrap" data-reveal>
+          <a class="highlights-link" href="/experience">
+            <span>View full experience</span>
+            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="approach"
+      class="section dark-band"
+      aria-labelledby="approach-heading"
+    >
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div data-reveal>
+          <span class="eyebrow eyebrow--amber">02 — Philosophy</span>
+          <h2 id="approach-heading" class="heading-light">
+            My Approach to Social Work
+          </h2>
+        </div>
+
+        <blockquote
+          class="philosophy-quote"
+          data-reveal
+          data-reveal-delay="100"
+        >
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <p>
+            I believe every person has a story, strengths and the right to be
+            heard.
+          </p>
+        </blockquote>
+
+        <div class="philosophy-columns">
+          <p data-reveal data-reveal-delay="180">
+            For me, meaningful social work begins with listening and
+            understanding rather than making assumptions. It means recognising
+            that people are more than their diagnosis, circumstances or
+            challenges.
+          </p>
+          <p data-reveal data-reveal-delay="260">
+            I value compassion, respect, empowerment and social justice. I
+            believe people should have opportunities to make their own
+            decisions, maintain meaningful relationships and participate in
+            their communities.
+          </p>
+          <p data-reveal data-reveal-delay="340">
+            My goal is to contribute to services and communities where people
+            feel supported, respected, included and valued.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="practice"
+      class="section practice-section"
+      aria-labelledby="practice-heading"
+    >
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <span class="eyebrow">Areas of Focus</span>
+          <h2 id="practice-heading">Areas of Practice and Interest</h2>
+        </div>
+
+        <ol class="practice-grid">
+          {
+            practiceAreas.map((area, idx) => (
+              <li
+                class="practice-item"
+                data-reveal
+                data-reveal-delay={String((idx % 3) * 70)}
+              >
+                <span class="practice-index" aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span class="practice-name">{area}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section
+      id="connect"
+      class="section cta-band"
+      aria-labelledby="connect-heading"
+    >
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <div class="container cta-inner" data-reveal>
+        <div class="cta-copy">
+          <h2 id="connect-heading" class="heading-light">Let's Connect</h2>
+          <p class="cta-text">
+            I welcome opportunities to connect with social workers, mental
+            health professionals, community organisations, researchers and
+            people working towards positive social change.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-amber" href="/contact">Contact Me</a>
+          <a
+            class="btn btn-ghost-light"
+            href="mailto:shahmanish54321@gmail.com"
+          >
+            Email Me
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-home {
+    --ink: #0B1F33;
+    --navy-2: #16385C;
+    --teal: #177E68;
+    --teal-text: #126452;
+    --teal-bright: #3FA98C;
+    --amber: #E8A13D;
+    --amber-deep: #C97F1B;
+    --sage: #7BA098;
+    --ocean: #0E3A5C;
+    --vivid-blue: #3E7BFA;
+    --vivid-magenta: #C4459B;
+    --ochre: #8A5A22;
+    --mist: #EAF0EE;
+    --success: #1E7F4F;
+    --warning: #B97D10;
+    --info: #2C6E9B;
+    overflow-x: clip;
+  }
+
+  .page-home section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Hero
+     ------------------------------------------------------------------------ */
+
+  .page-home .hero-band {
+    position: relative;
+    overflow: hidden;
+    min-height: calc(100svh - 70px);
+    display: flex;
+    align-items: stretch;
+    padding-block: var(--space-4) var(--space-3);
+    background: linear-gradient(
+      140deg,
+      var(--ink) 0%,
+      var(--color-primary) 52%,
+      var(--navy-2) 100%
+    );
+    color: rgba(247, 245, 241, 0.92);
+    border-top: none;
+    border-bottom: 1px solid rgba(123, 160, 152, 0.25);
+  }
+
+  .aurora-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .aurora-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    will-change: transform;
+  }
+
+  .aurora-blob--teal {
+    width: 28rem;
+    height: 28rem;
+    top: -6rem;
+    right: -4rem;
+    background: rgba(63, 169, 140, 0.26);
+    animation: aurora-drift-a 26s ease-in-out infinite alternate;
+  }
+
+  .aurora-blob--amber {
+    width: 24rem;
+    height: 24rem;
+    bottom: -6rem;
+    left: -5rem;
+    background: rgba(232, 161, 61, 0.18);
+    animation: aurora-drift-b 26s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora-drift-a {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(-48px, 36px, 0) scale(1.08);
+    }
+  }
+
+  @keyframes aurora-drift-b {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(44px, -32px, 0) scale(1.1);
+    }
+  }
+
+  .hero-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block: auto;
+  }
+
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: var(--space-5);
+    }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: var(--space-1);
+  }
+
+  .hero-band h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1.06;
+    color: #ffffff;
+    margin-bottom: var(--space-1);
+  }
+
+  .hero-role {
+    font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+    font-weight: 600;
+    color: var(--teal-bright);
+    margin-bottom: var(--space-1);
+  }
+
+  .hero-focus {
+    color: rgba(234, 240, 238, 0.85);
+    font-size: 0.96875rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-tagline {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    color: var(--amber);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-intro {
+    color: rgba(247, 245, 241, 0.9);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .btn-amber {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    color: var(--ink);
+  }
+
+  .btn-amber:hover {
+    background-color: #f0b254;
+    border-color: #f0b254;
+    color: var(--ink);
+    box-shadow: 0 8px 22px rgba(232, 161, 61, 0.32);
+  }
+
+  .btn-amber:active {
+    background-color: #df962f;
+    border-color: #df962f;
+    color: var(--ink);
+  }
+
+  .btn-amber:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .btn-ghost-light {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-color: rgba(234, 240, 238, 0.45);
+    color: #ffffff;
+  }
+
+  .btn-ghost-light:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: #ffffff;
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(11, 31, 51, 0.25);
+  }
+
+  .btn-ghost-light:active {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  .btn-ghost-light:focus-visible {
+    outline-color: var(--amber);
+  }
+
+  .credential-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .credential-chips li {
+    margin-top: 0;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background-color: rgba(234, 240, 238, 0.08);
+    border: 1px solid rgba(123, 160, 152, 0.35);
+    color: var(--mist);
+    font-size: 0.84375rem;
+    font-weight: 500;
+  }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .emblem-stage {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .listening-emblem {
+    width: 100%;
+    height: 100%;
+    animation: emblem-spin 60s linear infinite;
+  }
+
+  @keyframes emblem-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .floating-glass {
+    position: absolute;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(11, 31, 51, 0.72);
+    border: 1px solid rgba(63, 169, 140, 0.42);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    box-shadow: 0 10px 24px rgba(11, 31, 51, 0.35);
+    white-space: nowrap;
+  }
+
+  .floating-glass--top {
+    top: 8%;
+    right: -4%;
+    border-color: rgba(232, 161, 61, 0.5);
+  }
+
+  .floating-glass--left {
+    top: 46%;
+    left: -6%;
+  }
+
+  .floating-glass--bottom {
+    bottom: 8%;
+    right: 2%;
+    border-color: rgba(123, 160, 152, 0.5);
+  }
+
+  @media (max-width: 639px) {
+    .floating-glass {
+      display: none;
+    }
+
+    .emblem-stage {
+      width: 220px;
+    }
+  }
+
+  .hero-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(123, 160, 152, 0.25);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    margin: 0;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hero-stat dt {
+    color: rgba(234, 240, 238, 0.8);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .hero-stat dd {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--amber);
+  }
+
+  .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    color: rgba(234, 240, 238, 0.88);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid rgba(123, 160, 152, 0.32);
+    transition: color 150ms ease, border-color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .scroll-cue:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+    transform: translateY(2px);
+  }
+
+  .scroll-cue:focus-visible {
+    outline-color: var(--amber);
+  }
+
+  /* ------------------------------------------------------------------------
+     2. About Me — Sticky Two-Column
+     ------------------------------------------------------------------------ */
+
+  .page-home .about-section {
+    background-color: var(--color-bg);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  @media (min-width: 960px) {
+    .about-grid {
+      grid-template-columns: 340px 1fr;
+      gap: var(--space-5);
+    }
+
+    .about-sidebar {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  .monogram-card {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, var(--ink) 0%, var(--color-primary) 100%);
+    border: 1px solid rgba(63, 169, 140, 0.35);
+    color: rgba(247, 245, 241, 0.9);
+    box-shadow: 0 12px 30px rgba(11, 31, 51, 0.14);
+  }
+
+  .monogram-arcs {
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    width: 170px;
+    height: 170px;
+    pointer-events: none;
+  }
+
+  .monogram-mark {
+    position: relative;
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--amber);
+    margin-bottom: var(--space-2);
+  }
+
+  .monogram-location {
+    position: relative;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+  }
+
+  .monogram-role {
+    position: relative;
+    font-size: 0.9375rem;
+    color: rgba(234, 240, 238, 0.84);
+  }
+
+  .about-pullquote {
+    margin: var(--space-3) 0 0;
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--amber);
+    background-color: var(--color-surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    box-shadow: 0 2px 10px rgba(15, 42, 67, 0.05);
+  }
+
+  .about-pullquote p {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-primary);
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Current Professional Highlights
+     ------------------------------------------------------------------------ */
+
+  .page-home .highlights-section {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-3);
+  }
+
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .highlights-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .page-home .highlight-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-home .highlight-card::before {
+    opacity: 1;
+    transform: scaleX(0.28);
+    transform-origin: left;
+    transition: transform 220ms ease;
+  }
+
+  .page-home .highlight-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .page-home .highlight-card--teal::before {
+    background-color: var(--teal);
+  }
+
+  .page-home .highlight-card--amber::before {
+    background-color: var(--amber);
+  }
+
+  .page-home .highlight-card--info::before {
+    background-color: var(--info);
+  }
+
+  .highlight-category {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+  }
+
+  .highlight-card--teal .highlight-category {
+    color: var(--teal-text);
+  }
+
+  .highlight-card--amber .highlight-category {
+    color: var(--ochre);
+  }
+
+  .highlight-card--info .highlight-category {
+    color: var(--info);
+  }
+
+  .highlight-org {
+    color: var(--color-text);
+    font-weight: 500;
+    margin-bottom: var(--space-1);
+  }
+
+  .highlight-date-wrap {
+    margin-bottom: var(--space-2);
+  }
+
+  .date-pill {
+    display: inline-block;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background-color: var(--mist);
+    color: var(--color-primary);
+    border: 1px solid rgba(23, 126, 104, 0.28);
+  }
+
+  .highlight-card--amber .date-pill {
+    background-color: rgba(232, 161, 61, 0.14);
+    border-color: rgba(201, 127, 27, 0.32);
+    color: var(--ink);
+  }
+
+  .highlight-card--info .date-pill {
+    background-color: rgba(44, 110, 155, 0.1);
+    border-color: rgba(44, 110, 155, 0.28);
+    color: var(--ink);
+  }
+
+  .highlight-summary {
+    margin-top: auto;
+  }
+
+  .highlights-link-wrap {
+    margin-top: var(--space-3);
+  }
+
+  .highlights-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  .link-arrow {
+    display: inline-block;
+    transition: transform 150ms ease;
+  }
+
+  .highlights-link:hover .link-arrow {
+    transform: translateX(4px);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. My Approach to Social Work — Dark Band
+     ------------------------------------------------------------------------ */
+
+  .page-home .dark-band {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      145deg,
+      var(--ink) 0%,
+      var(--color-primary) 55%,
+      var(--navy-2) 100%
+    );
+    color: rgba(234, 240, 238, 0.86);
+    border-top: 1px solid rgba(123, 160, 152, 0.2);
+    border-bottom: 1px solid rgba(123, 160, 152, 0.2);
+  }
+
+  .dark-band .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow--amber {
+    color: var(--amber);
+  }
+
+  .heading-light {
+    color: #ffffff;
+  }
+
+  .philosophy-quote {
+    position: relative;
+    margin: var(--space-2) 0 var(--space-3);
+    padding-left: var(--space-3);
+    border-left: 3px solid var(--amber);
+  }
+
+  .quote-mark {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    line-height: 0.7;
+    color: var(--amber);
+    margin-bottom: var(--space-1);
+  }
+
+  .philosophy-quote p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 2.8vw, 1.875rem);
+    line-height: 1.35;
+    color: #ffffff;
+    max-width: 42ch;
+  }
+
+  .philosophy-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .philosophy-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .philosophy-columns p {
+    color: rgba(234, 240, 238, 0.86);
+    margin-bottom: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Areas of Practice and Interest — Numbered Grid
+     ------------------------------------------------------------------------ */
+
+  .page-home .practice-section {
+    background-color: var(--color-bg);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .practice-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .practice-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .practice-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .practice-item {
+    margin-top: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color 180ms ease, transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .practice-item:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 42, 67, 0.08);
+  }
+
+  .practice-index {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--teal-text);
+    flex-shrink: 0;
+  }
+
+  .practice-name {
+    color: var(--color-primary);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Let's Connect CTA Band
+     ------------------------------------------------------------------------ */
+
+  .page-home .cta-band {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      135deg,
+      var(--ink) 0%,
+      var(--color-primary) 48%,
+      var(--teal) 100%
+    );
+    color: rgba(247, 245, 241, 0.92);
+    border-top: 1px solid rgba(123, 160, 152, 0.3);
+    border-bottom: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .cta-inner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .cta-text {
+    color: rgba(234, 240, 238, 0.9);
+    margin-bottom: 0;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-blob,
+    .listening-emblem {
+      animation: none;
+    }
+
+    .highlight-card::before,
+    .practice-item,
+    .scroll-cue,
+    .link-arrow {
+      transition: none;
+    }
+
+    .practice-item:hover,
+    .scroll-cue:hover,
+    .highlights-link:hover .link-arrow {
+      transform: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+
+    if (prefersReduced || isCoarsePointer) return;
+
+    const hero = document.querySelector(".page-home .hero-band");
+    if (!hero || hero.dataset.parallaxBound === "true") return;
+    hero.dataset.parallaxBound = "true";
+
+    const layers = Array.from(hero.querySelectorAll("[data-parallax]"));
+    if (!layers.length) return;
+
+    let rafId = null;
+    let targetX = 0;
+    let targetY = 0;
+
+    const applyParallax = () => {
+      rafId = null;
+      layers.forEach((layer) => {
+        const factor = Number.parseFloat(layer.getAttribute("data-parallax") || "0");
+        const moveX = Math.max(-10, Math.min(10, targetX * factor * 10));
+        const moveY = Math.max(-10, Math.min(10, targetY * factor * 10));
+        layer.style.translate = `${moveX.toFixed(1)}px ${moveY.toFixed(1)}px`;
+      });
+    };
+
+    hero.addEventListener(
+      "pointermove",
+      (event) => {
+        const rect = hero.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(applyParallax);
+        }
+      },
+      { passive: true }
+    );
+
+    hero.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(applyParallax);
+      }
+    });
+  })();
+</script>

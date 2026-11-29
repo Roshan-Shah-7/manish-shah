@@ -1,0 +1,604 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const email = "shahmanish54321@gmail.com";
+const phone = "+61 415 832 782";
+const telHref = "tel:+61415832782";
+const location = "Sydney, New South Wales, Australia";
+---
+
+<BaseLayout
+  title="Contact | Manish Shah"
+  description="Contact Manish Shah, Social Worker and Mental Health Clinician based in Sydney, Australia."
+>
+  <div class="page-contact">
+    <section class="section contact-hero" aria-labelledby="page-heading">
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <div class="container contact-hero-inner">
+        <span class="eyebrow eyebrow-amber" data-reveal>Get in touch</span>
+        <h1 id="page-heading" data-reveal data-reveal-delay="80">Contact</h1>
+        <p class="hero-lead" data-reveal data-reveal-delay="160">
+          I welcome opportunities to connect with social workers, mental health
+          professionals, community organisations, researchers and people working
+          towards positive social change.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="details"
+      class="section details-section"
+      aria-labelledby="details-heading"
+    >
+      <div class="container">
+        <h2 id="details-heading">Direct Contact Details</h2>
+        <div class="contact-grid">
+          <article class="card contact-card contact-card--teal" data-reveal>
+            <div class="contact-icon contact-icon--teal" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="12"
+                  cy="9.5"
+                  r="2.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <p class="contact-label">Location</p>
+            <p class="contact-value">{location}</p>
+          </article>
+
+          <article
+            class="card contact-card contact-card--amber"
+            data-reveal
+            data-reveal-delay="80"
+          >
+            <div class="contact-icon contact-icon--amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="3"
+                  y="5"
+                  width="18"
+                  height="14"
+                  rx="2.5"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <path
+                  d="m4 7 8 6 8-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">
+              <a href={`mailto:${email}`}>{email}</a>
+            </p>
+            <div class="copy-row">
+              <button
+                type="button"
+                class="btn btn-secondary copy-btn"
+                data-copy-email={email}
+              >
+                Copy
+              </button>
+              <span
+                class="sr-only"
+                aria-live="polite"
+                data-copy-status
+              ></span>
+            </div>
+          </article>
+
+          <article
+            class="card contact-card contact-card--info"
+            data-reveal
+            data-reveal-delay="160"
+          >
+            <div class="contact-icon contact-icon--info" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <p class="contact-label">Phone</p>
+            <p class="contact-value">
+              <a href={telHref}>{phone}</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="compose"
+      class="section composer-section"
+      aria-labelledby="composer-heading"
+    >
+      <div class="container">
+        <div class="card composer-card" data-reveal>
+          <span class="eyebrow">Email Composer</span>
+          <h2 id="composer-heading">Write a message</h2>
+          <p class="composer-intro">
+            For professional enquiries, collaborations or opportunities, prepare
+            a message below to open a pre-filled draft in your email client.
+          </p>
+
+          <form class="composer-form" data-mailto-form novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="sender-name">Your name</label>
+                <input
+                  id="sender-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="sender-org">
+                  Organisation <span class="optional-tag">(optional)</span>
+                </label>
+                <input
+                  id="sender-org"
+                  name="organisation"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Organisation or service"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-message">
+                Message <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="sender-message"
+                name="message"
+                rows="5"
+                required
+                placeholder="Write your enquiry or message here..."
+              ></textarea>
+            </div>
+
+            <div class="composer-actions">
+              <button
+                type="submit"
+                class="btn"
+                data-draft-submit
+                disabled
+              >
+                Open email draft
+              </button>
+              <p class="helper-note">
+                This opens your own email app — nothing is sent from this
+                website.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-contact {
+    --ink: #0B1F33;
+    --navy-2: #16385C;
+    --teal: #177E68;
+    --teal-text: #126452;
+    --teal-bright: #3FA98C;
+    --amber: #E8A13D;
+    --amber-deep: #C97F1B;
+    --sage: #7BA098;
+    --ocean: #0E3A5C;
+    --vivid-blue: #3E7BFA;
+    --vivid-magenta: #C4459B;
+    --ochre: #8A5A22;
+    --mist: #EAF0EE;
+    --success: #1E7F4F;
+    --warning: #B97D10;
+    --info: #2C6E9B;
+    overflow-x: clip;
+  }
+
+  .page-contact section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Dark Navy Page Head
+     ------------------------------------------------------------------------ */
+
+  .page-contact .contact-hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      140deg,
+      var(--ink) 0%,
+      var(--color-primary) 55%,
+      var(--navy-2) 100%
+    );
+    color: rgba(247, 245, 241, 0.9);
+    border-top: none;
+    border-bottom: 1px solid rgba(123, 160, 152, 0.25);
+  }
+
+  .contact-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow-amber {
+    color: var(--amber);
+  }
+
+  .contact-hero h1 {
+    color: #ffffff;
+  }
+
+  .hero-lead {
+    color: rgba(234, 240, 238, 0.9);
+    font-size: 1.0625rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Contact Details Cards
+     ------------------------------------------------------------------------ */
+
+  .page-contact .details-section {
+    background-color: var(--color-bg);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .contact-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .contact-card--teal::before {
+    background-color: var(--teal);
+  }
+
+  .contact-card--amber::before {
+    background-color: var(--amber);
+  }
+
+  .contact-card--info::before {
+    background-color: var(--info);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-icon--teal {
+    background-color: var(--mist);
+    color: var(--teal-text);
+    border: 1px solid rgba(23, 126, 104, 0.25);
+  }
+
+  .contact-icon--amber {
+    background-color: rgba(232, 161, 61, 0.16);
+    color: var(--ochre);
+    border: 1px solid rgba(201, 127, 27, 0.28);
+  }
+
+  .contact-icon--info {
+    background-color: rgba(44, 110, 155, 0.12);
+    color: var(--info);
+    border: 1px solid rgba(44, 110, 155, 0.25);
+  }
+
+  .contact-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0;
+  }
+
+  .contact-value {
+    color: var(--color-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+  }
+
+  .copy-row {
+    margin-top: auto;
+    padding-top: var(--space-1);
+  }
+
+  .copy-btn {
+    padding: 0.45rem 0.95rem;
+    font-size: 0.875rem;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Write a Message Composer
+     ------------------------------------------------------------------------ */
+
+  .page-contact .composer-section {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: none;
+  }
+
+  .composer-card {
+    max-width: 760px;
+  }
+
+  .composer-card:hover {
+    transform: none;
+  }
+
+  .composer-intro {
+    color: var(--color-muted);
+    margin-bottom: var(--space-3);
+  }
+
+  .composer-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 640px) {
+    .form-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-weight: 600;
+    color: var(--color-primary);
+    font-size: 0.9375rem;
+  }
+
+  .optional-tag {
+    font-weight: 400;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .required-mark {
+    color: var(--teal-text);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.65rem 0.85rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .form-field textarea {
+    min-height: 132px;
+    resize: vertical;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    background-color: var(--color-surface);
+    border-color: var(--teal);
+  }
+
+  .composer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+  }
+
+  .composer-actions .btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .helper-note {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .form-field input,
+    .form-field textarea {
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const pageRoot = document.querySelector(".page-contact");
+    if (!pageRoot || pageRoot.dataset.bound === "true") return;
+    pageRoot.dataset.bound = "true";
+
+    // 1. Copy email button
+    const copyBtn = pageRoot.querySelector("[data-copy-email]");
+    const copyStatus = pageRoot.querySelector("[data-copy-status]");
+
+    if (copyBtn) {
+      let resetTimer = null;
+      const defaultLabel = "Copy";
+
+      const fallbackCopy = (text) => {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.left = "-9999px";
+        document.body.appendChild(helper);
+        helper.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(helper);
+        return ok;
+      };
+
+      const showCopyFeedback = (success) => {
+        if (resetTimer !== null) window.clearTimeout(resetTimer);
+        copyBtn.textContent = success ? "Copied ✓" : "Copy failed";
+        if (copyStatus) {
+          copyStatus.textContent = success
+            ? "Email address copied to clipboard."
+            : "Unable to copy email address.";
+        }
+        resetTimer = window.setTimeout(() => {
+          copyBtn.textContent = defaultLabel;
+          if (copyStatus) copyStatus.textContent = "";
+          resetTimer = null;
+        }, 2000);
+      };
+
+      copyBtn.addEventListener("click", async () => {
+        const value = copyBtn.getAttribute("data-copy-email") || "";
+        if (!value) return;
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(value);
+            copied = true;
+          } catch {
+            copied = fallbackCopy(value);
+          }
+        } else {
+          copied = fallbackCopy(value);
+        }
+        showCopyFeedback(copied);
+      });
+    }
+
+    // 2. Mailto composer
+    const form = pageRoot.querySelector("[data-mailto-form]");
+    const nameInput = pageRoot.querySelector("#sender-name");
+    const orgInput = pageRoot.querySelector("#sender-org");
+    const msgInput = pageRoot.querySelector("#sender-message");
+    const submitBtn = pageRoot.querySelector("[data-draft-submit]");
+
+    if (!form || !msgInput || !submitBtn) return;
+
+    const syncSubmitState = () => {
+      submitBtn.disabled = msgInput.value.trim().length === 0;
+    };
+
+    syncSubmitState();
+    msgInput.addEventListener("input", syncSubmitState);
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = msgInput.value.trim();
+      if (!message) {
+        syncSubmitState();
+        msgInput.focus();
+        return;
+      }
+
+      const name = (nameInput?.value || "").trim();
+      const org = (orgInput?.value || "").trim();
+
+      const subject = name
+        ? `Portfolio enquiry — ${name}`
+        : "Portfolio enquiry";
+
+      const bodyParts = [];
+      if (name) bodyParts.push(`Name: ${name}`);
+      if (org) bodyParts.push(`Organisation: ${org}`);
+      if (bodyParts.length) bodyParts.push("");
+      bodyParts.push(message);
+
+      const mailtoUrl = `mailto:shahmanish54321@gmail.com?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(bodyParts.join("\n"))}`;
+
+      window.location.href = mailtoUrl;
+    });
+  })();
+</script>

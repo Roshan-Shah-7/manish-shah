@@ -1,0 +1,74 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+const {
+  title = "Manish Shah | Social Worker | Mental Health Clinician",
+  description = "Manish Shah is a Sydney-based Social Worker and Mental Health Clinician working in older people's mental health, psychosocial support, dementia care, aged care and community development.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <Header />
+
+    <main id="main-content" class="site-main">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script is:inline>
+      (() => {
+        const revealElements = document.querySelectorAll("[data-reveal]");
+        if (!revealElements.length) return;
+
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (reducedMotion || !("IntersectionObserver" in window)) {
+          revealElements.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const target = entry.target;
+              const rawDelay = target.getAttribute("data-reveal-delay");
+              if (rawDelay) {
+                target.style.transitionDelay = /^\d+$/.test(rawDelay)
+                  ? `${rawDelay}ms`
+                  : rawDelay;
+              }
+              target.classList.add("is-visible");
+              obs.unobserve(target);
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1224 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const railLinks = [
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Skills" },
+  { id: "qualifications", label: "Qualifications" },
+  { id: "community", label: "Community" },
+];
+
+const experienceGroups = [
+  {
+    domain: "Community Mental Health – NSW Health",
+    roles: [
+      {
+        title: "Social Worker / Mental Health Clinician",
+        organisation: "Bankstown Older Persons Mental Health",
+        date: "October 2026 – Present",
+        location: "Sydney, Australia",
+        description:
+          "Working within a multidisciplinary team to support older people experiencing mental health challenges. My role involves mental health and psychosocial assessments, recovery planning, client support, referrals and collaboration with families, carers and other healthcare professionals.",
+      },
+    ],
+  },
+  {
+    domain: "Dementia and Aged Care – HammondCare",
+    roles: [
+      {
+        title: "Specialised Dementia Carer",
+        date: "May 2025 – Present",
+        location: "Sydney, Australia",
+        description:
+          "Supporting older people living with dementia and cognitive impairment through person-centred care. I focus on emotional wellbeing, dignity, independence, meaningful relationships and quality of life while working closely with families and the care team.",
+      },
+    ],
+  },
+  {
+    domain: "Social Work and Casework – Jesuit Refugee Service Australia",
+    roles: [
+      {
+        title: "Social Work Student – Final Placement",
+        date: "October 2025 – January 2026",
+        location: "Sydney, Australia",
+        description:
+          "Gained practical social work experience through psychosocial assessments, casework, advocacy, emotional support and referrals. Worked with people experiencing social, financial, housing, healthcare and settlement challenges.",
+      },
+    ],
+  },
+  {
+    domain:
+      "Community Engagement and Advocacy – United Nations Association of Australia, NSW Division",
+    grouped: true,
+    roles: [
+      {
+        title: "Assistant to Vice President – Programs",
+        date: "June 2025 – July 2026",
+        location: "Sydney, Australia",
+        description:
+          "Supported community engagement, program coordination, research and advocacy initiatives, including activities connected to the United Nations Sustainable Development Goals.",
+      },
+      {
+        title: "Social Work Placement Student – Community Research & Policy",
+        date: "January 2025 – May 2025",
+        location: "Sydney, Australia",
+        description:
+          "Participated in community research and policy-related activities, exploring social and environmental issues, social justice and sustainable community development.",
+      },
+      {
+        title: "Student Program – Program Support",
+        date: "July 2026 – Present",
+        location: "Sydney, Australia",
+        description:
+          "Supporting student communication, program activities and projects related to community development, research and advocacy.",
+      },
+    ],
+  },
+  {
+    domain: "Aged Care – SummitCare",
+    roles: [
+      {
+        title: "Assistant in Nursing",
+        date: "July 2024 – May 2025",
+        location: "NSW, Australia",
+        description:
+          "Provided support to older people with physical, cognitive and emotional needs, including people living with dementia. Worked alongside nursing staff to support residents' wellbeing, dignity and daily care needs.",
+      },
+    ],
+  },
+  {
+    domain: "Community Support – Mable",
+    roles: [
+      {
+        title: "Independent Support Worker",
+        date: "April 2024 – April 2025",
+        location: "Australia",
+        description:
+          "Provided personalised social support in home and community settings, encouraging independence, wellbeing and meaningful community participation.",
+      },
+    ],
+  },
+];
+
+const education = [
+  {
+    degree: "Master of Social Work (Qualifying)",
+    institution: "ACAP University College, Sydney, Australia",
+    year: "January 2026",
+  },
+  {
+    degree: "Graduate Certificate in Human Services",
+    institution: "ACAP University College, Australia",
+  },
+  {
+    degree: "Bachelor of Social Work",
+    institution: "Tribhuvan University, Nepal",
+    year: "2020",
+  },
+];
+
+const skills = [
+  "Psychosocial assessment",
+  "Casework",
+  "Recovery planning",
+  "Client advocacy",
+  "Service coordination",
+  "Referral pathways",
+  "Risk identification",
+  "Family engagement",
+  "Multidisciplinary collaboration",
+  "Community engagement",
+  "Professional documentation",
+  "Stakeholder communication",
+];
+
+const qualifications = [
+  "Australian Association of Social Workers (AASW) – Current Member",
+  "Certificate III in Individual Support (Ageing and Disability)",
+  "NSW Working With Children Check",
+  "NDIS Worker Screening Check",
+  "First Aid and CPR",
+  "Dementia Care Training",
+  "Behaviour Support Training",
+  "Manual Handling Training",
+  "NSW P1 Provisional Driver Licence",
+];
+---
+
+<BaseLayout
+  title="Experience & Community | Manish Shah"
+  description="Professional experience, education, skills, qualifications, and community engagement of Manish Shah, Social Worker and Mental Health Clinician based in Sydney, Australia."
+>
+  <div class="page-experience">
+    <section class="section page-head-mist" aria-labelledby="page-heading">
+      <div class="container">
+        <span class="eyebrow eyebrow-mist" data-reveal>
+          Evidence of practice
+        </span>
+        <h1 id="page-heading" data-reveal data-reveal-delay="80">
+          Experience &amp; Community
+        </h1>
+        <p class="page-intro" data-reveal data-reveal-delay="160">
+          A summary of my professional experience, education, qualifications,
+          and community engagement across mental health, aged care, social work,
+          and community development.
+        </p>
+      </div>
+    </section>
+
+    <div class="experience-workspace">
+      <div class="container workspace-grid">
+        <aside class="scrollspy-rail" aria-label="Page sections">
+          <nav class="rail-nav">
+            <p class="rail-heading">On this page</p>
+            <ul>
+              {
+                railLinks.map((link, idx) => (
+                  <li>
+                    <a
+                      href={`#${link.id}`}
+                      class={`rail-link ${idx === 0 ? "is-active" : ""}`}
+                      data-rail-target={link.id}
+                    >
+                      <span class="rail-dot" aria-hidden="true" />
+                      <span>{link.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        </aside>
+
+        <div class="workspace-main">
+          <section
+            id="experience"
+            class="exp-section"
+            data-spy-section
+            aria-labelledby="experience-heading"
+          >
+            <h2 id="experience-heading">Professional Experience</h2>
+
+            <div class="timeline" data-timeline>
+              <div class="timeline-track" aria-hidden="true">
+                <div class="timeline-progress" data-timeline-progress></div>
+              </div>
+
+              <div class="timeline-groups">
+                {
+                  experienceGroups.map((group, groupIdx) => (
+                    <div
+                      class="timeline-group"
+                      data-reveal
+                      data-reveal-delay={String(Math.min(groupIdx * 60, 180))}
+                    >
+                      <span class="timeline-dot" aria-hidden="true" />
+                      <p class="domain-heading">{group.domain}</p>
+
+                      {group.grouped ? (
+                        <div class="card unna-wrapper-card">
+                          {group.roles.map((role, roleIdx) => (
+                            <article
+                              class={`unna-role-row ${roleIdx > 0 ? "unna-role-row--bordered" : ""}`}
+                            >
+                              <div class="role-header">
+                                <h3 class="card-title">{role.title}</h3>
+                                <span class="date-pill">{role.date}</span>
+                              </div>
+                              <p class="card-meta">{role.location}</p>
+                              <p>{role.description}</p>
+                            </article>
+                          ))}
+                        </div>
+                      ) : (
+                        <div class="roles-stack">
+                          {group.roles.map((role) => (
+                            <article class="card role-card">
+                              <div class="role-header">
+                                <h3 class="card-title">{role.title}</h3>
+                                <span class="date-pill">{role.date}</span>
+                              </div>
+                              <p class="card-meta">
+                                {role.organisation && (
+                                  <>
+                                    <span class="role-org">
+                                      {role.organisation}
+                                    </span>
+                                    {" · "}
+                                  </>
+                                )}
+                                <span>{role.location}</span>
+                              </p>
+                              <p>{role.description}</p>
+                            </article>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="education"
+            class="exp-section"
+            data-spy-section
+            aria-labelledby="education-heading"
+          >
+            <h2 id="education-heading">Education</h2>
+            <div class="education-grid">
+              {
+                education.map((item, idx) => (
+                  <article
+                    class="card edu-card"
+                    data-reveal
+                    data-reveal-delay={String(idx * 80)}
+                  >
+                    <h3 class="card-title">{item.degree}</h3>
+                    <p class="edu-institution">{item.institution}</p>
+                    {item.year && (
+                      <p class="edu-year-wrap">
+                        <span class="date-pill">{item.year}</span>
+                      </p>
+                    )}
+                  </article>
+                ))
+              }
+            </div>
+          </section>
+
+          <section
+            id="skills"
+            class="exp-section"
+            data-spy-section
+            aria-labelledby="skills-heading"
+          >
+            <h2 id="skills-heading">Professional Skills</h2>
+            <ul class="skills-tags" data-reveal>
+              {skills.map((skill) => <li class="skill-tag">{skill}</li>)}
+            </ul>
+          </section>
+
+          <section
+            id="qualifications"
+            class="exp-section"
+            data-spy-section
+            aria-labelledby="qualifications-heading"
+          >
+            <h2 id="qualifications-heading">
+              Professional Membership and Qualifications
+            </h2>
+            <div class="card qualifications-card" data-reveal>
+              <ul class="qualifications-checklist">
+                {
+                  qualifications.map((item) => (
+                    <li class="qualification-item">
+                      <svg
+                        class="check-icon"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          fill="#1E7F4F"
+                          fill-opacity="0.14"
+                        />
+                        <path
+                          d="m8.5 12.5 2.4 2.4 4.8-5.3"
+                          stroke="#1E7F4F"
+                          stroke-width="2.2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </section>
+
+          <section
+            id="community"
+            class="exp-section"
+            data-spy-section
+            aria-labelledby="community-heading"
+          >
+            <h2 id="community-heading">
+              Community Engagement and Volunteer Events
+            </h2>
+            <p data-reveal>
+              In addition to professional experience, I actively participate in
+              community events, volunteering, and civic engagement. These
+              experiences strengthen my understanding of social inclusion,
+              community connection, and collective wellbeing.
+            </p>
+
+            <div class="community-grid">
+              <figure class="card community-card" data-reveal data-reveal-delay="0">
+                <div class="artwork-frame">
+                  <svg
+                    class="community-artwork"
+                    viewBox="0 0 400 300"
+                    role="img"
+                    aria-label="Manish Shah volunteering at Vivid Sydney 2025"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="vivid-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0B1F33" />
+                        <stop offset="100%" stop-color="#16385C" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#vivid-bg)" />
+                    <polygon
+                      points="200,290 28,24 96,0"
+                      fill="#3E7BFA"
+                      fill-opacity="0.34"
+                    />
+                    <polygon
+                      points="200,290 156,0 244,0"
+                      fill="#C4459B"
+                      fill-opacity="0.32"
+                    />
+                    <polygon
+                      points="200,290 304,0 374,26"
+                      fill="#3FA98C"
+                      fill-opacity="0.32"
+                    />
+                    <circle
+                      cx="94"
+                      cy="92"
+                      r="26"
+                      fill="#3E7BFA"
+                      fill-opacity="0.45"
+                    />
+                    <circle
+                      cx="286"
+                      cy="76"
+                      r="32"
+                      fill="#C4459B"
+                      fill-opacity="0.38"
+                    />
+                    <circle
+                      cx="198"
+                      cy="134"
+                      r="18"
+                      fill="#3FA98C"
+                      fill-opacity="0.55"
+                    />
+                    <circle
+                      cx="148"
+                      cy="62"
+                      r="9"
+                      fill="#E8A13D"
+                      fill-opacity="0.7"
+                    />
+                    <circle
+                      cx="248"
+                      cy="158"
+                      r="12"
+                      fill="#3E7BFA"
+                      fill-opacity="0.55"
+                    />
+                    <circle
+                      cx="326"
+                      cy="176"
+                      r="15"
+                      fill="#C4459B"
+                      fill-opacity="0.45"
+                    />
+                    <circle cx="200" cy="286" r="10" fill="#E8A13D" />
+                  </svg>
+                </div>
+                <figcaption class="community-caption">
+                  <span class="community-title">Vivid Sydney 2025</span>
+                  <span class="community-meta">Volunteer &middot; 2025</span>
+                </figcaption>
+              </figure>
+
+              <figure
+                class="card community-card"
+                data-reveal
+                data-reveal-delay="100"
+              >
+                <div class="artwork-frame">
+                  <svg
+                    class="community-artwork"
+                    viewBox="0 0 400 300"
+                    role="img"
+                    aria-label="Manish Shah participating in NSW International Decade of Indigenous Languages Strategy 2022-2032"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="earth-bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#8A5A22" />
+                        <stop offset="55%" stop-color="#C97F1B" />
+                        <stop offset="100%" stop-color="#E8A13D" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#earth-bg)" />
+                    <circle
+                      cx="200"
+                      cy="150"
+                      r="122"
+                      fill="none"
+                      stroke="#F7F5F1"
+                      stroke-opacity="0.28"
+                      stroke-width="2"
+                    />
+                    <circle
+                      cx="200"
+                      cy="150"
+                      r="92"
+                      fill="none"
+                      stroke="#F7F5F1"
+                      stroke-opacity="0.48"
+                      stroke-width="2.5"
+                      stroke-dasharray="10 8"
+                    />
+                    <circle
+                      cx="200"
+                      cy="150"
+                      r="62"
+                      fill="none"
+                      stroke="#177E68"
+                      stroke-opacity="0.85"
+                      stroke-width="3"
+                    />
+                    <circle
+                      cx="200"
+                      cy="150"
+                      r="34"
+                      fill="none"
+                      stroke="#F7F5F1"
+                      stroke-opacity="0.85"
+                      stroke-width="2.5"
+                    />
+                    <circle cx="200" cy="150" r="10" fill="#F7F5F1" />
+                    <circle cx="108" cy="150" r="5" fill="#F7F5F1" />
+                    <circle cx="292" cy="150" r="5" fill="#F7F5F1" />
+                    <circle cx="200" cy="58" r="5" fill="#177E68" />
+                    <circle cx="200" cy="242" r="5" fill="#177E68" />
+                    <circle cx="135" cy="85" r="4" fill="#F7F5F1" fill-opacity="0.8" />
+                    <circle cx="265" cy="215" r="4" fill="#F7F5F1" fill-opacity="0.8" />
+                  </svg>
+                </div>
+                <figcaption class="community-caption">
+                  <span class="community-title">
+                    NSW International Decade of Indigenous Languages Strategy
+                    2022–2032
+                  </span>
+                  <span class="community-meta">
+                    Participant &middot; 2022–2032
+                  </span>
+                </figcaption>
+              </figure>
+
+              <figure
+                class="card community-card"
+                data-reveal
+                data-reveal-delay="200"
+              >
+                <div class="artwork-frame">
+                  <svg
+                    class="community-artwork"
+                    viewBox="0 0 400 300"
+                    role="img"
+                    aria-label="Manish Shah volunteering at Ocean Lover Festival 2026"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="ocean-sky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0B1F33" />
+                        <stop offset="100%" stop-color="#0E3A5C" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="400" height="300" fill="url(#ocean-sky)" />
+                    <circle
+                      cx="306"
+                      cy="74"
+                      r="34"
+                      fill="#E8A13D"
+                      fill-opacity="0.92"
+                    />
+                    <circle
+                      cx="306"
+                      cy="74"
+                      r="48"
+                      fill="#E8A13D"
+                      fill-opacity="0.18"
+                    />
+                    <path
+                      d="M0 170 Q 75 138 150 168 T 300 166 T 400 158 L 400 300 L 0 300 Z"
+                      fill="#177E68"
+                      fill-opacity="0.72"
+                    />
+                    <path
+                      d="M0 205 Q 90 176 180 206 T 360 202 L 400 198 L 400 300 L 0 300 Z"
+                      fill="#3FA98C"
+                      fill-opacity="0.65"
+                    />
+                    <path
+                      d="M0 242 Q 100 220 200 244 T 400 238 L 400 300 L 0 300 Z"
+                      fill="#0E3A5C"
+                    />
+                    <circle cx="78" cy="186" r="4" fill="#EAF0EE" fill-opacity="0.8" />
+                    <circle cx="116" cy="212" r="3" fill="#EAF0EE" fill-opacity="0.75" />
+                    <circle cx="242" cy="196" r="4.5" fill="#EAF0EE" fill-opacity="0.8" />
+                    <circle cx="332" cy="222" r="3.5" fill="#EAF0EE" fill-opacity="0.7" />
+                  </svg>
+                </div>
+                <figcaption class="community-caption">
+                  <span class="community-title">Ocean Lover Festival 2026</span>
+                  <span class="community-meta">Volunteer &middot; 2026</span>
+                </figcaption>
+              </figure>
+            </div>
+
+            <p class="community-note">
+              Photographs from these events will be added with appropriate
+              consent.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <section
+      id="connect"
+      class="section cta-band"
+      aria-labelledby="connect-heading"
+    >
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <div class="container cta-inner" data-reveal>
+        <div class="cta-copy">
+          <h2 id="connect-heading" class="heading-light">Let's Connect</h2>
+          <p class="cta-text">
+            I welcome opportunities to connect with social workers, mental
+            health professionals, community organisations, researchers and
+            people working towards positive social change.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-amber" href="/contact">Contact Me</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-experience {
+    --ink: #0B1F33;
+    --navy-2: #16385C;
+    --teal: #177E68;
+    --teal-text: #126452;
+    --teal-bright: #3FA98C;
+    --amber: #E8A13D;
+    --amber-deep: #C97F1B;
+    --sage: #7BA098;
+    --ocean: #0E3A5C;
+    --vivid-blue: #3E7BFA;
+    --vivid-magenta: #C4459B;
+    --ochre: #8A5A22;
+    --mist: #EAF0EE;
+    --success: #1E7F4F;
+    --warning: #B97D10;
+    --info: #2C6E9B;
+    overflow-x: clip;
+  }
+
+  .page-experience section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .grain-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ------------------------------------------------------------------------
+     1. Page Head on Mist Tint
+     ------------------------------------------------------------------------ */
+
+  .page-experience .page-head-mist {
+    background-color: var(--mist);
+    border-top: none;
+    border-bottom: 1px solid rgba(23, 126, 104, 0.22);
+  }
+
+  .eyebrow-mist {
+    color: var(--teal-text);
+  }
+
+  .page-intro {
+    font-size: 1.0625rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     2. Sticky Rail + Workspace
+     ------------------------------------------------------------------------ */
+
+  .experience-workspace {
+    background-color: var(--color-bg);
+    padding-block: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .experience-workspace {
+      padding-block: var(--space-5);
+    }
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .scrollspy-rail {
+    display: none;
+  }
+
+  @media (min-width: 1000px) {
+    .workspace-grid {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    .scrollspy-rail {
+      display: block;
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
+
+  .rail-heading {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: var(--space-1);
+  }
+
+  .rail-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .rail-nav li {
+    margin-top: 0;
+  }
+
+  .rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 150ms ease, background-color 150ms ease;
+  }
+
+  .rail-link:hover {
+    color: var(--color-primary);
+    background-color: rgba(15, 42, 67, 0.04);
+  }
+
+  .rail-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: rgba(15, 42, 67, 0.22);
+    flex-shrink: 0;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .rail-link.is-active {
+    color: var(--color-primary);
+    font-weight: 700;
+    background-color: var(--color-surface);
+    box-shadow: 0 2px 8px rgba(15, 42, 67, 0.06);
+  }
+
+  .rail-link.is-active .rail-dot {
+    background-color: var(--teal);
+    transform: scale(1.25);
+  }
+
+  .workspace-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .exp-section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Professional Experience Timeline
+     ------------------------------------------------------------------------ */
+
+  .timeline {
+    position: relative;
+    padding-left: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 640px) {
+    .timeline {
+      padding-left: var(--space-4);
+    }
+  }
+
+  .timeline-track {
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background-color: var(--color-border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .timeline-progress {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, var(--teal) 0%, var(--amber) 100%);
+    transition: height 80ms linear;
+  }
+
+  .timeline-groups {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .timeline-group {
+    position: relative;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: calc(-1 * var(--space-3) + 1px);
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--teal);
+    border: 2px solid var(--color-bg);
+    box-shadow: 0 0 0 2px rgba(23, 126, 104, 0.25);
+  }
+
+  @media (min-width: 640px) {
+    .timeline-dot {
+      left: calc(-1 * var(--space-4) + 1px);
+    }
+  }
+
+  .domain-heading {
+    color: var(--teal-text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .roles-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .role-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem var(--space-2);
+    margin-bottom: 0.35rem;
+  }
+
+  .role-header .card-title {
+    margin-bottom: 0;
+  }
+
+  .date-pill {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--mist);
+    border: 1px solid rgba(23, 126, 104, 0.28);
+    color: var(--color-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .role-org {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .unna-wrapper-card {
+    padding: 0;
+  }
+
+  .unna-role-row {
+    padding: var(--space-3);
+  }
+
+  .unna-role-row--bordered {
+    border-top: 1px solid var(--color-border);
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Education
+     ------------------------------------------------------------------------ */
+
+  .education-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .education-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .edu-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edu-institution {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .edu-year-wrap {
+    margin-top: auto;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Professional Skills
+     ------------------------------------------------------------------------ */
+
+  .skills-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+
+  .skill-tag {
+    margin-top: 0;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    border: 1px solid rgba(23, 126, 104, 0.32);
+    color: var(--color-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: transform 160ms ease, border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .skill-tag:hover {
+    transform: translateY(-2px);
+    border-color: var(--teal);
+    box-shadow: 0 4px 12px rgba(23, 126, 104, 0.14);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Membership and Qualifications Checklist
+     ------------------------------------------------------------------------ */
+
+  .qualifications-checklist {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 768px) {
+    .qualifications-checklist {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-2) var(--space-3);
+    }
+  }
+
+  .qualification-item {
+    margin-top: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  .check-icon {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Community Engagement Event Cards
+     ------------------------------------------------------------------------ */
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .community-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .community-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .artwork-frame {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .community-artwork {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 220ms ease;
+  }
+
+  .community-card:hover .community-artwork {
+    transform: scale(1.03);
+  }
+
+  .community-caption {
+    padding: var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .community-title {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-primary);
+  }
+
+  .community-meta {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .community-note {
+    margin-top: var(--space-2);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Bottom CTA Band
+     ------------------------------------------------------------------------ */
+
+  .page-experience .cta-band {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+      135deg,
+      var(--ink) 0%,
+      var(--color-primary) 48%,
+      var(--teal) 100%
+    );
+    color: rgba(247, 245, 241, 0.92);
+    border-top: 1px solid rgba(123, 160, 152, 0.3);
+    border-bottom: none;
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .cta-inner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .heading-light {
+    color: #ffffff;
+  }
+
+  .cta-text {
+    color: rgba(234, 240, 238, 0.9);
+    margin-bottom: 0;
+  }
+
+  .btn-amber {
+    background-color: var(--amber);
+    border-color: var(--amber);
+    color: var(--ink);
+  }
+
+  .btn-amber:hover {
+    background-color: #f0b254;
+    border-color: #f0b254;
+    color: var(--ink);
+    box-shadow: 0 8px 22px rgba(232, 161, 61, 0.32);
+  }
+
+  .btn-amber:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-progress,
+    .skill-tag,
+    .community-artwork,
+    .rail-link,
+    .rail-dot {
+      transition: none;
+    }
+
+    .skill-tag:hover {
+      transform: none;
+    }
+
+    .community-card:hover .community-artwork {
+      transform: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const pageRoot = document.querySelector(".page-experience");
+    if (!pageRoot || pageRoot.dataset.bound === "true") return;
+    pageRoot.dataset.bound = "true";
+
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // 1. Timeline scroll progress fill
+    const timeline = pageRoot.querySelector("[data-timeline]");
+    const progressEl = pageRoot.querySelector("[data-timeline-progress]");
+
+    if (timeline && progressEl) {
+      if (prefersReduced) {
+        progressEl.style.height = "100%";
+      } else {
+        let rafId = null;
+        const updateTimeline = () => {
+          rafId = null;
+          const rect = timeline.getBoundingClientRect();
+          const viewportMid = window.innerHeight * 0.55;
+          const total = rect.height;
+          if (!total) return;
+          const progress = Math.max(
+            0,
+            Math.min(1, (viewportMid - rect.top) / total)
+          );
+          progressEl.style.height = `${(progress * 100).toFixed(1)}%`;
+        };
+
+        updateTimeline();
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (rafId === null) {
+              rafId = window.requestAnimationFrame(updateTimeline);
+            }
+          },
+          { passive: true }
+        );
+      }
+    }
+
+    // 2. Scrollspy for desktop rail
+    const sections = Array.from(
+      pageRoot.querySelectorAll("[data-spy-section]")
+    );
+    const railLinks = Array.from(pageRoot.querySelectorAll("[data-rail-target]"));
+
+    if (!sections.length || !railLinks.length) return;
+
+    const setActive = (id) => {
+      railLinks.forEach((link) => {
+        const isMatch = link.getAttribute("data-rail-target") === id;
+        link.classList.toggle("is-active", isMatch);
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const spyObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: "-20% 0px -60% 0px", threshold: 0.05 }
+      );
+
+      sections.forEach((sec) => spyObserver.observe(sec));
+    } else {
+      setActive(sections[0].id);
+    }
+  })();
+</script>
