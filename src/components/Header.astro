@@ -2,15 +2,20 @@
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/experience", label: "Experience & Community" },
-  { href: "/contact", label: "Contact" },
+  { href: "/experience", label: "Experience & Community", slot: "left" },
+  { href: "/contact", label: "Contact", slot: "right" },
 ];
 ---
 
 <header class="site-header" data-site-header>
   <div class="container">
-    <a class="site-brand" href="/">Manish Shah</a>
+    <a
+      class="site-brand"
+      href="/"
+      aria-current={currentPath === "/" ? "page" : undefined}
+    >
+      Manish Shah
+    </a>
 
     <button
       type="button"
@@ -34,13 +39,13 @@ const navLinks = [
           navLinks.map((link) => {
             const isActive = currentPath === link.href;
             return (
-              <li>
+              <li class={`nav-item nav-item--${link.slot}`}>
                 <a
                   href={link.href}
-                  class={isActive ? "active" : undefined}
+                  class={`nav-link ${isActive ? "active" : ""}`}
                   aria-current={isActive ? "page" : undefined}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
                 </a>
               </li>
             );
@@ -52,7 +57,14 @@ const navLinks = [
 </header>
 
 <style>
+  .site-brand {
+    grid-row: 1;
+  }
+
   .nav-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
     display: inline-flex;
     flex-direction: column;
     justify-content: center;
@@ -61,29 +73,41 @@ const navLinks = [
     width: 44px;
     height: 44px;
     padding: 0.5rem;
-    background: transparent;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+    border-radius: 999px;
     cursor: pointer;
-    transition: background-color 150ms ease, border-color 150ms ease;
+    transition: background-color 180ms ease, border-color 180ms ease,
+      transform 180ms ease;
   }
 
   .nav-toggle:hover {
-    background-color: rgba(15, 42, 67, 0.05);
-    border-color: var(--color-primary);
+    background-color: #0a0a0a;
+    border-color: #0a0a0a;
+    transform: translateY(-1px);
+  }
+
+  .nav-toggle:hover .nav-toggle-bar {
+    background-color: #ffffff;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid #0a0a0a;
+    outline-offset: 2px;
   }
 
   .nav-toggle-bar {
     display: block;
-    width: 20px;
-    height: 2px;
-    background-color: var(--color-primary);
+    width: 18px;
+    height: 1.75px;
+    background-color: #0a0a0a;
     border-radius: 2px;
-    transition: transform 150ms ease, opacity 150ms ease;
+    transition: transform 180ms ease, opacity 180ms ease,
+      background-color 180ms ease;
   }
 
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(6.75px) rotate(45deg);
   }
 
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
@@ -91,7 +115,7 @@ const navLinks = [
   }
 
   .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    transform: translateY(-6.75px) rotate(-45deg);
   }
 
   .site-nav {
@@ -102,10 +126,45 @@ const navLinks = [
     display: block;
   }
 
-  .site-nav a.active {
-    background-color: var(--color-accent);
-    color: var(--color-surface);
+  .nav-link {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.45rem;
+    height: 1.5px;
+    background-color: #0a0a0a;
+    opacity: 1;
+    transform: scaleX(1);
+    transform-origin: left;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease;
+  }
+
+  .nav-link:hover::after {
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  .nav-link.active {
+    background-color: #0a0a0a;
+    color: #ffffff;
     font-weight: 600;
+  }
+
+  .nav-link.active::after {
+    background-color: #ffffff;
+  }
+
+  .nav-link.active:hover {
+    background-color: #1f1f1f;
+    color: #ffffff;
   }
 
   @media (min-width: 768px) {
@@ -115,7 +174,33 @@ const navLinks = [
 
     .site-nav,
     .site-nav.is-open {
-      display: block;
+      display: contents;
+    }
+
+    .nav-item--left {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: start;
+    }
+
+    .nav-item--right {
+      grid-column: 3;
+      grid-row: 1;
+      justify-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-toggle,
+    .nav-toggle-bar,
+    .nav-link,
+    .nav-link::after {
+      transition: none;
+    }
+
+    .nav-toggle:hover,
+    .nav-link:hover {
+      transform: none;
     }
   }
 </style>
@@ -123,11 +208,13 @@ const navLinks = [
 <script is:inline>
   (() => {
     const header = document.querySelector("[data-site-header]");
-    const toggle = header?.querySelector(".nav-toggle");
-    const nav = header?.querySelector("#primary-navigation");
+    if (!header || header.dataset.bound === "true") return;
+    header.dataset.bound = "true";
+
+    const toggle = header.querySelector(".nav-toggle");
+    const nav = header.querySelector("#primary-navigation");
 
     const updateScrolled = () => {
-      if (!header) return;
       header.classList.toggle("scrolled", window.scrollY > 8);
     };
 

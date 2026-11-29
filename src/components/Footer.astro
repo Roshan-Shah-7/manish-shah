@@ -1,101 +1,454 @@
 ---
 const currentYear = new Date().getFullYear();
 
+const connectLinks = [
+  {
+    label: "Email",
+    meta: "shahmanish54321@gmail.com",
+    href: "mailto:shahmanish54321@gmail.com",
+    icon: "mail",
+  },
+  {
+    label: "Phone",
+    meta: "+61 415 832 782",
+    href: "tel:+61415832782",
+    icon: "phone",
+  },
+  {
+    label: "Send a Message",
+    meta: "Open contact composer",
+    href: "/contact#compose",
+    icon: "message",
+  },
+];
+
+const focusLines = [
+  "SYDNEY",
+  "NSW HEALTH",
+  "MENTAL HEALTH",
+  "DEMENTIA CARE",
+  "COMMUNITY",
+];
+
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/experience", label: "Experience & Community" },
-  { href: "/contact", label: "Contact" },
+  { href: "/", label: "HOME" },
+  { href: "/experience", label: "EXPERIENCE & COMMUNITY" },
+  { href: "/contact", label: "CONTACT" },
 ];
 ---
 
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand-block">
-      <p class="footer-brand">Manish Shah</p>
-      <p class="footer-subtitle">Social Worker | Mental Health Clinician</p>
-      <p class="footer-location">Sydney, NSW, Australia</p>
+  <div class="footer-hero-band">
+    <div class="container">
+      <p class="footer-display" aria-label="Thank you">THANK YOU</p>
     </div>
+  </div>
 
-    <nav class="footer-nav" aria-label="Footer navigation">
-      <ul>
-        {
-          navLinks.map((link) => (
-            <li>
-              <a href={link.href}>{link.label}</a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+  <div class="footer-middle-band">
+    <div class="container footer-columns">
+      <div class="footer-col footer-col--left">
+        <p class="footer-label">CONNECT</p>
+        <ul class="vertical-links">
+          {
+            connectLinks.map((item) => (
+              <li>
+                <a class="vertical-link-card" href={item.href}>
+                  <span class="vlc-icon" aria-hidden="true">
+                    {item.icon === "mail" && (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <rect
+                          x="3"
+                          y="5"
+                          width="18"
+                          height="14"
+                          rx="2"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                        />
+                        <path
+                          d="m4 7 8 6 8-6"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                    {item.icon === "phone" && (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                    {item.icon === "message" && (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path
+                          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    )}
+                  </span>
 
-    <p class="footer-copyright">
-      &copy; {currentYear} Manish Shah. All rights reserved.
-    </p>
+                  <span class="vlc-text">
+                    <span class="vlc-title">{item.label}</span>
+                    <span class="vlc-meta">{item.meta}</span>
+                  </span>
+
+                  <span class="vlc-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col--right">
+        <div class="footer-info-split">
+          <ul class="focus-stack" aria-label="Practice focus">
+            {focusLines.map((line) => <li>{line}</li>)}
+          </ul>
+
+          <div class="footer-details">
+            <p class="footer-label">DETAILS</p>
+            <p class="detail-line">Sydney, New South Wales</p>
+            <p class="detail-line">Australia</p>
+            <p class="detail-line detail-line--spaced">
+              <a href="mailto:shahmanish54321@gmail.com">
+                shahmanish54321@gmail.com
+              </a>
+            </p>
+            <p class="detail-line">
+              <a href="tel:+61415832782">+61 415 832 782</a>
+            </p>
+          </div>
+        </div>
+
+        <nav class="footer-inline-nav" aria-label="Footer navigation">
+          <ul>
+            {
+              navLinks.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom-band">
+    <div class="container footer-bottom-inner">
+      <p class="footer-wordmark">MANISH SHAH</p>
+      <p class="footer-copy">&copy; {currentYear} Manish Shah</p>
+      <p class="footer-role">Social Worker | Mental Health Clinician</p>
+    </div>
   </div>
 </footer>
 
 <style>
-  .footer-grid {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+  .footer-hero-band {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    padding-block: var(--space-3) var(--space-2);
+    overflow: hidden;
+    text-align:center;
   }
 
-  .footer-brand {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #ffffff;
+  .footer-display {
+    font-family: var(--font-body);
+    font-size: clamp(2.85rem, 14.2vw, 9.75rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: #0a0a0a;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
-  .footer-subtitle {
-    margin-top: 0.25rem;
-    color: rgba(247, 245, 241, 0.88);
+  .footer-middle-band {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
   }
 
-  .footer-location {
-    margin-top: 0.25rem;
-    color: rgba(247, 245, 241, 0.78);
-    font-size: 0.875rem;
+  .footer-columns {
+    display: grid;
+    grid-template-columns: 1fr;
   }
 
-  .footer-nav ul {
+  .footer-col {
+    padding-block: var(--space-3);
+  }
+
+  .footer-col--left {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  @media (min-width: 768px) {
+    .footer-columns {
+      grid-template-columns: 1fr 1.15fr;
+    }
+
+    .footer-col {
+      padding-block: var(--space-4);
+    }
+
+    .footer-col--left {
+      border-bottom: none;
+      border-right: 1px solid rgba(0, 0, 0, 0.14);
+      padding-right: var(--space-4);
+    }
+
+    .footer-col--right {
+      padding-left: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+  }
+
+  .footer-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0a0a0a;
+    margin-bottom: var(--space-2);
+  }
+
+  .vertical-links {
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
+    flex-direction: column;
+    gap: 0.65rem;
     margin: 0;
     padding: 0;
   }
 
-  .footer-nav li {
+  .vertical-links li {
     margin-top: 0;
   }
 
-  .footer-nav a {
-    display: inline-flex;
+  .vertical-link-card {
+    display: flex;
     align-items: center;
-    min-height: 44px;
-    font-weight: 500;
+    gap: 0.85rem;
+    padding: 0.7rem 0.95rem;
+    min-height: 52px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    color: #0a0a0a;
+    text-decoration: none;
+    transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .footer-copyright {
-    padding-top: var(--space-2);
-    border-top: 1px solid rgba(247, 245, 241, 0.16);
-    color: rgba(247, 245, 241, 0.8);
+  .vertical-link-card:hover {
+    background-color: #0a0a0a;
+    border-color: #0a0a0a;
+    color: #ffffff;
+    transform: translateX(4px);
+  }
+
+  .vlc-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vertical-link-card:hover .vlc-icon {
+    transform: scale(1.08);
+  }
+
+  .vlc-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .vlc-title {
     font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.25;
+  }
+
+  .vlc-meta {
+    font-size: 0.8125rem;
+    color: rgba(0, 0, 0, 0.68);
+    overflow-wrap: anywhere;
+    transition: color 220ms ease;
+  }
+
+  .vertical-link-card:hover .vlc-meta {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .vlc-arrow {
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .vertical-link-card:hover .vlc-arrow {
+    transform: translateX(4px);
+  }
+
+  .footer-info-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 520px) {
+    .footer-info-split {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .focus-stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .focus-stack li {
+    margin-top: 0;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #0a0a0a;
+    text-transform: uppercase;
+  }
+
+  .detail-line {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: rgba(0, 0, 0, 0.72);
+    overflow-wrap: anywhere;
+  }
+
+  .detail-line--spaced {
+    margin-top: 0.65rem;
+  }
+
+  .footer-inline-nav {
+    margin-top: var(--space-3);
   }
 
   @media (min-width: 768px) {
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: start;
-      gap: var(--space-3);
+    .footer-inline-nav {
+      margin-top: 0;
+    }
+  }
+
+  .footer-inline-nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.15rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-inline-nav li {
+    margin-top: 0;
+  }
+
+  .footer-inline-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: #0a0a0a;
+  }
+
+  .footer-inline-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.55rem;
+    height: 1.5px;
+    background-color: #0a0a0a;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .footer-inline-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .footer-bottom-band {
+    padding-block: var(--space-2);
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-wordmark {
+    font-size: 1.125rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #0a0a0a;
+    text-transform: uppercase;
+  }
+
+  .footer-copy,
+  .footer-role {
+    font-size: 0.8125rem;
+    color: rgba(0, 0, 0, 0.68);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vertical-link-card,
+    .vlc-icon,
+    .vlc-meta,
+    .vlc-arrow,
+    .footer-inline-nav a::after {
+      transition: none;
     }
 
-    .footer-copyright {
-      grid-column: 1 / -1;
+    .vertical-link-card:hover,
+    .vertical-link-card:hover .vlc-icon,
+    .vertical-link-card:hover .vlc-arrow {
+      transform: none;
     }
   }
 </style>
