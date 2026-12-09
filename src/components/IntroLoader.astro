@@ -56,6 +56,7 @@ const sentence =
     visibility: hidden;
     pointer-events: none;
     user-select: none;
+    background-color: #ffffff;
   }
 
   :global(html[data-intro="pending"]) .intro-loader,
@@ -77,7 +78,7 @@ const sentence =
     height: 50svh;
     z-index: 1;
     overflow: hidden;
-    background-color: var(--color-bg, #f6f3ec);
+    background-color: #ffffff;
     will-change: transform;
   }
 
@@ -343,6 +344,11 @@ const sentence =
       if (running) return;
       running = true;
 
+      if (tl) {
+        tl.kill();
+        tl = null;
+      }
+
       returnFocus =
         isReplay && document.activeElement instanceof HTMLElement
           ? document.activeElement
@@ -360,6 +366,7 @@ const sentence =
       html.classList.add("intro-lock");
       lockApplied = true;
 
+      applyInert(document.querySelector(".skip-link"));
       applyInert(document.querySelector(".site-header"));
       applyInert(document.querySelector(".site-footer"));
 
@@ -391,6 +398,15 @@ const sentence =
 
       const perCopy = Math.max(1, Math.floor(words.length / 2));
 
+      // Explicitly restore every animated start value. This keeps a replay
+      // visually identical to the first run even if GSAP left inline styles
+      // from the previous pass on the elements.
+      gsap.set(words, { opacity: 0, y: 18, filter: "blur(3px)" });
+      gsap.set(topPanel, { yPercent: 0 });
+      gsap.set(bottomPanel, { yPercent: 0 });
+      gsap.set(seam, { scaleX: 0, opacity: 1 });
+      gsap.set(skipButton, { autoAlpha: 0 });
+
       tl = gsap.timeline({ paused: true, onComplete: complete });
 
       tl.to(
@@ -398,9 +414,8 @@ const sentence =
         { autoAlpha: 1, duration: 0.4, ease: "power2.out" },
         0.9
       )
-        .fromTo(
+        .to(
           words,
-          { opacity: 0, y: 18, filter: "blur(3px)" },
           {
             opacity: 1,
             y: 0,

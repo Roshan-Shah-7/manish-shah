@@ -445,6 +445,7 @@ const practiceAreas = [
 
     let gsapPromise = null;
     let timeline = null;
+    let heroFallback = 0;
     let cycle = 0;
     let playedCycle = -1;
 
@@ -462,6 +463,11 @@ const practiceAreas = [
     }
 
     async function reveal() {
+      if (heroFallback) {
+        window.clearTimeout(heroFallback);
+        heroFallback = 0;
+      }
+
       const gsap = await loadGsap();
 
       if (!gsap) {
@@ -558,8 +564,43 @@ const practiceAreas = [
       void reveal();
     }
 
+    function resetHero() {
+      const animated = [
+        eyebrow,
+        eyebrowLine,
+        heading,
+        titleLine,
+        ...copy,
+        media,
+        mediaImage,
+        ...credentials,
+      ].filter(Boolean);
+
+      animated.forEach((element) => {
+        element.style.removeProperty("visibility");
+        element.style.removeProperty("opacity");
+        element.style.removeProperty("transform");
+        element.style.removeProperty("clip-path");
+      });
+    }
+
     document.addEventListener("ms:intro-start", () => {
       cycle += 1;
+
+      if (timeline) {
+        timeline.kill();
+        timeline = null;
+      }
+
+      // Match the first-load state so every replay animates from the start.
+      resetHero();
+      root.classList.add("hero-anim");
+
+      if (heroFallback) window.clearTimeout(heroFallback);
+      heroFallback = window.setTimeout(() => {
+        heroFallback = 0;
+        root.classList.remove("hero-anim");
+      }, 7000);
     });
     document.addEventListener("ms:intro-reveal", handleReveal);
     document.addEventListener("ms:intro-complete", handleReveal);
@@ -586,7 +627,7 @@ const practiceAreas = [
      ------------------------------------------------------------------------ */
 
   :global(html.hero-anim) .hero-band [data-hero-anim] {
-    visibility: hidden;
+    visibility: hidden !important;
   }
 
   .page-home .hero-band {
