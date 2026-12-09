@@ -9,7 +9,7 @@ Health Clinician. Built with [Astro](https://astro.build).
 | :------------ | :----------------------------------------------------------------- |
 | `/`           | Home — hero, about, current roles, philosophy, areas of practice    |
 | `/experience` | Experience timeline, education, skills, qualifications, community   |
-| `/contact`    | Contact details, copy-email button and a mailto message composer    |
+| `/gallery`    | Gallery collection, ready for photographs and community moments     |
 | `/404`        | Not-found page                                                      |
 
 ## Project Structure
@@ -17,9 +17,9 @@ Health Clinician. Built with [Astro](https://astro.build).
 ```text
 public/            Static assets served as-is (favicon, robots.txt)
 src/assets/        Images processed and optimised by Astro
-src/components/    Header and Footer
+src/components/    Header, Footer and intro loader
 src/layouts/       Shared HTML shell, meta tags and scroll-reveal script
-src/pages/         Routes (index, experience, contact, 404)
+src/pages/         Routes (index, experience, gallery, 404)
 src/styles/        Global design tokens, layout, buttons and shared elements
 ```
 
@@ -45,12 +45,14 @@ astro dev stop
 
 - **Page content** (roles, skills, qualifications, contact details) lives in the
   frontmatter arrays at the top of each file in `src/pages/`.
-- **Portrait** — replace `src/assets/manish.jpeg`; Astro regenerates responsive
-  WebP versions at build time.
+- **Portrait and hero photograph** — replace `src/assets/manish.jpeg` or
+  `src/assets/hero.jpeg`; Astro regenerates responsive WebP versions at build
+  time.
+- **Gallery** — add photographs and captions to `src/pages/gallery.astro`.
 - **Design tokens** — colours, spacing and fonts are defined in
   `src/styles/global.css`.
-- **Contact form** — the form opens the visitor's email client using a `mailto:`
-  link. Nothing is submitted to or stored on the site.
+- **Contact** — email and phone links open the visitor's mail or phone app.
+  Nothing is submitted to or stored on the site.
 
 ## Deployment
 

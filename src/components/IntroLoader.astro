@@ -1,0 +1,446 @@
+---
+const sentence =
+  "I believe every person has a story, strengths and the right to be heard.";
+---
+
+<div class="intro-loader" data-intro-loader>
+  <div class="intro-panel intro-panel--top">
+    <p class="intro-line intro-line--top">
+      <span class="intro-word" aria-hidden="true">I</span>{" "}
+      <span class="intro-word" aria-hidden="true">believe</span>{" "}
+      <span class="intro-word" aria-hidden="true">every</span>{" "}
+      <span class="intro-word" aria-hidden="true">person</span>{" "}
+      <span class="intro-word" aria-hidden="true">has</span>{" "}
+      <span class="intro-word" aria-hidden="true">a</span>{" "}
+      <span class="intro-word" aria-hidden="true">story,</span>{" "}
+      <span class="intro-word" aria-hidden="true">strengths</span>{" "}
+      <span class="intro-word" aria-hidden="true">and</span>{" "}
+      <span class="intro-word" aria-hidden="true">the</span>{" "}
+      <span class="intro-word" aria-hidden="true">right</span>{" "}
+      <span class="intro-word" aria-hidden="true">to</span>{" "}
+      <span class="intro-word" aria-hidden="true">be</span>{" "}
+      <span class="intro-word" aria-hidden="true">heard.</span>
+    </p>
+  </div>
+
+  <div class="intro-panel intro-panel--bottom">
+    <p class="intro-line intro-line--bottom">
+      <span class="intro-word" aria-hidden="true">I</span>{" "}
+      <span class="intro-word" aria-hidden="true">believe</span>{" "}
+      <span class="intro-word" aria-hidden="true">every</span>{" "}
+      <span class="intro-word" aria-hidden="true">person</span>{" "}
+      <span class="intro-word" aria-hidden="true">has</span>{" "}
+      <span class="intro-word" aria-hidden="true">a</span>{" "}
+      <span class="intro-word" aria-hidden="true">story,</span>{" "}
+      <span class="intro-word" aria-hidden="true">strengths</span>{" "}
+      <span class="intro-word" aria-hidden="true">and</span>{" "}
+      <span class="intro-word" aria-hidden="true">the</span>{" "}
+      <span class="intro-word" aria-hidden="true">right</span>{" "}
+      <span class="intro-word" aria-hidden="true">to</span>{" "}
+      <span class="intro-word" aria-hidden="true">be</span>{" "}
+      <span class="intro-word" aria-hidden="true">heard.</span>
+    </p>
+  </div>
+
+  <p class="intro-sr" role="status" aria-atomic="true">{sentence}</p>
+  <div class="intro-seam" aria-hidden="true"></div>
+  <button type="button" class="intro-skip">Skip intro</button>
+</div>
+
+<style>
+  .intro-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  :global(html[data-intro="pending"]) .intro-loader,
+  :global(html[data-intro="playing"]) .intro-loader {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  :global(html.intro-lock) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  .intro-panel {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+    height: 50svh;
+    z-index: 1;
+    overflow: hidden;
+    background-color: var(--color-bg, #f6f3ec);
+    will-change: transform;
+  }
+
+  .intro-panel--top {
+    top: 0;
+  }
+
+  .intro-panel--bottom {
+    top: 50vh;
+    top: 50svh;
+  }
+
+  .intro-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    max-width: 90rem;
+    margin-block: 0;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    color: #0f2a43;
+    font-family: var(--font-heading);
+    font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    text-align: center;
+    overflow-wrap: break-word;
+  }
+
+  .intro-line--top {
+    bottom: 0;
+    transform: translateY(50%);
+  }
+
+  .intro-line--bottom {
+    top: 0;
+    transform: translateY(-50%);
+  }
+
+  .intro-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(14px);
+    will-change: transform, opacity, filter;
+  }
+
+  .intro-seam {
+    position: absolute;
+    top: 50vh;
+    top: 50svh;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 2px;
+    background-color: #e8a13d;
+    transform: scaleX(0);
+    transform-origin: left center;
+    will-change: transform, opacity;
+    pointer-events: none;
+  }
+
+  .intro-skip {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    right: max(1.25rem, env(safe-area-inset-right, 0px));
+    bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    z-index: 3;
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border: 1px solid rgba(15, 42, 67, 0.25);
+    border-radius: 999px;
+    background-color: transparent;
+    color: #0f2a43;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .intro-skip:hover {
+    border-color: rgba(15, 42, 67, 0.42);
+    background-color: rgba(15, 42, 67, 0.06);
+  }
+
+  .intro-skip:focus-visible {
+    outline: 2px solid #0f2a43;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px rgba(232, 161, 61, 0.35);
+  }
+
+  .intro-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro-skip {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.querySelector(".intro-loader");
+    if (!root) return;
+
+    const html = document.documentElement;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+      root.remove();
+      return;
+    }
+
+    const topPanel = root.querySelector(".intro-panel--top");
+    const bottomPanel = root.querySelector(".intro-panel--bottom");
+    const seam = root.querySelector(".intro-seam");
+    const skipButton = root.querySelector(".intro-skip");
+    const words = root.querySelectorAll(".intro-word");
+
+    if (!topPanel || !bottomPanel || !seam || !skipButton || !words.length) {
+      root.remove();
+      return;
+    }
+
+    let tl = null;
+    let watchdog = 0;
+    let dismissFrame = 0;
+    let running = false;
+    let lockApplied = false;
+    let inertTargets = [];
+    let returnFocus = null;
+    let gsapPromise = null;
+
+    function applyInert(element) {
+      if (!element || element === root) return;
+      if (!element.hasAttribute("inert")) {
+        element.setAttribute("inert", "");
+        inertTargets.push(element);
+      }
+    }
+
+    function clearInert() {
+      inertTargets.forEach((element) => element.removeAttribute("inert"));
+      inertTargets = [];
+    }
+
+    function announce(name) {
+      document.dispatchEvent(new CustomEvent(name));
+    }
+
+    function loadGsap() {
+      if (!gsapPromise) {
+        gsapPromise = import("gsap")
+          .then((module) => module.gsap || module.default || null)
+          .catch(() => {
+            gsapPromise = null;
+            return null;
+          });
+      }
+
+      return gsapPromise;
+    }
+
+    function resetVisuals() {
+      words.forEach((word) => {
+        word.style.removeProperty("opacity");
+        word.style.removeProperty("transform");
+        word.style.removeProperty("filter");
+      });
+
+      topPanel.style.removeProperty("transform");
+      bottomPanel.style.removeProperty("transform");
+      seam.style.removeProperty("transform");
+      seam.style.removeProperty("opacity");
+      skipButton.style.removeProperty("opacity");
+      skipButton.style.removeProperty("visibility");
+    }
+
+    function complete() {
+      if (!running) return;
+      running = false;
+
+      if (dismissFrame) {
+        window.cancelAnimationFrame(dismissFrame);
+        dismissFrame = 0;
+      }
+
+      if (watchdog) {
+        window.clearTimeout(watchdog);
+        watchdog = 0;
+      }
+
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pagehide", onPageHide);
+      skipButton.removeEventListener("click", dismiss);
+
+      if (tl) {
+        tl.kill();
+        tl = null;
+      }
+
+      clearInert();
+
+      if (lockApplied) {
+        html.classList.remove("intro-lock");
+        lockApplied = false;
+      }
+
+      html.dataset.intro = "done";
+      root.hidden = true;
+      announce("ms:intro-complete");
+
+      const focusTarget = returnFocus;
+      returnFocus = null;
+
+      if (focusTarget && focusTarget.isConnected) {
+        focusTarget.focus({ preventScroll: true });
+      }
+    }
+
+    function dismiss() {
+      if (!running) return;
+
+      if (dismissFrame) window.cancelAnimationFrame(dismissFrame);
+
+      if (tl) tl.progress(1, true);
+
+      dismissFrame = window.requestAnimationFrame(() => {
+        dismissFrame = 0;
+        complete();
+      });
+    }
+
+    function onKeyDown(event) {
+      if (event.key === "Escape") dismiss();
+    }
+
+    function onPageHide() {
+      returnFocus = null;
+      complete();
+    }
+
+    async function start(isReplay) {
+      if (running) return;
+      running = true;
+
+      returnFocus =
+        isReplay && document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+
+      resetVisuals();
+      root.hidden = false;
+      html.dataset.intro = "playing";
+      announce("ms:intro-start");
+
+      if (isReplay) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+
+      html.classList.add("intro-lock");
+      lockApplied = true;
+
+      applyInert(document.querySelector(".site-header"));
+      applyInert(document.querySelector(".site-footer"));
+
+      const main = document.querySelector("#main-content");
+      if (main) {
+        Array.from(main.children).forEach((child) => {
+          if (child !== root) applyInert(child);
+        });
+      }
+
+      skipButton.addEventListener("click", dismiss);
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("pagehide", onPageHide);
+      watchdog = window.setTimeout(complete, 7000);
+
+      const gsap = await loadGsap();
+
+      if (!running) return;
+      if (!gsap) {
+        complete();
+        return;
+      }
+
+      try {
+        sessionStorage.setItem("ms-intro-played", "1");
+      } catch {
+        // Storage can be unavailable; the intro still behaves correctly.
+      }
+
+      const perCopy = Math.max(1, Math.floor(words.length / 2));
+
+      tl = gsap.timeline({ paused: true, onComplete: complete });
+
+      tl.to(
+        skipButton,
+        { autoAlpha: 1, duration: 0.4, ease: "power2.out" },
+        0.9
+      )
+        .fromTo(
+          words,
+          { opacity: 0, y: 18, filter: "blur(3px)" },
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            duration: 0.65,
+            ease: "power3.out",
+            stagger: (index) => (index % perCopy) * 0.07,
+          },
+          0.3
+        )
+        .to(skipButton, { autoAlpha: 0, duration: 0.2 }, 2.35)
+        .to(seam, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 1.85)
+        .to(
+          topPanel,
+          { yPercent: -100, duration: 0.9, ease: "power4.inOut" },
+          2.5
+        )
+        .to(
+          bottomPanel,
+          { yPercent: 100, duration: 0.9, ease: "power4.inOut" },
+          2.5
+        )
+        .to(seam, { opacity: 0, duration: 0.35 }, 2.55)
+        .call(() => announce("ms:intro-reveal"), undefined, 2.5);
+
+      tl.play(0);
+    }
+
+    document.querySelectorAll("[data-intro-replay]").forEach((button) => {
+      button.addEventListener("click", () => {
+        void start(true);
+      });
+    });
+
+    html.dataset.introReady = "true";
+
+    if (html.dataset.intro === "pending") {
+      void start(false);
+    } else {
+      root.hidden = true;
+    }
+  })();
+</script>

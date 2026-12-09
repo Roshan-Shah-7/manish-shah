@@ -1,0 +1,288 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const collections = [
+  {
+    title: "Community events",
+    detail: "Gatherings, celebrations and shared milestones.",
+  },
+  {
+    title: "Professional practice",
+    detail: "Learning, supervision and multidisciplinary teamwork.",
+  },
+  {
+    title: "Advocacy and research",
+    detail: "Conversations, forums and work towards social change.",
+  },
+  {
+    title: "Education and training",
+    detail: "Workshops, presentations and professional development.",
+  },
+  {
+    title: "Volunteering",
+    detail: "Time given to community organisations and local initiatives.",
+  },
+  {
+    title: "Everyday moments",
+    detail: "The quieter parts of connection, care and community.",
+  },
+];
+---
+
+<BaseLayout
+  title="Gallery | Manish Shah"
+  description="A growing gallery of photographs from Manish Shah's community engagement, professional practice and advocacy work."
+>
+  <div class="page-gallery">
+    <section class="section gallery-hero" aria-labelledby="page-heading">
+      <div class="container gallery-hero-inner">
+        <span class="eyebrow" data-reveal>Gallery</span>
+        <h1 id="page-heading" data-reveal data-reveal-delay="80">
+          Moments from practice and community.
+        </h1>
+        <p class="gallery-lead" data-reveal data-reveal-delay="160">
+          A visual record of community engagement, professional practice and
+          advocacy. Photographs will be added here with consent as the
+          collection grows.
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="section gallery-collection"
+      aria-labelledby="collection-heading"
+    >
+      <div class="container">
+        <div class="collection-header" data-reveal>
+          <div>
+            <span class="eyebrow">Collection in progress</span>
+            <h2 id="collection-heading">A gallery taking shape</h2>
+          </div>
+          <p class="collection-note">
+            Each series will hold moments from community life and professional
+            work. Images will be shared with the consent of the people and
+            organisations represented.
+          </p>
+        </div>
+
+        <ul class="gallery-grid">
+          {
+            collections.map((item, index) => (
+              <li
+                class="gallery-card"
+                data-reveal
+                data-reveal-delay={String((index % 3) * 80)}
+              >
+                <div class="gallery-frame" aria-hidden="true">
+                  <span class="gallery-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <svg
+                    class="gallery-icon"
+                    width="28"
+                    height="28"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="m21 15-5-5L5 21" />
+                  </svg>
+                  <span class="gallery-status">Photographs coming soon</span>
+                </div>
+                <div class="gallery-card-copy">
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class="section cta-band gallery-cta"
+      aria-labelledby="gallery-cta-heading"
+    >
+      <div class="grain-overlay" aria-hidden="true"></div>
+      <div class="container cta-inner" data-reveal>
+        <div class="cta-copy">
+          <h2 id="gallery-cta-heading" class="heading-light">
+            Explore the work behind the gallery
+          </h2>
+          <p class="cta-text">
+            The experience page brings together roles, education, skills and
+            community involvement.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-amber" href="/experience">View Experience</a>
+          <a
+            class="btn btn-ghost-light"
+            href="mailto:shahmanish54321@gmail.com"
+          >
+            Email Me
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-gallery {
+    overflow-x: clip;
+  }
+
+  .gallery-hero {
+    background-color: var(--mist);
+    border-top: none;
+    border-bottom: 1px solid rgba(23, 126, 104, 0.22);
+  }
+
+  .gallery-hero-inner {
+    padding-block: clamp(1rem, 4vw, 3rem);
+  }
+
+  .gallery-hero h1 {
+    max-width: 16ch;
+    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-2);
+    text-wrap: balance;
+  }
+
+  .gallery-lead {
+    max-width: 58ch;
+    font-size: 1.0625rem;
+    color: var(--color-muted);
+    margin-bottom: 0;
+    text-wrap: pretty;
+  }
+
+  .gallery-collection {
+    background-color: var(--color-bg);
+    border-top: none;
+    border-bottom: none;
+  }
+
+  .collection-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    align-items: end;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (min-width: 768px) {
+    .collection-header {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+      gap: var(--space-4);
+    }
+  }
+
+  .collection-header h2 {
+    margin-bottom: 0;
+  }
+
+  .collection-note {
+    max-width: 46ch;
+    color: var(--color-muted);
+    margin-bottom: 0;
+  }
+
+  .gallery-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+  }
+
+  @media (min-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .gallery-card {
+    margin-top: 0;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 10px rgba(15, 42, 67, 0.05);
+  }
+
+  .gallery-frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    aspect-ratio: 4 / 3;
+    padding: var(--space-2);
+    background-color: #ece8e1;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-muted);
+  }
+
+  .gallery-index {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--teal-text);
+  }
+
+  .gallery-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(15, 42, 67, 0.32);
+  }
+
+  .gallery-status {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .gallery-card-copy {
+    padding: var(--space-2);
+  }
+
+  .gallery-card-copy h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    margin-bottom: 0.35rem;
+  }
+
+  .gallery-card-copy p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-muted);
+    margin-bottom: 0;
+  }
+
+  .gallery-cta {
+    border-top: 1px solid rgba(123, 160, 152, 0.3);
+  }
+</style>

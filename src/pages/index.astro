@@ -1,7 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import IntroLoader from "../components/IntroLoader.astro";
 import portrait from "../assets/manish.jpeg";
+import heroImage from "../assets/hero.jpeg";
 
 const highlights = [
   {
@@ -51,58 +53,151 @@ const practiceAreas = [
   title="Manish Shah | Social Worker | Mental Health Clinician"
   description="Manish Shah is a Sydney-based Social Worker and Mental Health Clinician working in older people's mental health, psychosocial support, dementia care, aged care and community development."
 >
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const pathname = window.location.pathname.replace(/\/index\.html$/, "/");
+      const isHome = pathname === "/";
+
+      let played = false;
+      try {
+        played = window.sessionStorage.getItem("ms-intro-played") !== null;
+      } catch {
+        played = false;
+      }
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      root.dataset.intro =
+        isHome && !played && !reducedMotion ? "pending" : "skipped";
+    })();
+  </script>
+
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (reducedMotion) return;
+
+      root.classList.add("hero-anim");
+      window.setTimeout(() => {
+        root.classList.remove("hero-anim");
+      }, 7000);
+    })();
+  </script>
+
+  <IntroLoader />
+
   <div class="page-home">
-    <section class="section hero-band" aria-labelledby="hero-heading">
+    <section
+      class="section hero-band"
+      aria-labelledby="hero-heading"
+      data-hero
+    >
       <div class="container hero-container">
         <div class="hero-grid">
-          <div class="hero-content" data-reveal>
-            <p class="hero-eyebrow">Social Work &middot; Mental Health &middot; Community</p>
-            <h1 id="hero-heading">Manish Shah</h1>
-            <p class="hero-role">Social Worker &amp; Mental Health Clinician</p>
-            <p class="hero-intro">
+          <div class="hero-copy">
+            <p class="hero-eyebrow" data-hero-anim>
+              <span class="hero-eyebrow-line" aria-hidden="true"></span>
+              <span>Social Work &middot; Mental Health &middot; Community</span>
+            </p>
+            <h1 id="hero-heading" data-hero-anim>
+              <span class="hero-title-mask">
+                <span class="hero-title-line">Manish Shah</span>
+              </span>
+            </h1>
+            <p class="hero-role" data-hero-anim>
+              Social Worker &amp; Mental Health Clinician
+            </p>
+            <p class="hero-intro" data-hero-anim>
               I support older people and communities through compassionate mental
               health practice, psychosocial support, and person-centred care.
             </p>
 
-            <div class="hero-actions">
-              <a class="btn" href="/contact">Let's Connect</a>
-              <a class="btn btn-secondary" href="/experience">View Experience</a>
+            <div class="hero-actions" data-hero-anim>
+              <a class="btn" href="/experience">View Experience</a>
+              <a class="btn btn-secondary" href="/gallery">View Gallery</a>
             </div>
           </div>
 
-          <aside
-            class="hero-aside"
-            aria-labelledby="credentials-heading"
-            data-reveal
-            data-reveal-delay="120"
-          >
-            <p class="hero-aside-label" id="credentials-heading">
-              Credentials &amp; Current Role
-            </p>
-            <dl class="credential-list">
-              <div class="credential-item">
-                <dt>Qualification</dt>
-                <dd>
-                  <strong>Master of Social Work (Qualifying)</strong>
-                  <span>Australian College of Applied Professions (ACAP)</span>
-                </dd>
-              </div>
-              <div class="credential-item">
-                <dt>Professional Membership</dt>
-                <dd>
-                  <strong>Current Member</strong>
-                  <span>Australian Association of Social Workers (AASW)</span>
-                </dd>
-              </div>
-              <div class="credential-item">
-                <dt>Current Role</dt>
-                <dd>
-                  <strong>Mental Health Clinician</strong>
-                  <span>Older Persons' Mental Health, NSW Health</span>
-                </dd>
-              </div>
-            </dl>
-          </aside>
+          <figure class="hero-figure" data-hero-anim>
+            <div class="hero-figure-frame">
+              <Image
+                src={heroImage}
+                alt="Group photograph at a United Nations Association of Australia, NSW Division community event."
+                widths={[480, 720, 960, 1280]}
+                sizes="(min-width: 960px) 520px, (min-width: 640px) 84vw, 92vw"
+                format="webp"
+                quality={82}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                class="hero-figure-img"
+              />
+            </div>
+            <figcaption class="hero-figure-caption">
+              <span class="hero-figure-label">
+                United Nations Association of Australia
+              </span>
+              <span class="hero-figure-meta">
+                NSW Division &middot; Community engagement and advocacy
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-credentials" aria-labelledby="credentials-heading">
+          <p class="hero-aside-label" id="credentials-heading">
+            Credentials &amp; Current Role
+          </p>
+          <dl class="credential-list">
+            <div class="credential-item" data-hero-anim>
+              <dt>Qualification</dt>
+              <dd>
+                <strong>Master of Social Work (Qualifying)</strong>
+                <span>Australian College of Applied Professions (ACAP)</span>
+              </dd>
+            </div>
+            <div class="credential-item" data-hero-anim>
+              <dt>Professional Membership</dt>
+              <dd>
+                <strong>Current Member</strong>
+                <span>Australian Association of Social Workers (AASW)</span>
+              </dd>
+            </div>
+            <div class="credential-item" data-hero-anim>
+              <dt>Current Role</dt>
+              <dd>
+                <strong>Mental Health Clinician</strong>
+                <span>Older Persons' Mental Health, NSW Health</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hero-replay-wrap">
+        <div class="container">
+          <button type="button" class="hero-replay" data-intro-replay>
+            <svg
+              class="hero-replay-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 256 256"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"
+              />
+            </svg>
+            <span>Replay intro</span>
+          </button>
         </div>
       </div>
     </section>
@@ -307,18 +402,175 @@ const practiceAreas = [
           </p>
         </div>
         <div class="cta-actions">
-          <a class="btn btn-amber" href="/contact">Contact Me</a>
           <a
-            class="btn btn-ghost-light"
+            class="btn btn-amber"
             href="mailto:shahmanish54321@gmail.com"
           >
             Email Me
           </a>
+          <a class="btn btn-ghost-light" href="/gallery">View Gallery</a>
         </div>
       </div>
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const hero = document.querySelector("[data-hero]");
+    if (!hero) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+      root.classList.remove("hero-anim");
+      return;
+    }
+
+    const eyebrow = hero.querySelector(".hero-eyebrow");
+    const eyebrowLine = hero.querySelector(".hero-eyebrow-line");
+    const heading = hero.querySelector("h1");
+    const titleLine = hero.querySelector(".hero-title-line");
+    const copy = [
+      hero.querySelector(".hero-role"),
+      hero.querySelector(".hero-intro"),
+      hero.querySelector(".hero-actions"),
+    ].filter(Boolean);
+    const media = hero.querySelector(".hero-figure");
+    const mediaImage = hero.querySelector(".hero-figure-img");
+    const credentials = hero.querySelectorAll(".credential-item");
+
+    let gsapPromise = null;
+    let timeline = null;
+    let cycle = 0;
+    let playedCycle = -1;
+
+    function loadGsap() {
+      if (!gsapPromise) {
+        gsapPromise = import("gsap")
+          .then((module) => module.gsap || module.default || null)
+          .catch(() => {
+            gsapPromise = null;
+            return null;
+          });
+      }
+
+      return gsapPromise;
+    }
+
+    async function reveal() {
+      const gsap = await loadGsap();
+
+      if (!gsap) {
+        root.classList.remove("hero-anim");
+        return;
+      }
+
+      if (timeline) timeline.kill();
+
+      timeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "power3.out" },
+      });
+
+      if (media) {
+        gsap.set(media, {
+          visibility: "visible",
+          clipPath: "inset(0 0 100% 0)",
+        });
+        timeline.to(
+          media,
+          {
+            clipPath: "inset(0 0 0% 0)",
+            duration: 1,
+            ease: "power3.inOut",
+          },
+          0
+        );
+      }
+
+      if (mediaImage) {
+        gsap.set(mediaImage, { scale: 1.08 });
+        timeline.to(
+          mediaImage,
+          { scale: 1, duration: 1.4, ease: "power3.out" },
+          0
+        );
+      }
+
+      if (eyebrow) {
+        gsap.set(eyebrow, { visibility: "visible" });
+        timeline.fromTo(
+          eyebrow,
+          { y: 12, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55 },
+          0.08
+        );
+      }
+
+      if (eyebrowLine) {
+        timeline.fromTo(
+          eyebrowLine,
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.8, ease: "power3.inOut" },
+          0.12
+        );
+      }
+
+      if (heading && titleLine) {
+        gsap.set(heading, { visibility: "visible" });
+        timeline.fromTo(
+          titleLine,
+          { yPercent: 112 },
+          { yPercent: 0, duration: 0.9, ease: "power4.out" },
+          0.16
+        );
+      }
+
+      if (copy.length) {
+        timeline.fromTo(
+          copy,
+          { y: 18, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.08 },
+          0.3
+        );
+      }
+
+      if (credentials.length) {
+        timeline.fromTo(
+          credentials,
+          { y: 14, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08 },
+          0.42
+        );
+      }
+
+      root.classList.remove("hero-anim");
+      timeline.play(0);
+    }
+
+    function handleReveal() {
+      if (playedCycle === cycle) return;
+      playedCycle = cycle;
+      void reveal();
+    }
+
+    document.addEventListener("ms:intro-start", () => {
+      cycle += 1;
+    });
+    document.addEventListener("ms:intro-reveal", handleReveal);
+    document.addEventListener("ms:intro-complete", handleReveal);
+
+    const introState = root.dataset.intro;
+    if (introState !== "pending" && introState !== "playing") {
+      playedCycle = cycle;
+      void reveal();
+    }
+  })();
+</script>
 
 <style>
   .page-home {
@@ -333,15 +585,24 @@ const practiceAreas = [
      1. Hero
      ------------------------------------------------------------------------ */
 
+  :global(html.hero-anim) .hero-band [data-hero-anim] {
+    visibility: hidden;
+  }
+
   .page-home .hero-band {
     position: relative;
     overflow: clip;
-    background:
-      radial-gradient(ellipse 70% 55% at 85% 15%, rgba(46, 125, 107, 0.08), transparent 60%),
-      linear-gradient(180deg, #fcfbf9 0%, var(--color-bg) 100%);
+    background-color: var(--color-bg);
     border-top: none;
     border-bottom: 1px solid var(--color-border);
-    padding-block: clamp(3.5rem, 7vw, 6rem);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-bottom: clamp(4rem, 5.5vw, 5rem);
+  }
+
+  @media (max-width: 959px) {
+    .page-home .hero-band {
+      padding-bottom: 4rem;
+    }
   }
 
   .hero-container {
@@ -351,14 +612,19 @@ const practiceAreas = [
   .hero-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
+    gap: clamp(2rem, 5vw, 3.5rem);
     align-items: center;
   }
 
   @media (min-width: 960px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      gap: clamp(2.5rem, 4vw, 3.5rem);
     }
+  }
+
+  .hero-copy {
+    max-width: 38rem;
   }
 
   .hero-eyebrow {
@@ -373,19 +639,33 @@ const practiceAreas = [
     margin-bottom: var(--space-3);
   }
 
-  .hero-eyebrow::before {
-    content: "";
+  .hero-eyebrow-line {
+    flex-shrink: 0;
     width: 2rem;
     height: 1px;
-    background-color: var(--color-accent);
+    background-color: currentColor;
+    transform-origin: left center;
   }
 
   .hero-band h1 {
-    font-size: clamp(3rem, 7vw, 5rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-size: clamp(3.1rem, 6.4vw, 5.1rem);
+    line-height: 0.96;
+    letter-spacing: -0.04em;
     color: var(--color-primary);
     margin-bottom: var(--space-2);
+  }
+
+  .hero-title-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .hero-title-line {
+    display: block;
+    transform-origin: left center;
+    will-change: transform;
   }
 
   .hero-role {
@@ -409,14 +689,128 @@ const practiceAreas = [
     gap: 0.75rem 1rem;
   }
 
-  .hero-aside {
-    background-color: rgba(255, 255, 255, 0.72);
+  .hero-figure {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    padding: var(--space-3);
-    backdrop-filter: blur(4px);
-    box-shadow: 0 2px 10px rgba(15, 42, 67, 0.05);
-    align-self: center;
+    box-shadow: 0 18px 45px rgba(11, 31, 51, 0.14);
+  }
+
+  .hero-figure-frame {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background-color: #e8e4de;
+  }
+
+  .hero-figure-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    transform-origin: center;
+  }
+
+  .hero-figure-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero-figure-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--teal-text);
+  }
+
+  .hero-figure-meta {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .hero-replay-wrap {
+    position: absolute;
+    right: 0;
+    bottom: 0.5rem;
+    left: 0;
+    z-index: 2;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  :global(html[data-intro-ready]) .hero-replay-wrap {
+    visibility: visible;
+  }
+
+  .hero-replay-wrap .container {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .hero-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.6);
+    color: var(--color-muted);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.25rem;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-replay:hover {
+    border-color: rgba(15, 42, 67, 0.3);
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+  }
+
+  .hero-replay:active {
+    transform: translateY(1px);
+  }
+
+  .hero-replay-icon {
+    flex-shrink: 0;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-replay:hover .hero-replay-icon {
+    transform: rotate(-45deg);
+  }
+
+  .hero-credentials {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 960px) {
+    .hero-credentials {
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: start;
+    }
   }
 
   .hero-aside-label {
@@ -425,29 +819,27 @@ const practiceAreas = [
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
-    margin-bottom: var(--space-2);
+    margin-bottom: 0;
   }
 
   .credential-list {
     margin: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 768px) {
+    .credential-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
   }
 
   .credential-item {
-    display: grid;
-    gap: 0.25rem;
-    padding-block: 0.85rem;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .credential-item:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-
-  .credential-item:last-child {
-    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
   }
 
   .credential-item dt {
@@ -825,12 +1217,20 @@ const practiceAreas = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hero-replay-wrap {
+      display: none;
+    }
+
+    .hero-replay,
+    .hero-replay-icon,
     .highlight-card::before,
     .practice-item,
     .link-arrow {
       transition: none;
     }
 
+    .hero-replay:hover .hero-replay-icon,
+    .hero-replay:active,
     .practice-item:hover,
     .highlights-link:hover .link-arrow {
       transform: none;

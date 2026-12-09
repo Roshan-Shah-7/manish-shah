@@ -15,10 +15,10 @@ const connectLinks = [
     icon: "phone",
   },
   {
-    label: "Send a Message",
-    meta: "Open contact composer",
-    href: "/contact#compose",
-    icon: "message",
+    label: "Gallery",
+    meta: "Photographs and community moments",
+    href: "/gallery",
+    icon: "gallery",
   },
 ];
 
@@ -33,7 +33,7 @@ const focusLines = [
 const navLinks = [
   { href: "/", label: "HOME" },
   { href: "/experience", label: "EXPERIENCE & COMMUNITY" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/gallery", label: "GALLERY" },
 ];
 ---
 
@@ -86,10 +86,26 @@ const navLinks = [
                       />
                     </svg>
                   )}
-                  {item.icon === "message" && (
+                  {item.icon === "gallery" && (
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect
+                        x="3"
+                        y="3"
+                        width="18"
+                        height="18"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      />
+                      <circle
+                        cx="8.5"
+                        cy="8.5"
+                        r="1.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                      />
                       <path
-                        d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                        d="m21 15-5-5L5 21"
                         stroke="currentColor"
                         stroke-width="1.8"
                         stroke-linecap="round"
