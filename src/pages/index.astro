@@ -59,6 +59,13 @@ const practiceAreas = [
       const pathname = window.location.pathname.replace(/\/index\.html$/, "/");
       const isHome = pathname === "/";
 
+      const navEntry =
+        typeof performance !== "undefined" &&
+        typeof performance.getEntriesByType === "function"
+          ? performance.getEntriesByType("navigation")[0]
+          : null;
+      const isReload = Boolean(navEntry && navEntry.type === "reload");
+
       let played = false;
       try {
         played = window.sessionStorage.getItem("ms-intro-played") !== null;
@@ -71,7 +78,9 @@ const practiceAreas = [
       ).matches;
 
       root.dataset.intro =
-        isHome && !played && !reducedMotion ? "pending" : "skipped";
+        isHome && (!played || isReload) && !reducedMotion
+          ? "pending"
+          : "skipped";
     })();
   </script>
 

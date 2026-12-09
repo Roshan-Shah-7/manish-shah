@@ -56,7 +56,7 @@ const sentence =
     visibility: hidden;
     pointer-events: none;
     user-select: none;
-    background-color: #ffffff;
+    background-color: transparent;
   }
 
   :global(html[data-intro="pending"]) .intro-loader,
@@ -197,9 +197,14 @@ const sentence =
 </style>
 
 <script>
+  import type { gsap as gsapValue } from "gsap";
+
+  type GsapInstance = typeof gsapValue;
+  type GsapTimeline = ReturnType<GsapInstance["timeline"]>;
+
   (() => {
-    const root = document.querySelector(".intro-loader");
-    if (!root) return;
+    const rootEl = document.querySelector<HTMLElement>(".intro-loader");
+    if (!rootEl) return;
 
     const html = document.documentElement;
     const reducedMotion = window.matchMedia(
@@ -207,31 +212,37 @@ const sentence =
     ).matches;
 
     if (reducedMotion) {
-      root.remove();
+      rootEl.remove();
       return;
     }
 
-    const topPanel = root.querySelector(".intro-panel--top");
-    const bottomPanel = root.querySelector(".intro-panel--bottom");
-    const seam = root.querySelector(".intro-seam");
-    const skipButton = root.querySelector(".intro-skip");
-    const words = root.querySelectorAll(".intro-word");
+    const topEl = rootEl.querySelector<HTMLElement>(".intro-panel--top");
+    const bottomEl = rootEl.querySelector<HTMLElement>(".intro-panel--bottom");
+    const seamEl = rootEl.querySelector<HTMLElement>(".intro-seam");
+    const skipBtn = rootEl.querySelector<HTMLButtonElement>(".intro-skip");
+    const words = rootEl.querySelectorAll<HTMLElement>(".intro-word");
 
-    if (!topPanel || !bottomPanel || !seam || !skipButton || !words.length) {
-      root.remove();
+    if (!topEl || !bottomEl || !seamEl || !skipBtn || !words.length) {
+      rootEl.remove();
       return;
     }
 
-    let tl = null;
+    const root = rootEl;
+    const topPanel = topEl;
+    const bottomPanel = bottomEl;
+    const seam = seamEl;
+    const skipButton = skipBtn;
+
+    let tl: GsapTimeline | null = null;
     let watchdog = 0;
     let dismissFrame = 0;
     let running = false;
     let lockApplied = false;
-    let inertTargets = [];
-    let returnFocus = null;
-    let gsapPromise = null;
+    let inertTargets: Element[] = [];
+    let returnFocus: HTMLElement | null = null;
+    let gsapPromise: Promise<GsapInstance | null> | null = null;
 
-    function applyInert(element) {
+    function applyInert(element: Element | null): void {
       if (!element || element === root) return;
       if (!element.hasAttribute("inert")) {
         element.setAttribute("inert", "");
@@ -239,16 +250,16 @@ const sentence =
       }
     }
 
-    function clearInert() {
+    function clearInert(): void {
       inertTargets.forEach((element) => element.removeAttribute("inert"));
       inertTargets = [];
     }
 
-    function announce(name) {
+    function announce(name: string): void {
       document.dispatchEvent(new CustomEvent(name));
     }
 
-    function loadGsap() {
+    function loadGsap(): Promise<GsapInstance | null> {
       if (!gsapPromise) {
         gsapPromise = import("gsap")
           .then((module) => module.gsap || module.default || null)
@@ -261,7 +272,7 @@ const sentence =
       return gsapPromise;
     }
 
-    function resetVisuals() {
+    function resetVisuals(): void {
       words.forEach((word) => {
         word.style.removeProperty("opacity");
         word.style.removeProperty("transform");
@@ -269,14 +280,16 @@ const sentence =
       });
 
       topPanel.style.removeProperty("transform");
+      topPanel.style.removeProperty("opacity");
       bottomPanel.style.removeProperty("transform");
+      bottomPanel.style.removeProperty("opacity");
       seam.style.removeProperty("transform");
       seam.style.removeProperty("opacity");
       skipButton.style.removeProperty("opacity");
       skipButton.style.removeProperty("visibility");
     }
 
-    function complete() {
+    function complete(): void {
       if (!running) return;
       running = false;
 
@@ -318,7 +331,7 @@ const sentence =
       }
     }
 
-    function dismiss() {
+    function dismiss(): void {
       if (!running) return;
 
       if (dismissFrame) window.cancelAnimationFrame(dismissFrame);
@@ -331,16 +344,16 @@ const sentence =
       });
     }
 
-    function onKeyDown(event) {
+    function onKeyDown(event: KeyboardEvent): void {
       if (event.key === "Escape") dismiss();
     }
 
-    function onPageHide() {
+    function onPageHide(): void {
       returnFocus = null;
       complete();
     }
 
-    async function start(isReplay) {
+    async function start(isReplay: boolean): Promise<void> {
       if (running) return;
       running = true;
 
@@ -360,7 +373,7 @@ const sentence =
       announce("ms:intro-start");
 
       if (isReplay) {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
       }
 
       html.classList.add("intro-lock");
@@ -398,12 +411,10 @@ const sentence =
 
       const perCopy = Math.max(1, Math.floor(words.length / 2));
 
-      // Explicitly restore every animated start value. This keeps a replay
-      // visually identical to the first run even if GSAP left inline styles
-      // from the previous pass on the elements.
+      // Explicitly restore every animated start value so replays match the first run.
       gsap.set(words, { opacity: 0, y: 18, filter: "blur(3px)" });
-      gsap.set(topPanel, { yPercent: 0 });
-      gsap.set(bottomPanel, { yPercent: 0 });
+      gsap.set(topPanel, { yPercent: 0, opacity: 1 });
+      gsap.set(bottomPanel, { yPercent: 0, opacity: 1 });
       gsap.set(seam, { scaleX: 0, opacity: 1 });
       gsap.set(skipButton, { autoAlpha: 0 });
 
@@ -422,7 +433,7 @@ const sentence =
             filter: "blur(0px)",
             duration: 0.65,
             ease: "power3.out",
-            stagger: (index) => (index % perCopy) * 0.07,
+            stagger: (index: number) => (index % perCopy) * 0.07,
           },
           0.3
         )
@@ -430,15 +441,15 @@ const sentence =
         .to(seam, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 1.85)
         .to(
           topPanel,
-          { yPercent: -100, duration: 0.9, ease: "power4.inOut" },
-          2.5
+          { yPercent: -100, duration: 0.9, ease: "power2.inOut" },
+          2.45
         )
         .to(
           bottomPanel,
-          { yPercent: 100, duration: 0.9, ease: "power4.inOut" },
-          2.5
+          { yPercent: 100, duration: 0.9, ease: "power2.inOut" },
+          2.45
         )
-        .to(seam, { opacity: 0, duration: 0.35 }, 2.55)
+        .to(seam, { opacity: 0, duration: 0.25 }, 2.45)
         .call(() => announce("ms:intro-reveal"), undefined, 2.5);
 
       tl.play(0);
