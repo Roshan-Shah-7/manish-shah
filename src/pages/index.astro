@@ -425,9 +425,14 @@ const practiceAreas = [
 </BaseLayout>
 
 <script>
+  import type { gsap as gsapValue } from "gsap";
+
+  type GsapInstance = typeof gsapValue;
+  type GsapTimeline = ReturnType<GsapInstance["timeline"]>;
+
   (() => {
     const root = document.documentElement;
-    const hero = document.querySelector("[data-hero]");
+    const hero = document.querySelector<HTMLElement>("[data-hero]");
     if (!hero) return;
 
     const reducedMotion = window.matchMedia(
@@ -439,26 +444,26 @@ const practiceAreas = [
       return;
     }
 
-    const eyebrow = hero.querySelector(".hero-eyebrow");
-    const eyebrowLine = hero.querySelector(".hero-eyebrow-line");
-    const heading = hero.querySelector("h1");
-    const titleLine = hero.querySelector(".hero-title-line");
+    const eyebrow = hero.querySelector<HTMLElement>(".hero-eyebrow");
+    const eyebrowLine = hero.querySelector<HTMLElement>(".hero-eyebrow-line");
+    const heading = hero.querySelector<HTMLElement>("h1");
+    const titleLine = hero.querySelector<HTMLElement>(".hero-title-line");
     const copy = [
-      hero.querySelector(".hero-role"),
-      hero.querySelector(".hero-intro"),
-      hero.querySelector(".hero-actions"),
-    ].filter(Boolean);
-    const media = hero.querySelector(".hero-figure");
-    const mediaImage = hero.querySelector(".hero-figure-img");
-    const credentials = hero.querySelectorAll(".credential-item");
+      hero.querySelector<HTMLElement>(".hero-role"),
+      hero.querySelector<HTMLElement>(".hero-intro"),
+      hero.querySelector<HTMLElement>(".hero-actions"),
+    ].filter((el): el is HTMLElement => el !== null);
+    const media = hero.querySelector<HTMLElement>(".hero-figure");
+    const mediaImage = hero.querySelector<HTMLElement>(".hero-figure-img");
+    const credentials = hero.querySelectorAll<HTMLElement>(".credential-item");
 
-    let gsapPromise = null;
-    let timeline = null;
+    let gsapPromise: Promise<GsapInstance | null> | null = null;
+    let timeline: GsapTimeline | null = null;
     let heroFallback = 0;
     let cycle = 0;
     let playedCycle = -1;
 
-    function loadGsap() {
+    function loadGsap(): Promise<GsapInstance | null> {
       if (!gsapPromise) {
         gsapPromise = import("gsap")
           .then((module) => module.gsap || module.default || null)
@@ -471,7 +476,7 @@ const practiceAreas = [
       return gsapPromise;
     }
 
-    async function reveal() {
+    async function reveal(): Promise<void> {
       if (heroFallback) {
         window.clearTimeout(heroFallback);
         heroFallback = 0;
@@ -486,17 +491,18 @@ const practiceAreas = [
 
       if (timeline) timeline.kill();
 
-      timeline = gsap.timeline({
+      const nextTimeline = gsap.timeline({
         paused: true,
         defaults: { ease: "power3.out" },
       });
+      timeline = nextTimeline;
 
       if (media) {
         gsap.set(media, {
           visibility: "visible",
           clipPath: "inset(0 0 100% 0)",
         });
-        timeline.to(
+        nextTimeline.to(
           media,
           {
             clipPath: "inset(0 0 0% 0)",
@@ -509,7 +515,7 @@ const practiceAreas = [
 
       if (mediaImage) {
         gsap.set(mediaImage, { scale: 1.08 });
-        timeline.to(
+        nextTimeline.to(
           mediaImage,
           { scale: 1, duration: 1.4, ease: "power3.out" },
           0
@@ -518,7 +524,7 @@ const practiceAreas = [
 
       if (eyebrow) {
         gsap.set(eyebrow, { visibility: "visible" });
-        timeline.fromTo(
+        nextTimeline.fromTo(
           eyebrow,
           { y: 12, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.55 },
@@ -527,7 +533,7 @@ const practiceAreas = [
       }
 
       if (eyebrowLine) {
-        timeline.fromTo(
+        nextTimeline.fromTo(
           eyebrowLine,
           { scaleX: 0 },
           { scaleX: 1, duration: 0.8, ease: "power3.inOut" },
@@ -537,7 +543,7 @@ const practiceAreas = [
 
       if (heading && titleLine) {
         gsap.set(heading, { visibility: "visible" });
-        timeline.fromTo(
+        nextTimeline.fromTo(
           titleLine,
           { yPercent: 112 },
           { yPercent: 0, duration: 0.9, ease: "power4.out" },
@@ -546,7 +552,7 @@ const practiceAreas = [
       }
 
       if (copy.length) {
-        timeline.fromTo(
+        nextTimeline.fromTo(
           copy,
           { y: 18, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.08 },
@@ -555,7 +561,7 @@ const practiceAreas = [
       }
 
       if (credentials.length) {
-        timeline.fromTo(
+        nextTimeline.fromTo(
           credentials,
           { y: 14, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08 },
@@ -564,16 +570,16 @@ const practiceAreas = [
       }
 
       root.classList.remove("hero-anim");
-      timeline.play(0);
+      nextTimeline.play(0);
     }
 
-    function handleReveal() {
+    function handleReveal(): void {
       if (playedCycle === cycle) return;
       playedCycle = cycle;
       void reveal();
     }
 
-    function resetHero() {
+    function resetHero(): void {
       const animated = [
         eyebrow,
         eyebrowLine,
@@ -582,8 +588,8 @@ const practiceAreas = [
         ...copy,
         media,
         mediaImage,
-        ...credentials,
-      ].filter(Boolean);
+        ...Array.from(credentials),
+      ].filter((element): element is HTMLElement => element !== null);
 
       animated.forEach((element) => {
         element.style.removeProperty("visibility");
