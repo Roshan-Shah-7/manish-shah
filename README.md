@@ -1,43 +1,60 @@
-# Astro Starter Kit: Minimal
+# Manish Shah — Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
-```
+A static portfolio site for Manish Shah, a Sydney-based Social Worker and Mental
+Health Clinician. Built with [Astro](https://astro.build).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Pages
 
-## 🚀 Project Structure
+| Route         | Description                                                        |
+| :------------ | :----------------------------------------------------------------- |
+| `/`           | Home — hero, about, current roles, philosophy, areas of practice    |
+| `/experience` | Experience timeline, education, skills, qualifications, community   |
+| `/contact`    | Contact details, copy-email button and a mailto message composer    |
+| `/404`        | Not-found page                                                      |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+public/            Static assets served as-is (favicon, robots.txt)
+src/assets/        Images processed and optimised by Astro
+src/components/    Header and Footer
+src/layouts/       Shared HTML shell, meta tags and scroll-reveal script
+src/pages/         Routes (index, experience, contact, 404)
+src/styles/        Global design tokens, layout, buttons and shared elements
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```sh
+npm install        # Install dependencies
+npm run dev        # Start the dev server at http://localhost:4321
+npm run build      # Build the production site to ./dist
+npm run preview    # Preview the production build locally
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+The dev server can also be managed from the command line:
 
-## 🧞 Commands
+```sh
+astro dev --background
+astro dev status
+astro dev logs
+astro dev stop
+```
 
-All commands are run from the root of the project, from a terminal:
+## Editing content
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- **Page content** (roles, skills, qualifications, contact details) lives in the
+  frontmatter arrays at the top of each file in `src/pages/`.
+- **Portrait** — replace `src/assets/manish.jpeg`; Astro regenerates responsive
+  WebP versions at build time.
+- **Design tokens** — colours, spacing and fonts are defined in
+  `src/styles/global.css`.
+- **Contact form** — the form opens the visitor's email client using a `mailto:`
+  link. Nothing is submitted to or stored on the site.
 
-## 👀 Want to learn more?
+## Deployment
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+`npm run build` produces a fully static site in `dist/` that can be deployed to
+any static host (Netlify, Cloudflare Pages, GitHub Pages, Vercel, etc.). Set the
+`site` option in `astro.config.mjs` to your production URL when it is available
+so canonical and social metadata can be generated.

@@ -15,7 +15,7 @@ const location = "Sydney, New South Wales, Australia";
     <section class="section contact-hero" aria-labelledby="page-heading">
       <div class="grain-overlay" aria-hidden="true"></div>
       <div class="container contact-hero-inner">
-        <span class="eyebrow eyebrow-amber" data-reveal>Get in touch</span>
+        <span class="eyebrow eyebrow--amber" data-reveal>Get in touch</span>
         <h1 id="page-heading" data-reveal data-reveal-delay="80">Contact</h1>
         <p class="hero-lead" data-reveal data-reveal-delay="160">
           I welcome opportunities to connect with social workers, mental health
@@ -140,7 +140,12 @@ const location = "Sydney, New South Wales, Australia";
             a message below to open a pre-filled draft in your email client.
           </p>
 
-          <form class="composer-form" data-mailto-form novalidate>
+          <form
+            class="composer-form"
+            data-mailto-form
+            data-contact-email={email}
+            novalidate
+          >
             <div class="form-row">
               <div class="form-field">
                 <label for="sender-name">Your name</label>
@@ -203,35 +208,11 @@ const location = "Sydney, New South Wales, Australia";
 
 <style>
   .page-contact {
-    --ink: #0B1F33;
-    --navy-2: #16385C;
-    --teal: #177E68;
-    --teal-text: #126452;
-    --teal-bright: #3FA98C;
-    --amber: #E8A13D;
-    --amber-deep: #C97F1B;
-    --sage: #7BA098;
-    --ocean: #0E3A5C;
-    --vivid-blue: #3E7BFA;
-    --vivid-magenta: #C4459B;
-    --ochre: #8A5A22;
-    --mist: #EAF0EE;
-    --success: #1E7F4F;
-    --warning: #B97D10;
-    --info: #2C6E9B;
     overflow-x: clip;
   }
 
   .page-contact section[id] {
     scroll-margin-top: 5.5rem;
-  }
-
-  .grain-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /* ------------------------------------------------------------------------
@@ -255,10 +236,6 @@ const location = "Sydney, New South Wales, Australia";
   .contact-hero-inner {
     position: relative;
     z-index: 1;
-  }
-
-  .eyebrow-amber {
-    color: var(--amber);
   }
 
   .contact-hero h1 {
@@ -565,6 +542,8 @@ const location = "Sydney, New South Wales, Australia";
 
     if (!form || !msgInput || !submitBtn) return;
 
+    const contactEmail = form.getAttribute("data-contact-email") || "";
+
     const syncSubmitState = () => {
       submitBtn.disabled = msgInput.value.trim().length === 0;
     };
@@ -594,7 +573,7 @@ const location = "Sydney, New South Wales, Australia";
       if (bodyParts.length) bodyParts.push("");
       bodyParts.push(message);
 
-      const mailtoUrl = `mailto:shahmanish54321@gmail.com?subject=${encodeURIComponent(
+      const mailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(
         subject
       )}&body=${encodeURIComponent(bodyParts.join("\n"))}`;
 

@@ -11,6 +11,22 @@
   --color-muted: rgba(38, 50, 56, 0.72);
   --color-border: rgba(15, 42, 67, 0.12);
   --color-shadow: rgba(15, 42, 67, 0.08);
+  --ink: #0b1f33;
+  --navy-2: #16385c;
+  --teal: #177e68;
+  --teal-text: #126452;
+  --teal-bright: #3fa98c;
+  --amber: #e8a13d;
+  --amber-deep: #c97f1b;
+  --sage: #7ba098;
+  --ocean: #0e3a5c;
+  --vivid-blue: #3e7bfa;
+  --vivid-magenta: #c4459b;
+  --ochre: #8a5a22;
+  --mist: #eaf0ee;
+  --success: #1e7f4f;
+  --warning: #b97d10;
+  --info: #2c6e9b;
   --font-heading: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
@@ -459,6 +475,127 @@ a:hover {
   color: var(--color-primary);
 }
 
+.btn-amber {
+  background-color: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+
+.btn-amber:hover {
+  background-color: #f0b254;
+  border-color: #f0b254;
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(232, 161, 61, 0.32);
+}
+
+.btn-amber:active {
+  background-color: var(--amber-deep);
+  border-color: var(--amber-deep);
+  color: var(--ink);
+}
+
+.btn-amber:focus-visible {
+  outline-color: #ffffff;
+}
+
+.btn-ghost-light {
+  background-color: transparent;
+  border-color: rgba(247, 245, 241, 0.55);
+  color: #ffffff;
+}
+
+.btn-ghost-light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.btn-ghost-light:active {
+  background-color: rgba(247, 245, 241, 0.86);
+  border-color: rgba(247, 245, 241, 0.86);
+  color: var(--ink);
+}
+
+.btn-ghost-light:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Content Elements
+   -------------------------------------------------------------------------- */
+
+.eyebrow--amber {
+  color: var(--amber);
+}
+
+.date-pill {
+  display: inline-block;
+  padding: 0.22rem 0.68rem;
+  border-radius: 999px;
+  background-color: var(--mist);
+  border: 1px solid rgba(23, 126, 104, 0.28);
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.section.cta-band {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--ink) 0%,
+    var(--color-primary) 48%,
+    var(--teal) 100%
+  );
+  color: rgba(247, 245, 241, 0.92);
+  border-top: 1px solid rgba(123, 160, 152, 0.3);
+  border-bottom: none;
+}
+
+.heading-light {
+  color: #ffffff;
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .cta-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.cta-text {
+  color: rgba(234, 240, 238, 0.9);
+  margin-bottom: 0;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
 /* --------------------------------------------------------------------------
    Reusable Card Components
    -------------------------------------------------------------------------- */
@@ -522,12 +659,16 @@ a:hover {
    -------------------------------------------------------------------------- */
 
 [data-reveal] {
+  opacity: 1;
+}
+
+.js [data-reveal] {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.6s ease-out, transform 0.6s ease-out;
 }
 
-[data-reveal].is-visible {
+.js [data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -545,7 +686,7 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 
-  [data-reveal] {
+  .js [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;

@@ -619,35 +619,11 @@ const qualifications = [
 
 <style>
   .page-experience {
-    --ink: #0B1F33;
-    --navy-2: #16385C;
-    --teal: #177E68;
-    --teal-text: #126452;
-    --teal-bright: #3FA98C;
-    --amber: #E8A13D;
-    --amber-deep: #C97F1B;
-    --sage: #7BA098;
-    --ocean: #0E3A5C;
-    --vivid-blue: #3E7BFA;
-    --vivid-magenta: #C4459B;
-    --ochre: #8A5A22;
-    --mist: #EAF0EE;
-    --success: #1E7F4F;
-    --warning: #B97D10;
-    --info: #2C6E9B;
     overflow-x: clip;
   }
 
   .page-experience section[id] {
     scroll-margin-top: 5.5rem;
-  }
-
-  .grain-overlay {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /* ------------------------------------------------------------------------
@@ -869,18 +845,6 @@ const qualifications = [
     margin-bottom: 0;
   }
 
-  .date-pill {
-    display: inline-block;
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    background-color: var(--mist);
-    border: 1px solid rgba(23, 126, 104, 0.28);
-    color: var(--color-primary);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
   .role-org {
     color: var(--color-primary);
     font-weight: 600;
@@ -1061,67 +1025,6 @@ const qualifications = [
     margin-top: var(--space-2);
     color: var(--color-muted);
     font-size: 0.9375rem;
-  }
-
-  /* ------------------------------------------------------------------------
-     8. Bottom CTA Band
-     ------------------------------------------------------------------------ */
-
-  .page-experience .cta-band {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(
-      135deg,
-      var(--ink) 0%,
-      var(--color-primary) 48%,
-      var(--teal) 100%
-    );
-    color: rgba(247, 245, 241, 0.92);
-    border-top: 1px solid rgba(123, 160, 152, 0.3);
-    border-bottom: none;
-  }
-
-  .cta-inner {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-3);
-  }
-
-  @media (min-width: 768px) {
-    .cta-inner {
-      flex-direction: row;
-      align-items: center;
-    }
-  }
-
-  .heading-light {
-    color: #ffffff;
-  }
-
-  .cta-text {
-    color: rgba(234, 240, 238, 0.9);
-    margin-bottom: 0;
-  }
-
-  .btn-amber {
-    background-color: var(--amber);
-    border-color: var(--amber);
-    color: var(--ink);
-  }
-
-  .btn-amber:hover {
-    background-color: #f0b254;
-    border-color: #f0b254;
-    color: var(--ink);
-    box-shadow: 0 8px 22px rgba(232, 161, 61, 0.32);
-  }
-
-  .btn-amber:focus-visible {
-    outline-color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
