@@ -308,15 +308,20 @@ const practiceAreas = [
         <div class="highlights-grid">
           {highlights.map((item, idx) => (
             <article
-              class={`card highlight-card highlight-card--${item.accent}`}
+              class="highlight-col"
               data-reveal
-              data-reveal-delay={String(idx * 100)}
+              data-reveal-delay={String(idx * 120)}
             >
-              <p class="highlight-category">{item.category}</p>
-              <h3 class="card-title">{item.role}</h3>
-              <p class="highlight-org">{item.organisation}</p>
-              <p class="highlight-date-wrap">
-                <span class="date-pill">{item.date}</span>
+              <p class="highlight-category">
+                <span class="highlight-index">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>{" "}
+                — {item.category}
+              </p>
+              <h3 class="highlight-title">{item.role}</h3>
+              <p class="highlight-meta">
+                <span class="highlight-org">{item.organisation}</span>
+                <span class="highlight-date">{item.date}</span>
               </p>
               <p class="highlight-summary">{item.summary}</p>
             </article>
@@ -362,23 +367,37 @@ const practiceAreas = [
           </p>
         </blockquote>
 
-        <div class="philosophy-columns">
-          <p data-reveal data-reveal-delay="180">
-            For me, meaningful social work begins with listening and
-            understanding rather than making assumptions. It means recognising
-            that people are more than their diagnosis, circumstances or
-            challenges.
-          </p>
-          <p data-reveal data-reveal-delay="260">
-            I value compassion, respect, empowerment and social justice. I
-            believe people should have opportunities to make their own
-            decisions, maintain meaningful relationships and participate in
-            their communities.
-          </p>
-          <p data-reveal data-reveal-delay="340">
-            My goal is to contribute to services and communities where people
-            feel supported, respected, included and valued.
-          </p>
+        <div class="value-pillars">
+          <article class="value-pillar" data-reveal data-reveal-delay="180">
+            <p class="value-pillar-index">01</p>
+            <h3 class="value-pillar-title">Listening</h3>
+            <p>
+              For me, meaningful social work begins with listening and
+              understanding rather than making assumptions. It means recognising
+              that people are more than their diagnosis, circumstances or
+              challenges.
+            </p>
+          </article>
+
+          <article class="value-pillar" data-reveal data-reveal-delay="260">
+            <p class="value-pillar-index">02</p>
+            <h3 class="value-pillar-title">Empowerment</h3>
+            <p>
+              I value compassion, respect, empowerment and social justice. I
+              believe people should have opportunities to make their own
+              decisions, maintain meaningful relationships and participate in
+              their communities.
+            </p>
+          </article>
+
+          <article class="value-pillar" data-reveal data-reveal-delay="340">
+            <p class="value-pillar-index">03</p>
+            <h3 class="value-pillar-title">Justice</h3>
+            <p>
+              My goal is to contribute to services and communities where people
+              feel supported, respected, included and valued.
+            </p>
+          </article>
         </div>
       </div>
     </section>
