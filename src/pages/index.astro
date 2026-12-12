@@ -8,9 +8,7 @@ import heroImage from "../assets/hero.jpeg";
 import hero2Image from "../assets/hero2.jpeg";
 import hero4Image from "../assets/hero4.jpeg";
 import hero5Image from "../assets/hero5.jpeg";
-import hero6Image from "../assets/hero6.jpeg";
 import hero7Image from "../assets/hero7.jpeg";
-import hero9Image from "../assets/20.jpeg";
 
 const heroSlides = [
   {
@@ -38,22 +36,10 @@ const heroSlides = [
     label: "Bronze Program graduation",
   },
   {
-    src: hero6Image,
-    alt: "Volunteers in matching pink jackets taking a group selfie outdoors at night, arms raised.",
-    position: "center 35%",
-    label: "Volunteers in pink jackets at an evening event",
-  },
-  {
     src: hero7Image,
     alt: "Volunteers in matching pink jackets taking a selfie beside illuminated sculptures at night.",
     position: "center 36%",
     label: "Volunteers beside illuminated sculptures",
-  },
-  {
-    src: hero9Image,
-    alt: "Volunteers in matching pink jackets taking a group selfie on a paved walkway at night.",
-    position: "center 36%",
-    label: "Volunteers on a night walkway",
   },
 ];
 
@@ -155,6 +141,7 @@ const practiceAreas = [
   <IntroLoader />
 
   <div class="page-home">
+    <div class="cinematic-wrap">
     <section class="section hero-band" aria-labelledby="hero-heading" data-hero>
       <div class="hero-masthead">
         <div class="container hero-masthead-inner">
@@ -247,54 +234,64 @@ const practiceAreas = [
                   decoding="async"
                   class="about-portrait-img"
                 />
+                <figcaption class="about-portrait-caption">
+                  <span class="about-portrait-location">
+                    Sydney, NSW, Australia
+                  </span>
+                  <span class="about-portrait-role">
+                    Social Worker / Mental Health Clinician, NSW Health
+                  </span>
+                </figcaption>
               </div>
-              <figcaption class="about-portrait-caption">
-                <span class="about-portrait-location">
-                  Sydney, NSW, Australia
-                </span>
-                <span class="about-portrait-role">
-                  Social Worker / Mental Health Clinician, NSW Health
-                </span>
-              </figcaption>
             </figure>
           </aside>
 
+          <blockquote class="about-pullquote" data-reveal>
+            <span class="about-pullquote-mark" aria-hidden="true">&ldquo;</span>
+            <p>
+              I believe social work is not simply about providing services. It
+              is about listening to people, understanding their experiences,
+              recognising their strengths and ensuring they are treated with
+              dignity and respect.
+            </p>
+          </blockquote>
+
           <div class="about-body" data-reveal data-reveal-delay="120">
-            <p>
-              I hold a Master of Social Work from ACAP University College,
-              Australia, and a Bachelor of Social Work from Tribhuvan
-              University, Nepal.
-            </p>
-            <p>
-              My professional journey has given me experience across older
-              people's mental health, psychosocial support, dementia care, aged
-              care, community services, advocacy and community development.
-            </p>
-            <p>
-              I currently work as a Social Worker / Mental Health Clinician with
-              Bankstown Older Persons Mental Health, NSW Health. I work
-              alongside consumers, families, carers and healthcare professionals
-              to support older people experiencing mental health challenges. My
-              work focuses on understanding individual needs, supporting
-              recovery and helping people access appropriate care and services.
-            </p>
-            <p>
-              I have also gained valuable experience through HammondCare, Jesuit
-              Refugee Service Australia, SummitCare and the United Nations
-              Association of Australia – NSW Division.
-            </p>
-            <blockquote class="about-pullquote">
+            <div class="about-group">
+              <h3 class="about-group-heading">Education</h3>
               <p>
-                I believe social work is not simply about providing services. It
-                is about listening to people, understanding their experiences,
-                recognising their strengths and ensuring they are treated with
-                dignity and respect.
+                I hold a Master of Social Work from ACAP University College,
+                Australia, and a Bachelor of Social Work from Tribhuvan
+                University, Nepal.
               </p>
-            </blockquote>
+            </div>
+
+            <div class="about-group">
+              <h3 class="about-group-heading">Experience</h3>
+              <p>
+                My professional journey has given me experience across older
+                people's mental health, psychosocial support, dementia care, aged
+                care, community services, advocacy and community development.
+              </p>
+              <p>
+                I currently work as a Social Worker / Mental Health Clinician with
+                Bankstown Older Persons Mental Health, NSW Health. I work
+                alongside consumers, families, carers and healthcare professionals
+                to support older people experiencing mental health challenges. My
+                work focuses on understanding individual needs, supporting
+                recovery and helping people access appropriate care and services.
+              </p>
+              <p>
+                I have also gained valuable experience through HammondCare, Jesuit
+                Refugee Service Australia, SummitCare and the United Nations
+                Association of Australia – NSW Division.
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
+    </div>
 
     <section
       id="highlights"
@@ -863,8 +860,8 @@ const practiceAreas = [
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: clamp(0.75rem, 1.6vw, 1.1rem);
-    padding-block: clamp(0.75rem, 2vh, 1.25rem);
+    gap: clamp(0.45rem, 1vw, 0.7rem);
+    padding-block: clamp(0.45rem, 1.4vh, 0.85rem);
   }
 
   /* Centred name and tagline — the grand, established masthead. */
@@ -872,7 +869,7 @@ const practiceAreas = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(0.6rem, 1.5vw, 0.9rem);
+    gap: clamp(0.3rem, 0.9vw, 0.55rem);
     min-width: 0;
     text-align: center;
   }
@@ -922,7 +919,7 @@ const practiceAreas = [
   .hero-support {
     background-color: var(--color-surface);
     border: none;
-    padding-block: clamp(1.75rem, 3.5vh, 2.5rem);
+    padding-block: clamp(0.9rem, 2.2vh, 1.4rem);
     padding-inline: var(--space-2);
   }
 
@@ -942,12 +939,13 @@ const practiceAreas = [
   }
 
   /* Slider — true full width, sharp corners and a tall frame so the
-     photographs breathe, with no border, frame or backdrop. */
+     photographs breathe, with no border, frame or backdrop. Sized so the
+     paragraph below still peeks into the opening view. */
   .hero-figure {
     flex: none;
-    height: clamp(360px, 72svh, 840px);
+    height: clamp(340px, 70svh, 720px);
     min-height: 0;
-    margin: clamp(0.75rem, 2vw, 1.25rem) 0;
+    margin: clamp(0.45rem, 1.4vw, 0.8rem) 0;
     overflow: hidden;
     border: none;
     border-radius: 0;
@@ -1165,6 +1163,16 @@ const practiceAreas = [
 
   /* Reduced motion */
   @media (prefers-reduced-motion: reduce) {
+    .hero-band {
+      position: relative;
+    }
+
+    .about-portrait-img {
+      filter: none;
+      transform: none;
+      transition: none;
+    }
+
     .hero-replay-tooltip {
       display: none;
     }
@@ -1186,13 +1194,44 @@ const practiceAreas = [
   }
 
   /* ------------------------------------------------------------------------
-     2. About Me — Sticky Two-Column
+     2. About Me — Cinematic Reveal (dark curtain over the pinned hero)
      ------------------------------------------------------------------------ */
 
+  /* The hero pins to the top of this wrapper while the dark About section
+     rises over it like a curtain. */
+  .cinematic-wrap {
+    position: relative;
+  }
+
+  .page-home .hero-band {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    /* Clearance for the fixed nav pill, kept inside the band so the name
+       stays clear of the pill while the hero is pinned. */
+    padding-top: 4rem;
+  }
+
+  :global(.site-main:has(.page-home)) {
+    padding-top: 0;
+  }
+
   .page-home .about-section {
-    background-color: var(--color-bg);
+    position: relative;
+    z-index: 2;
+    background-color: #121212;
+    color: #edeae4;
     border-top: none;
     border-bottom: none;
+    box-shadow: 0 -32px 64px rgba(0, 0, 0, 0.5);
+  }
+
+  .page-home .about-section h2 {
+    color: #f5f1ea;
+  }
+
+  .page-home .about-section .eyebrow {
+    color: var(--amber);
   }
 
   .about-grid {
@@ -1202,41 +1241,25 @@ const practiceAreas = [
     align-items: start;
   }
 
-  @media (min-width: 960px) {
-    .about-grid {
-      grid-template-columns: 340px 1fr;
-      gap: var(--space-5);
-    }
-
-    .about-sidebar {
-      position: sticky;
-      top: 6.5rem;
-    }
+  .about-sidebar {
+    text-align: center;
   }
 
   .about-portrait-card {
-    margin: var(--space-3) 0 0;
+    margin: var(--space-3) auto 0;
     max-width: 24rem;
     overflow: hidden;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: var(--radius);
-    box-shadow: 0 12px 30px rgba(11, 31, 51, 0.12);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
   }
 
   .about-portrait-frame {
     position: relative;
     overflow: hidden;
     aspect-ratio: 4 / 4.4;
-    background-color: #e8e4de;
-  }
-
-  .about-portrait-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-bottom: 1px solid rgba(15, 42, 67, 0.08);
-    pointer-events: none;
+    background-color: #1c1c1c;
   }
 
   .about-portrait-img {
@@ -1244,41 +1267,134 @@ const practiceAreas = [
     height: 100%;
     object-fit: cover;
     object-position: center 22%;
+    filter: grayscale(1) contrast(1.06);
+    transform: scale(1.01);
+    transition:
+      filter 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .about-portrait-card:hover .about-portrait-img,
+  .about-portrait-card:focus-within .about-portrait-img {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.04);
+  }
+
+  /* Glass-morphism caption floating over the foot of the portrait. */
   .about-portrait-caption {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
     display: flex;
     flex-direction: column;
     gap: 0.15rem;
-    padding: var(--space-2);
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background-color: rgba(18, 18, 18, 0.48);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    text-align: left;
   }
 
   .about-portrait-location {
-    font-weight: 600;
-    color: var(--color-primary);
+    font-weight: 700;
+    color: #ffffff;
   }
 
   .about-portrait-role {
     font-size: 0.9375rem;
     line-height: 1.5;
-    color: var(--color-muted);
+    color: rgba(237, 234, 228, 0.78);
   }
 
+  /* Gold accent quote — emotional core. Sits directly below the photo on
+     mobile; moves into the right column on desktop. */
   .about-pullquote {
-    margin: var(--space-3) 0 0;
-    padding: var(--space-2) var(--space-3);
-    border-left: 3px solid var(--amber);
-    background-color: var(--color-surface);
+    margin: 0;
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    border: 1px solid rgba(232, 161, 61, 0.35);
+    border-left: 4px solid var(--amber);
     border-radius: 0 var(--radius) var(--radius) 0;
-    box-shadow: 0 2px 10px rgba(15, 42, 67, 0.05);
+    background-color: rgba(232, 161, 61, 0.08);
+  }
+
+  .about-pullquote-mark {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    line-height: 0.6;
+    color: var(--amber);
   }
 
   .about-pullquote p {
+    margin-top: 0.75rem;
     font-family: var(--font-heading);
     font-weight: 600;
-    font-size: 1.125rem;
-    line-height: 1.65;
-    color: var(--color-primary);
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #f5f1ea;
+    text-wrap: pretty;
+  }
+
+  .about-body p {
+    color: rgba(237, 234, 228, 0.82);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .about-group + .about-group {
+    margin-top: var(--space-4);
+  }
+
+  .about-group-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: var(--space-2);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .about-group-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.16);
+  }
+
+  @media (min-width: 960px) {
+    .about-grid {
+      grid-template-columns: 360px 1fr;
+      grid-template-areas:
+        "sidebar quote"
+        "sidebar body";
+      gap: var(--space-4) var(--space-5);
+    }
+
+    .about-sidebar {
+      grid-area: sidebar;
+      position: sticky;
+      top: 6.5rem;
+      text-align: left;
+    }
+
+    .about-portrait-card {
+      margin-inline: 0;
+    }
+
+    .about-pullquote {
+      grid-area: quote;
+    }
+
+    .about-body {
+      grid-area: body;
+    }
   }
 
   /* ------------------------------------------------------------------------
