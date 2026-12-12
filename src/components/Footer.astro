@@ -57,14 +57,6 @@ const navLinks = [
     </div>
   </div>
 
-  <div class="footer-hero-band">
-    <div class="container">
-      <p class="footer-display">
-        THANK YOU
-      </p>
-    </div>
-  </div>
-
   <div class="footer-middle-band">
     <div class="container footer-columns">
       <div class="footer-col footer-col--left">
@@ -191,6 +183,10 @@ const navLinks = [
       <p class="footer-role">Social Worker | Mental Health Clinician</p>
     </div>
   </div>
+
+  <div class="footer-farewell-band" aria-hidden="true">
+    <p class="footer-display">THANK YOU</p>
+  </div>
 </footer>
 
 <style>
@@ -298,22 +294,34 @@ const navLinks = [
     transform: translateY(0) scale(0.98);
   }
 
-  .footer-hero-band {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    padding-block: var(--space-3) var(--space-2);
+  /* Whispered signature: outline-only wordmark clipped by the bottom edge,
+     after the legal bar. Invitation -> details -> farewell. */
+  .footer-farewell-band {
     overflow: hidden;
-    text-align: center;
+    padding-top: var(--space-3);
+    padding-bottom: 3rem;
+    line-height: 0;
   }
 
   .footer-display {
     font-family: var(--font-body);
     font-size: clamp(2.85rem, 14.2vw, 9.75rem);
     font-weight: 900;
-    line-height: 0.92;
+    line-height: 0.82;
     letter-spacing: -0.045em;
-    color: #f5f1ea;
+    /* Fallback for engines without text-stroke support */
+    color: rgba(245, 241, 234, 0.14);
     text-transform: uppercase;
     white-space: nowrap;
+    text-align: center;
+    transform: translateY(22%);
+  }
+
+  @supports (-webkit-text-stroke: 1px black) {
+    .footer-display {
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(245, 241, 234, 0.28);
+    }
   }
 
   .footer-middle-band {

@@ -1,15 +1,31 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import featuredClinician from "../assets/hero4.jpeg";
+import featuredCare from "../assets/hero.jpeg";
+import featuredCommunity from "../assets/hero6.jpeg";
 
 const railLinks = [
   { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  { id: "qualifications", label: "Qualifications" },
   { id: "community", label: "Community" },
 ];
 
-const experienceGroups = [
+interface Role {
+  title: string;
+  organisation?: string;
+  date: string;
+  location: string;
+  description: string;
+}
+
+interface ExperienceGroup {
+  domain: string;
+  grouped?: boolean;
+  roles: Role[];
+}
+
+const experienceGroups: ExperienceGroup[] = [
   {
     domain: "Community Mental Health – NSW Health",
     roles: [
@@ -144,6 +160,79 @@ const qualifications = [
   "Manual Handling Training",
   "NSW P1 Provisional Driver Licence",
 ];
+
+/* Featured entries: the first three roles, pictured, each closing with a
+   serif "what stayed with me" pull-line. */
+const featuredEntries = [
+  {
+    role: experienceGroups[0].roles[0],
+    domain: experienceGroups[0].domain,
+    image: featuredClinician,
+    alt: "Colleagues seated together around a table, smiling, in warm conversation.",
+    pullLine:
+      "Recovery begins when a person is heard as a whole story, not a symptom list.",
+  },
+  {
+    role: experienceGroups[1].roles[0],
+    domain: experienceGroups[1].domain,
+    image: featuredCare,
+    alt: "A large group gathered formally for a community photograph.",
+    pullLine:
+      "Dignity is preserved in the small things done consistently, day after day.",
+  },
+  {
+    role: experienceGroups[2].roles[0],
+    domain: experienceGroups[2].domain,
+    image: featuredCommunity,
+    alt: "Volunteers in matching pink jackets taking a group selfie outdoors at night, arms raised.",
+    pullLine:
+      "Advocacy means standing beside people until their own voice is heard.",
+  },
+];
+
+/* Remaining roles as a compressed hairline ledger index. */
+const ledgerRoles = experienceGroups
+  .slice(3)
+  .flatMap((group) =>
+    group.roles.map((role) => ({ ...role, domain: group.domain }))
+  );
+
+/* Skills regrouped into a 2x2 themed grid. */
+const skillGroups = [
+  {
+    theme: "Assessment and Planning",
+    skills: [
+      "Psychosocial assessment",
+      "Risk identification",
+      "Professional documentation",
+    ],
+  },
+  {
+    theme: "Support and Recovery",
+    skills: ["Casework", "Recovery planning", "Family engagement"],
+  },
+  {
+    theme: "Collaboration",
+    skills: [
+      "Multidisciplinary collaboration",
+      "Service coordination",
+      "Stakeholder communication",
+    ],
+  },
+  {
+    theme: "Advocacy and Community",
+    skills: ["Client advocacy", "Referral pathways", "Community engagement"],
+  },
+];
+
+/* All credentials as a single quiet footnote line. */
+const credentialsLine = [
+  ...education.map(
+    (item) =>
+      `${item.degree}, ${item.institution}${item.year ? ` (${item.year})` : ""}`
+  ),
+  ...qualifications,
+].join(" · ");
 ---
 
 <BaseLayout
@@ -151,19 +240,36 @@ const qualifications = [
   description="Professional experience, education, skills, qualifications, and community engagement of Manish Shah, Social Worker and Mental Health Clinician based in Sydney, Australia."
 >
   <div class="page-experience">
-    <section class="section page-head-mist" aria-labelledby="page-heading">
+    <section class="section page-head" aria-labelledby="page-heading">
       <div class="container">
-        <span class="eyebrow eyebrow-mist" data-reveal>
-          Evidence of practice
-        </span>
-        <h1 id="page-heading" data-reveal data-reveal-delay="80">
-          Experience &amp; Community
-        </h1>
-        <p class="page-intro" data-reveal data-reveal-delay="160">
-          A summary of my professional experience, education, qualifications,
-          and community engagement across mental health, aged care, social work,
-          and community development.
-        </p>
+        <div class="opener-row">
+          <div class="opener-copy">
+            <span class="eyebrow eyebrow-mist" data-reveal>
+              Evidence of practice
+            </span>
+            <h1 id="page-heading" data-reveal data-reveal-delay="80">
+              Experience &amp; Community
+            </h1>
+            <p class="page-intro" data-reveal data-reveal-delay="160">
+              A summary of my professional experience, education,
+              qualifications, and community engagement across mental health,
+              aged care, social work, and community development.
+            </p>
+            <p class="opener-meta" data-reveal data-reveal-delay="220">
+              Sydney, NSW · NSW Health · Older People's Mental Health · Social
+              Work
+            </p>
+          </div>
+          <a
+            class="btn-cv"
+            href="/Manish-Shah-CV.pdf"
+            download="Manish-Shah-CV.pdf"
+            data-reveal
+            data-reveal-delay="220"
+          >
+            Download CV
+          </a>
+        </div>
       </div>
     </section>
 
@@ -200,94 +306,65 @@ const qualifications = [
           >
             <h2 id="experience-heading">Professional Experience</h2>
 
-            <div class="timeline" data-timeline>
-              <div class="timeline-track" aria-hidden="true">
-                <div class="timeline-progress" data-timeline-progress></div>
-              </div>
-
-              <div class="timeline-groups">
-                {
-                  experienceGroups.map((group, groupIdx) => (
-                    <div
-                      class="timeline-group"
-                      data-reveal
-                      data-reveal-delay={String(Math.min(groupIdx * 60, 180))}
-                    >
-                      <span class="timeline-dot" aria-hidden="true" />
-                      <p class="domain-heading">{group.domain}</p>
-
-                      {group.grouped ? (
-                        <div class="card unna-wrapper-card">
-                          {group.roles.map((role, roleIdx) => (
-                            <article
-                              class={`unna-role-row ${roleIdx > 0 ? "unna-role-row--bordered" : ""}`}
-                            >
-                              <div class="role-header">
-                                <h3 class="card-title">{role.title}</h3>
-                                <span class="date-pill">{role.date}</span>
-                              </div>
-                              <p class="card-meta">{role.location}</p>
-                              <p>{role.description}</p>
-                            </article>
-                          ))}
-                        </div>
-                      ) : (
-                        <div class="roles-stack">
-                          {group.roles.map((role) => (
-                            <article class="card role-card">
-                              <div class="role-header">
-                                <h3 class="card-title">{role.title}</h3>
-                                <span class="date-pill">{role.date}</span>
-                              </div>
-                              <p class="card-meta">
-                                {role.organisation && (
-                                  <>
-                                    <span class="role-org">
-                                      {role.organisation}
-                                    </span>
-                                    {" · "}
-                                  </>
-                                )}
-                                <span>{role.location}</span>
-                              </p>
-                              <p>{role.description}</p>
-                            </article>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))
-                }
-              </div>
-            </div>
-          </section>
-
-          <section
-            id="education"
-            class="exp-section"
-            data-spy-section
-            aria-labelledby="education-heading"
-          >
-            <h2 id="education-heading">Education</h2>
-            <div class="education-grid">
+            <div class="featured-list">
               {
-                education.map((item, idx) => (
+                featuredEntries.map((entry, idx) => (
                   <article
-                    class="card edu-card"
+                    class={`featured-entry ${idx % 2 === 1 ? "featured-entry--reverse" : ""}`}
                     data-reveal
-                    data-reveal-delay={String(idx * 80)}
                   >
-                    <h3 class="card-title">{item.degree}</h3>
-                    <p class="edu-institution">{item.institution}</p>
-                    {item.year && (
-                      <p class="edu-year-wrap">
-                        <span class="date-pill">{item.year}</span>
+                    <figure class="featured-media">
+                      <Image
+                        src={entry.image}
+                        alt={entry.alt}
+                        widths={[640, 960, 1280]}
+                        sizes="(min-width: 900px) 46vw, 92vw"
+                        format="webp"
+                        quality={80}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </figure>
+                    <div class="featured-copy">
+                      <p class="featured-domain">{entry.domain}</p>
+                      <h3 class="featured-title">{entry.role.title}</h3>
+                      <p class="featured-meta">
+                        {entry.role.organisation && (
+                          <>
+                            <span>{entry.role.organisation}</span>
+                            {" · "}
+                          </>
+                        )}
+                        <span>{entry.role.location}</span>
+                        {" · "}
+                        <span>{entry.role.date}</span>
                       </p>
-                    )}
+                      <p class="featured-desc">{entry.role.description}</p>
+                      <blockquote class="featured-pull">
+                        <p>{entry.pullLine}</p>
+                      </blockquote>
+                    </div>
                   </article>
                 ))
               }
             </div>
+
+            <h3 class="ledger-heading" data-reveal>Earlier Practice</h3>
+            <ol class="ledger-index" data-reveal>
+              {
+                ledgerRoles.map((role) => (
+                  <li class="ledger-row">
+                    <span class="ledger-year">{role.date}</span>
+                    <span class="ledger-title">{role.title}</span>
+                    <span class="ledger-org">{role.domain}</span>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <p class="credentials-note" data-reveal>
+              Credentials — {credentialsLine}
+            </p>
           </section>
 
           <section
@@ -297,53 +374,23 @@ const qualifications = [
             aria-labelledby="skills-heading"
           >
             <h2 id="skills-heading">Professional Skills</h2>
-            <ul class="skills-tags" data-reveal>
-              {skills.map((skill) => <li class="skill-tag">{skill}</li>)}
-            </ul>
-          </section>
-
-          <section
-            id="qualifications"
-            class="exp-section"
-            data-spy-section
-            aria-labelledby="qualifications-heading"
-          >
-            <h2 id="qualifications-heading">
-              Professional Membership and Qualifications
-            </h2>
-            <div class="card qualifications-card" data-reveal>
-              <ul class="qualifications-checklist">
-                {
-                  qualifications.map((item) => (
-                    <li class="qualification-item">
-                      <svg
-                        class="check-icon"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <circle
-                          cx="12"
-                          cy="12"
-                          r="10"
-                          fill="#1E7F4F"
-                          fill-opacity="0.14"
-                        />
-                        <path
-                          d="m8.5 12.5 2.4 2.4 4.8-5.3"
-                          stroke="#1E7F4F"
-                          stroke-width="2.2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                      <span>{item}</span>
-                    </li>
-                  ))
-                }
-              </ul>
+            <div class="skills-grid">
+              {
+                skillGroups.map((group, idx) => (
+                  <article
+                    class="skill-group"
+                    data-reveal
+                    data-reveal-delay={String(idx * 80)}
+                  >
+                    <h3 class="skill-theme">{group.theme}</h3>
+                    <ul>
+                      {group.skills.map((skill) => (
+                        <li>{skill}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))
+              }
             </div>
           </section>
 
@@ -364,7 +411,7 @@ const qualifications = [
             </p>
 
             <div class="community-grid">
-              <figure class="card community-card" data-reveal data-reveal-delay="0">
+              <figure class="community-card" data-reveal data-reveal-delay="0">
                 <div class="artwork-frame">
                   <svg
                     class="community-artwork"
@@ -447,7 +494,7 @@ const qualifications = [
               </figure>
 
               <figure
-                class="card community-card"
+                class="community-card"
                 data-reveal
                 data-reveal-delay="100"
               >
@@ -525,7 +572,7 @@ const qualifications = [
               </figure>
 
               <figure
-                class="card community-card"
+                class="community-card"
                 data-reveal
                 data-reveal-delay="200"
               >
@@ -593,30 +640,6 @@ const qualifications = [
         </div>
       </div>
     </div>
-
-    <section
-      id="connect"
-      class="section cta-band"
-      aria-labelledby="connect-heading"
-    >
-      <div class="grain-overlay" aria-hidden="true"></div>
-      <div class="container cta-inner" data-reveal>
-        <div class="cta-copy">
-          <h2 id="connect-heading" class="heading-light">Let's Connect</h2>
-          <p class="cta-text">
-            I welcome opportunities to connect with social workers, mental
-            health professionals, community organisations, researchers and
-            people working towards positive social change.
-          </p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-amber" href="mailto:shahmanish54321@gmail.com">
-            Email Me
-          </a>
-          <a class="btn btn-ghost-light" href="/gallery">View Gallery</a>
-        </div>
-      </div>
-    </section>
   </div>
 </BaseLayout>
 
@@ -630,21 +653,81 @@ const qualifications = [
   }
 
   /* ------------------------------------------------------------------------
-     1. Page Head on Mist Tint
+     1. Editorial opener on a fully light canvas
      ------------------------------------------------------------------------ */
 
-  .page-experience .page-head-mist {
-    background-color: var(--color-bg);
+  .page-experience .page-head {
+    background-color: #ffffff;
     border-top: none;
-    border-bottom: 1px solid rgba(23, 126, 104, 0.22);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.1);
   }
 
   .eyebrow-mist {
-    color: var(--teal-text);
+    color: #888888;
+  }
+
+  .page-experience h1,
+  .page-experience h2 {
+    color: #111111;
   }
 
   .page-intro {
     font-size: 1.0625rem;
+    color: #555555;
+    max-width: 58ch;
+  }
+
+  .opener-meta {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888888;
+    margin-top: var(--space-3);
+    margin-bottom: 0;
+  }
+
+  .opener-row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 900px) {
+    .opener-row {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+  }
+
+  .btn-cv {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.8rem 1.9rem;
+    border: 1.5px solid #111111;
+    border-radius: 999px;
+    background-color: transparent;
+    color: #111111;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-cv:hover {
+    background-color: #111111;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .btn-cv:active {
+    transform: translateY(0) scale(0.98);
   }
 
   /* ------------------------------------------------------------------------
@@ -652,7 +735,7 @@ const qualifications = [
      ------------------------------------------------------------------------ */
 
   .experience-workspace {
-    background-color: var(--color-bg);
+    background-color: #ffffff;
     padding-block: var(--space-4);
   }
 
@@ -686,13 +769,14 @@ const qualifications = [
     }
   }
 
+  /* Quiet rail: small grey text, a thin indicator line — nothing boxy. */
   .rail-heading {
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-muted);
-    margin-bottom: var(--space-1);
+    color: #aaaaaa;
+    margin-bottom: var(--space-2);
   }
 
   .rail-nav ul {
@@ -701,7 +785,8 @@ const qualifications = [
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.15rem;
+    border-left: 1px solid rgba(17, 17, 17, 0.12);
   }
 
   .rail-nav li {
@@ -711,42 +796,31 @@ const qualifications = [
   .rail-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    width: 100%;
-    min-height: 44px;
-    padding: 0.45rem 0.75rem;
-    border-radius: 8px;
-    color: var(--color-muted);
-    font-size: 0.9375rem;
+    min-height: 36px;
+    padding: 0.3rem 0 0.3rem 1rem;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: #888888;
+    font-size: 0.875rem;
     font-weight: 500;
     text-decoration: none;
-    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-left-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .rail-link:hover {
-    color: var(--color-primary);
-    background-color: rgba(15, 42, 67, 0.04);
+    color: #111111;
   }
 
   .rail-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background-color: rgba(15, 42, 67, 0.22);
-    flex-shrink: 0;
-    transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    display: none;
   }
 
   .rail-link.is-active {
-    color: var(--color-primary);
+    color: #111111;
     font-weight: 700;
-    background-color: var(--color-surface);
-    box-shadow: 0 2px 8px rgba(15, 42, 67, 0.06);
-  }
-
-  .rail-link.is-active .rail-dot {
-    background-color: var(--teal);
-    transform: scale(1.25);
+    border-left-color: var(--amber);
   }
 
   .workspace-main {
@@ -761,216 +835,213 @@ const qualifications = [
   }
 
   /* ------------------------------------------------------------------------
-     3. Professional Experience Timeline
+     3. Featured Entries — alternating photo/text, serif pull-line ending
      ------------------------------------------------------------------------ */
 
-  .timeline {
-    position: relative;
-    padding-left: var(--space-3);
-    margin-top: var(--space-3);
+  .featured-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 7vw, 5rem);
+    margin-top: var(--space-4);
   }
 
-  @media (min-width: 640px) {
-    .timeline {
-      padding-left: var(--space-4);
+  .featured-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .featured-entry {
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .featured-entry--reverse .featured-media {
+      order: 2;
+    }
+
+    .featured-entry--reverse .featured-copy {
+      order: 1;
     }
   }
 
-  .timeline-track {
-    position: absolute;
-    left: 6px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background-color: var(--color-border);
-    border-radius: 2px;
+  .featured-media {
+    margin: 0;
     overflow: hidden;
+    border-radius: 12px;
+    aspect-ratio: 4 / 3;
+    background-color: #f0f0f0;
   }
 
-  .timeline-progress {
+  .featured-media img {
     width: 100%;
-    height: 0%;
-    background: linear-gradient(180deg, var(--teal) 0%, var(--amber) 100%);
-    transition: height 80ms linear;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
-  .timeline-groups {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .timeline-group {
-    position: relative;
-  }
-
-  .timeline-dot {
-    position: absolute;
-    left: calc(-1 * var(--space-3) + 1px);
-    top: 4px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background-color: var(--teal);
-    border: 2px solid var(--color-bg);
-    box-shadow: 0 0 0 2px rgba(23, 126, 104, 0.25);
-  }
-
-  @media (min-width: 640px) {
-    .timeline-dot {
-      left: calc(-1 * var(--space-4) + 1px);
-    }
-  }
-
-  .domain-heading {
-    color: var(--teal-text);
-    font-size: 0.9375rem;
+  .featured-domain {
+    font-size: 0.8125rem;
     font-weight: 700;
-    margin-bottom: var(--space-2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888888;
+    margin-bottom: 0.6rem;
   }
 
-  .roles-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  .featured-title {
+    font-family: var(--font-body);
+    font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #111111;
+    margin-bottom: 0.5rem;
   }
 
-  .role-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem var(--space-2);
-    margin-bottom: 0.35rem;
+  .featured-meta {
+    font-size: 0.875rem;
+    color: #666666;
+    margin-bottom: 1rem;
   }
 
-  .role-header .card-title {
+  .featured-desc {
+    color: #444444;
+    line-height: 1.75;
     margin-bottom: 0;
   }
 
-  .role-org {
-    color: var(--color-primary);
-    font-weight: 600;
+  /* Serif pull-line, anchored by a short orange rule. */
+  .featured-pull {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--amber);
+    max-width: 36ch;
   }
 
-  .unna-wrapper-card {
-    padding: 0;
-  }
-
-  .unna-role-row {
-    padding: var(--space-3);
-  }
-
-  .unna-role-row--bordered {
-    border-top: 1px solid var(--color-border);
+  .featured-pull p {
+    font-family: var(--font-serif);
+    font-size: 1.3125rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #111111;
+    margin-bottom: 0;
   }
 
   /* ------------------------------------------------------------------------
-     4. Education
+     4. Earlier Practice — hairline ledger index
      ------------------------------------------------------------------------ */
 
-  .education-grid {
+  .ledger-heading {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888888;
+    margin-top: clamp(3rem, 7vw, 4.5rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .ledger-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+  }
+
+  .ledger-row {
+    margin-top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    padding: 1rem 0.25rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.12);
+  }
+
+  .ledger-year {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #888888;
+    min-width: 13.5rem;
+    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ledger-row:hover .ledger-year {
+    color: var(--amber-deep);
+  }
+
+  .ledger-title {
+    font-weight: 700;
+    color: #111111;
+  }
+
+  .ledger-org {
+    font-size: 0.875rem;
+    color: #888888;
+  }
+
+  /* All credentials as one quiet grey footnote line. */
+  .credentials-note {
+    margin-top: var(--space-4);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: #999999;
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Professional Skills — 2x2 themed grid
+     ------------------------------------------------------------------------ */
+
+  .skills-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-2);
-    margin-top: var(--space-2);
+    gap: var(--space-4);
+    margin-top: var(--space-3);
   }
 
   @media (min-width: 768px) {
-    .education-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .skills-grid {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
-  .edu-card {
-    display: flex;
-    flex-direction: column;
+  .skill-theme {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #111111;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+    margin-bottom: 0.85rem;
   }
 
-  .edu-institution {
-    color: var(--color-muted);
-    font-size: 0.9375rem;
-    margin-bottom: var(--space-2);
-  }
-
-  .edu-year-wrap {
-    margin-top: auto;
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Professional Skills
-     ------------------------------------------------------------------------ */
-
-  .skills-tags {
+  .skill-group ul {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    margin: var(--space-2) 0 0;
-    padding: 0;
-  }
-
-  .skill-tag {
-    margin-top: 0;
-    padding: 0.45rem 0.95rem;
-    border-radius: 999px;
-    background-color: var(--color-surface);
-    border: 1px solid rgba(23, 126, 104, 0.32);
-    color: var(--color-primary);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .skill-tag:hover {
-    transform: translateY(-2px);
-    border-color: var(--teal);
-    box-shadow: 0 4px 12px rgba(23, 126, 104, 0.14);
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Membership and Qualifications Checklist
-     ------------------------------------------------------------------------ */
-
-  .qualifications-checklist {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
     margin: 0;
     padding: 0;
   }
 
-  @media (min-width: 768px) {
-    .qualifications-checklist {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-2) var(--space-3);
-    }
-  }
-
-  .qualification-item {
+  .skill-group li {
     margin-top: 0;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.65rem;
-    color: var(--color-primary);
-    font-weight: 500;
-  }
-
-  .check-icon {
-    flex-shrink: 0;
-    margin-top: 0.2rem;
+    padding: 0.3rem 0;
+    color: #444444;
+    font-size: 0.9375rem;
   }
 
   /* ------------------------------------------------------------------------
      7. Community Engagement Event Cards
      ------------------------------------------------------------------------ */
 
+  /* Image-first: artwork fills the figure, caption sits quietly beneath. */
   .community-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-3);
+    gap: var(--space-4);
     margin-top: var(--space-3);
   }
 
@@ -981,22 +1052,27 @@ const qualifications = [
   }
 
   .community-card {
+    margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
+    background: none;
+    border: none;
+    box-shadow: none;
   }
 
   .artwork-frame {
     overflow: hidden;
     aspect-ratio: 4 / 3;
-    border-bottom: 1px solid var(--color-border);
+    border-radius: 10px;
   }
 
   .community-artwork {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .community-card:hover .community-artwork {
@@ -1004,46 +1080,45 @@ const qualifications = [
   }
 
   .community-caption {
-    padding: var(--space-2);
+    padding: 0.85rem 0.1rem 0;
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.25rem;
+    border-top: 1px solid rgba(17, 17, 17, 0.12);
+    margin-top: 0.9rem;
   }
 
   .community-title {
-    font-family: var(--font-heading);
     font-size: 1.0625rem;
     font-weight: 700;
-    line-height: 1.3;
-    color: var(--color-primary);
+    line-height: 1.35;
+    color: #111111;
   }
 
   .community-meta {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #888888;
   }
 
   .community-note {
-    margin-top: var(--space-2);
-    color: var(--color-muted);
+    margin-top: var(--space-3);
+    color: #888888;
     font-size: 0.9375rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .timeline-progress,
-    .skill-tag,
     .community-artwork,
     .rail-link,
-    .rail-dot {
+    .btn-cv,
+    .featured-media img {
       transition: none;
     }
 
-    .skill-tag:hover {
-      transform: none;
-    }
-
-    .community-card:hover .community-artwork {
+    .community-card:hover .community-artwork,
+    .btn-cv:hover {
       transform: none;
     }
   }
@@ -1055,45 +1130,9 @@ const qualifications = [
     if (!pageRoot || pageRoot.dataset.bound === "true") return;
     pageRoot.dataset.bound = "true";
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
 
-    // 1. Timeline scroll progress fill
-    const timeline = pageRoot.querySelector("[data-timeline]");
-    const progressEl = pageRoot.querySelector("[data-timeline-progress]");
-
-    if (timeline && progressEl) {
-      if (prefersReduced) {
-        progressEl.style.height = "100%";
-      } else {
-        let rafId = null;
-        const updateTimeline = () => {
-          rafId = null;
-          const rect = timeline.getBoundingClientRect();
-          const viewportMid = window.innerHeight * 0.55;
-          const total = rect.height;
-          if (!total) return;
-          const progress = Math.max(
-            0,
-            Math.min(1, (viewportMid - rect.top) / total)
-          );
-          progressEl.style.height = `${(progress * 100).toFixed(1)}%`;
-        };
-
-        updateTimeline();
-        window.addEventListener(
-          "scroll",
-          () => {
-            if (rafId === null) {
-              rafId = window.requestAnimationFrame(updateTimeline);
-            }
-          },
-          { passive: true }
-        );
-      }
-    }
-
+    // Scrollspy for the quiet desktop rail (fires once per crossing,
+    // no scroll listeners).
     // 2. Scrollspy for desktop rail
     const sections = Array.from(
       pageRoot.querySelectorAll("[data-spy-section]")
