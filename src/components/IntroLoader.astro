@@ -407,7 +407,9 @@ const sentence = `${quote} — Mahatma Gandhi`;
       skipButton.addEventListener("click", dismiss);
       window.addEventListener("keydown", onKeyDown);
       window.addEventListener("pagehide", onPageHide);
-      watchdog = window.setTimeout(complete, 5000);
+      // Safety net only: must outlast the full timeline (~6.5s) so it never
+      // cuts the animation short. Skipping is handled by dismiss().
+      watchdog = window.setTimeout(complete, 12000);
 
       const gsap = await loadGsap();
 
