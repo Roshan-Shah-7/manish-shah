@@ -1,44 +1,50 @@
 ---
-const sentence =
-  "I believe every person has a story, strengths and the right to be heard.";
+const quote =
+  "The best way to find yourself is to lose yourself in the service of others.";
+const quoteWords = quote.split(" ");
+quoteWords[0] = `“${quoteWords[0]}`;
+quoteWords[quoteWords.length - 1] = `${quoteWords[quoteWords.length - 1]}”`;
+const credit = ["—", "Mahatma", "Gandhi"];
+const words = [...quoteWords, ...credit];
+const sentence = `${quote} — Mahatma Gandhi`;
 ---
 
 <div class="intro-loader" data-intro-loader>
   <div class="intro-panel intro-panel--top">
     <p class="intro-line intro-line--top">
-      <span class="intro-word" aria-hidden="true">I</span>{" "}
-      <span class="intro-word" aria-hidden="true">believe</span>{" "}
-      <span class="intro-word" aria-hidden="true">every</span>{" "}
-      <span class="intro-word" aria-hidden="true">person</span>{" "}
-      <span class="intro-word" aria-hidden="true">has</span>{" "}
-      <span class="intro-word" aria-hidden="true">a</span>{" "}
-      <span class="intro-word" aria-hidden="true">story,</span>{" "}
-      <span class="intro-word" aria-hidden="true">strengths</span>{" "}
-      <span class="intro-word" aria-hidden="true">and</span>{" "}
-      <span class="intro-word" aria-hidden="true">the</span>{" "}
-      <span class="intro-word" aria-hidden="true">right</span>{" "}
-      <span class="intro-word" aria-hidden="true">to</span>{" "}
-      <span class="intro-word" aria-hidden="true">be</span>{" "}
-      <span class="intro-word" aria-hidden="true">heard.</span>
+      {words.map((word, index) => (
+        <Fragment>
+          {index === quoteWords.length ? <br /> : null}
+          <span
+            class:list={[
+              "intro-word",
+              { "intro-credit": index >= quoteWords.length },
+            ]}
+            aria-hidden="true"
+          >
+            {word}
+          </span>{" "}
+        </Fragment>
+      ))}
     </p>
   </div>
 
   <div class="intro-panel intro-panel--bottom">
     <p class="intro-line intro-line--bottom">
-      <span class="intro-word" aria-hidden="true">I</span>{" "}
-      <span class="intro-word" aria-hidden="true">believe</span>{" "}
-      <span class="intro-word" aria-hidden="true">every</span>{" "}
-      <span class="intro-word" aria-hidden="true">person</span>{" "}
-      <span class="intro-word" aria-hidden="true">has</span>{" "}
-      <span class="intro-word" aria-hidden="true">a</span>{" "}
-      <span class="intro-word" aria-hidden="true">story,</span>{" "}
-      <span class="intro-word" aria-hidden="true">strengths</span>{" "}
-      <span class="intro-word" aria-hidden="true">and</span>{" "}
-      <span class="intro-word" aria-hidden="true">the</span>{" "}
-      <span class="intro-word" aria-hidden="true">right</span>{" "}
-      <span class="intro-word" aria-hidden="true">to</span>{" "}
-      <span class="intro-word" aria-hidden="true">be</span>{" "}
-      <span class="intro-word" aria-hidden="true">heard.</span>
+      {words.map((word, index) => (
+        <Fragment>
+          {index === quoteWords.length ? <br /> : null}
+          <span
+            class:list={[
+              "intro-word",
+              { "intro-credit": index >= quoteWords.length },
+            ]}
+            aria-hidden="true"
+          >
+            {word}
+          </span>{" "}
+        </Fragment>
+      ))}
     </p>
   </div>
 
@@ -101,12 +107,20 @@ const sentence =
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
     color: #0f2a43;
     font-family: var(--font-script);
-    font-size: clamp(2.35rem, 4.6vw, 3rem);
-    font-weight: 500;
-    line-height: 1.25;
+    font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.32;
     letter-spacing: 0;
     text-align: center;
     overflow-wrap: break-word;
+  }
+
+  .intro-credit {
+    display: inline-block;
+    margin-top: 0.2em;
+    font-size: 0.58em;
+    font-weight: 500;
+    opacity: 0.72;
   }
 
   .intro-line--top {
@@ -162,7 +176,7 @@ const sentence =
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    transition: background-color 160ms ease, border-color 160ms ease;
+    transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .intro-skip:hover {
@@ -422,7 +436,7 @@ const sentence =
 
       tl.to(
         skipButton,
-        { autoAlpha: 1, duration: 0.4, ease: "power2.out" },
+        { autoAlpha: 1, duration: 0.45, ease: "power3.out" },
         0.9
       )
         .to(
@@ -431,25 +445,25 @@ const sentence =
             opacity: 1,
             y: 0,
             filter: "blur(0px)",
-            duration: 0.65,
-            ease: "power3.out",
+            duration: 0.75,
+            ease: "power4.out",
             stagger: (index: number) => (index % perCopy) * 0.07,
           },
           0.3
         )
-        .to(skipButton, { autoAlpha: 0, duration: 0.2 }, 2.35)
-        .to(seam, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 1.85)
+        .to(skipButton, { autoAlpha: 0, duration: 0.25 }, 2.35)
+        .to(seam, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 1.85)
         .to(
           topPanel,
-          { yPercent: -100, duration: 0.9, ease: "power2.inOut" },
+          { yPercent: -100, duration: 1.1, ease: "power3.inOut" },
           2.45
         )
         .to(
           bottomPanel,
-          { yPercent: 100, duration: 0.9, ease: "power2.inOut" },
+          { yPercent: 100, duration: 1.1, ease: "power3.inOut" },
           2.45
         )
-        .to(seam, { opacity: 0, duration: 0.25 }, 2.45)
+        .to(seam, { opacity: 0, duration: 0.3 }, 2.45)
         .call(() => announce("ms:intro-reveal"), undefined, 2.5);
 
       tl.play(0);

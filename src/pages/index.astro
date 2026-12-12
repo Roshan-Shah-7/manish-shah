@@ -1,9 +1,68 @@
 ---
 import { Image } from "astro:assets";
+import { RotateCcw } from "@lucide/astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import IntroLoader from "../components/IntroLoader.astro";
 import portrait from "../assets/manish.jpeg";
 import heroImage from "../assets/hero.jpeg";
+import hero2Image from "../assets/hero2.jpeg";
+import hero3Image from "../assets/hero3.jpeg";
+import hero4Image from "../assets/hero4.jpeg";
+import hero5Image from "../assets/hero5.jpeg";
+import hero6Image from "../assets/hero6.jpeg";
+import hero7Image from "../assets/hero7.jpeg";
+import hero8Image from "../assets/hero8.jpeg";
+
+const heroSlides = [
+  {
+    src: heroImage,
+    alt: "Group photograph at a United Nations Association of Australia, NSW Division community event.",
+    position: "center 36%",
+    label: "United Nations Association of Australia group photograph",
+  },
+  {
+    src: hero2Image,
+    alt: "Graduates in caps and gowns holding certificates in front of an ACAP University College backdrop.",
+    position: "center 24%",
+    label: "ACAP University College graduation",
+  },
+  {
+    src: hero3Image,
+    alt: "A performance circle at the NSW Aboriginal Languages Festival 2025, watched by a seated crowd.",
+    position: "center 40%",
+    label: "NSW Aboriginal Languages Festival 2025",
+  },
+  {
+    src: hero4Image,
+    alt: "A group of colleagues seated around a table with coffee and food, smiling for a photograph.",
+    position: "center 36%",
+    label: "Colleagues sharing coffee and conversation",
+  },
+  {
+    src: hero5Image,
+    alt: "A group holding certificates at a Bronze Program graduation ceremony.",
+    position: "center 33%",
+    label: "Bronze Program graduation",
+  },
+  {
+    src: hero6Image,
+    alt: "Volunteers in matching pink jackets taking a group selfie outdoors at night, arms raised.",
+    position: "center 35%",
+    label: "Volunteers in pink jackets at an evening event",
+  },
+  {
+    src: hero7Image,
+    alt: "Volunteers in matching pink jackets taking a selfie beside illuminated sculptures at night.",
+    position: "center 36%",
+    label: "Volunteers beside illuminated sculptures",
+  },
+  {
+    src: hero8Image,
+    alt: "Volunteers in matching pink jackets taking a group selfie on a paved walkway at night.",
+    position: "center 36%",
+    label: "Volunteers on a night walkway",
+  },
+];
 
 const highlights = [
   {
@@ -74,7 +133,7 @@ const practiceAreas = [
       }
 
       const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+        "(prefers-reduced-motion: reduce)",
       ).matches;
 
       root.dataset.intro =
@@ -88,7 +147,7 @@ const practiceAreas = [
     (() => {
       const root = document.documentElement;
       const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
+        "(prefers-reduced-motion: reduce)",
       ).matches;
 
       if (reducedMotion) return;
@@ -103,72 +162,79 @@ const practiceAreas = [
   <IntroLoader />
 
   <div class="page-home">
-    <section
-      class="section hero-band"
-      aria-labelledby="hero-heading"
-      data-hero
-    >
+    <section class="section hero-band" aria-labelledby="hero-heading" data-hero>
       <div class="hero-masthead">
         <div class="container hero-masthead-inner">
-          <div class="hero-masthead-left">
-            <p class="hero-tagline" data-hero-anim>Social Work · Mental Health · Community</p>
-            <h1 id="hero-heading" class="hero-name" data-hero-anim>Manish Shah</h1>
-          </div>
-          <div class="hero-divider" aria-hidden="true" data-hero-anim></div>
-          <div class="hero-masthead-right">
-            <p class="hero-masthead-intro" data-hero-anim>
-              I support older people and communities through compassionate mental
-              health practice, psychosocial support, and person-centred care.
+          <div class="hero-masthead-top">
+            <h1 id="hero-heading" class="hero-name" data-hero-anim>
+              Manish Shah
+            </h1>
+            <p class="hero-tagline" data-hero-anim>
+              Social Work · Mental Health · Community
             </p>
           </div>
+          <div class="hero-divider" aria-hidden="true" data-hero-anim></div>
         </div>
       </div>
 
       <figure class="hero-figure" data-hero-anim>
-        <Image
-          src={heroImage}
-          alt="Group photograph at a United Nations Association of Australia, NSW Division community event."
-          widths={[1280, 1600, 1920, 2400, 2880]}
-          sizes="100vw"
-          format="webp"
-          quality={82}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="hero-figure-img"
-        />
-        <figcaption class="hero-figure-caption" aria-hidden="true">
-          <span class="hero-figure-label">
-            <span class="hero-caption-full">United Nations Association of Australia</span>
-            <span class="hero-caption-short">UNAA · NSW Division</span>
-          </span>
-          <span class="hero-figure-meta">
-            <span class="hero-caption-full">NSW Division · Community engagement and advocacy</span>
-            <span class="hero-caption-short">Community engagement and advocacy</span>
-          </span>
-        </figcaption>
+        <div class="hero-slides" data-hero-slider>
+          {heroSlides.map((slide, index) => (
+            <div
+              class={`hero-slide ${index === 0 ? "is-active" : ""}`}
+              data-hero-slide
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${heroSlides.length}: ${slide.label}`}
+              aria-hidden={index === 0 ? undefined : "true"}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                widths={[1280, 1600, 1920]}
+                sizes="100vw"
+                format="webp"
+                quality={80}
+                loading={index < 3 ? "eager" : "lazy"}
+                fetchpriority={index === 0 ? "high" : undefined}
+                decoding="async"
+                class="hero-figure-img"
+                style={`object-position: ${slide.position}`}
+              />
+            </div>
+          ))}
+        </div>
 
         <div class="hero-replay-wrap">
-          <button type="button" class="hero-replay" data-intro-replay aria-label="Replay intro animation">
-            <svg
-              class="hero-replay-icon"
-              width="20"
-              height="20"
-              viewBox="0 0 256 256"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"
-              />
-            </svg>
+          <button
+            type="button"
+            class="hero-replay"
+            data-intro-replay
+            aria-label="Replay intro animation"
+          >
+            <span class="hero-replay-icon" aria-hidden="true">
+              <RotateCcw size={18} stroke-width={2} />
+            </span>
             <span class="hero-replay-tooltip">Replay intro</span>
           </button>
         </div>
       </figure>
+
+      <div class="hero-support">
+        <p class="hero-masthead-intro" data-hero-anim>
+          <span class="hero-support-lead">
+            Dedicated to compassionate mental health practice.
+          </span>{" "}
+          Providing psychosocial support and person-centred care to older
+          people and communities.
+        </p>
+      </div>
     </section>
 
-    <section id="about" class="section about-section" aria-labelledby="about-heading">
+    <section
+      id="about"
+      class="section about-section"
+      aria-labelledby="about-heading"
+    >
       <div class="container">
         <div class="about-grid">
           <aside class="about-sidebar" data-reveal>
@@ -190,7 +256,9 @@ const practiceAreas = [
                 />
               </div>
               <figcaption class="about-portrait-caption">
-                <span class="about-portrait-location">Sydney, NSW, Australia</span>
+                <span class="about-portrait-location">
+                  Sydney, NSW, Australia
+                </span>
                 <span class="about-portrait-role">
                   Social Worker / Mental Health Clinician, NSW Health
                 </span>
@@ -201,8 +269,8 @@ const practiceAreas = [
           <div class="about-body" data-reveal data-reveal-delay="120">
             <p>
               I hold a Master of Social Work from ACAP University College,
-              Australia, and a Bachelor of Social Work from Tribhuvan University,
-              Nepal.
+              Australia, and a Bachelor of Social Work from Tribhuvan
+              University, Nepal.
             </p>
             <p>
               My professional journey has given me experience across older
@@ -214,8 +282,8 @@ const practiceAreas = [
               Bankstown Older Persons Mental Health, NSW Health. I work
               alongside consumers, families, carers and healthcare professionals
               to support older people experiencing mental health challenges. My
-              work focuses on understanding individual needs, supporting recovery
-              and helping people access appropriate care and services.
+              work focuses on understanding individual needs, supporting
+              recovery and helping people access appropriate care and services.
             </p>
             <p>
               I have also gained valuable experience through HammondCare, Jesuit
@@ -247,29 +315,29 @@ const practiceAreas = [
         </div>
 
         <div class="highlights-grid">
-          {
-            highlights.map((item, idx) => (
-              <article
-                class={`card highlight-card highlight-card--${item.accent}`}
-                data-reveal
-                data-reveal-delay={String(idx * 100)}
-              >
-                <p class="highlight-category">{item.category}</p>
-                <h3 class="card-title">{item.role}</h3>
-                <p class="highlight-org">{item.organisation}</p>
-                <p class="highlight-date-wrap">
-                  <span class="date-pill">{item.date}</span>
-                </p>
-                <p class="highlight-summary">{item.summary}</p>
-              </article>
-            ))
-          }
+          {highlights.map((item, idx) => (
+            <article
+              class={`card highlight-card highlight-card--${item.accent}`}
+              data-reveal
+              data-reveal-delay={String(idx * 100)}
+            >
+              <p class="highlight-category">{item.category}</p>
+              <h3 class="card-title">{item.role}</h3>
+              <p class="highlight-org">{item.organisation}</p>
+              <p class="highlight-date-wrap">
+                <span class="date-pill">{item.date}</span>
+              </p>
+              <p class="highlight-summary">{item.summary}</p>
+            </article>
+          ))}
         </div>
 
         <p class="highlights-link-wrap" data-reveal>
           <a class="highlights-link" href="/experience">
             <span>View full experience</span>
-            <span class="link-arrow" aria-hidden="true">&rarr;</span>
+            <span class="link-arrow" aria-hidden="true">
+              &rarr;
+            </span>
           </a>
         </p>
       </div>
@@ -294,7 +362,9 @@ const practiceAreas = [
           data-reveal
           data-reveal-delay="100"
         >
-          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <span class="quote-mark" aria-hidden="true">
+            &ldquo;
+          </span>
           <p>
             I believe every person has a story, strengths and the right to be
             heard.
@@ -334,20 +404,18 @@ const practiceAreas = [
         </div>
 
         <ol class="practice-grid">
-          {
-            practiceAreas.map((area, idx) => (
-              <li
-                class="practice-item"
-                data-reveal
-                data-reveal-delay={String((idx % 3) * 70)}
-              >
-                <span class="practice-index" aria-hidden="true">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span class="practice-name">{area}</span>
-              </li>
-            ))
-          }
+          {practiceAreas.map((area, idx) => (
+            <li
+              class="practice-item"
+              data-reveal
+              data-reveal-delay={String((idx % 3) * 70)}
+            >
+              <span class="practice-index" aria-hidden="true">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <span class="practice-name">{area}</span>
+            </li>
+          ))}
         </ol>
       </div>
     </section>
@@ -360,7 +428,9 @@ const practiceAreas = [
       <div class="grain-overlay" aria-hidden="true"></div>
       <div class="container cta-inner" data-reveal>
         <div class="cta-copy">
-          <h2 id="connect-heading" class="heading-light">Let's Connect</h2>
+          <h2 id="connect-heading" class="heading-light">
+            Let's Connect
+          </h2>
           <p class="cta-text">
             I welcome opportunities to connect with social workers, mental
             health professionals, community organisations, researchers and
@@ -368,13 +438,12 @@ const practiceAreas = [
           </p>
         </div>
         <div class="cta-actions">
-          <a
-            class="btn btn-amber"
-            href="mailto:shahmanish54321@gmail.com"
-          >
+          <a class="btn btn-amber" href="mailto:shahmanish54321@gmail.com">
             Email Me
           </a>
-          <a class="btn btn-ghost-light" href="/gallery">View Gallery</a>
+          <a class="btn btn-ghost-light" href="/gallery">
+            View Gallery
+          </a>
         </div>
       </div>
     </section>
@@ -393,7 +462,7 @@ const practiceAreas = [
     if (!hero) return;
 
     const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (reducedMotion) {
@@ -404,9 +473,11 @@ const practiceAreas = [
     const tagline = hero.querySelector<HTMLElement>(".hero-tagline");
     const name = hero.querySelector<HTMLElement>(".hero-name");
     const divider = hero.querySelector<HTMLElement>(".hero-divider");
-    const mastheadIntro = hero.querySelector<HTMLElement>(".hero-masthead-intro");
+    const mastheadIntro = hero.querySelector<HTMLElement>(
+      ".hero-masthead-intro",
+    );
     const media = hero.querySelector<HTMLElement>(".hero-figure");
-    const mediaImage = hero.querySelector<HTMLElement>(".hero-figure-img");
+    const mediaImages = hero.querySelectorAll<HTMLElement>(".hero-figure-img");
 
     let gsapPromise: Promise<GsapInstance | null> | null = null;
     let timeline: GsapTimeline | null = null;
@@ -444,7 +515,7 @@ const practiceAreas = [
 
       const nextTimeline = gsap.timeline({
         paused: true,
-        defaults: { ease: "power3.out" },
+        defaults: { ease: "power4.out" },
       });
       timeline = nextTimeline;
 
@@ -460,17 +531,10 @@ const practiceAreas = [
             duration: 1,
             ease: "power3.inOut",
           },
-          0
+          0,
         );
-      }
-
-      if (mediaImage) {
-        gsap.set(mediaImage, { scale: 1.08 });
-        nextTimeline.to(
-          mediaImage,
-          { scale: 1, duration: 1.4, ease: "power3.out" },
-          0
-        );
+        // Hand the corners back to the stylesheet radius once revealed.
+        nextTimeline.set(media, { clearProps: "clipPath" }, 1);
       }
 
       // Masthead animations
@@ -479,8 +543,8 @@ const practiceAreas = [
         nextTimeline.fromTo(
           tagline,
           { y: 10, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
-          0.05
+          { y: 0, opacity: 1, duration: 0.7, ease: "power4.out" },
+          0.05,
         );
       }
 
@@ -490,7 +554,7 @@ const practiceAreas = [
           name,
           { y: 20, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.85, ease: "power4.out" },
-          0.1
+          0.1,
         );
       }
 
@@ -500,7 +564,7 @@ const practiceAreas = [
           divider,
           { scaleX: 0, opacity: 0 },
           { scaleX: 1, opacity: 1, duration: 0.7, ease: "power3.inOut" },
-          0.2
+          0.2,
         );
       }
 
@@ -509,8 +573,8 @@ const practiceAreas = [
         nextTimeline.fromTo(
           mastheadIntro,
           { y: 16, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
-          0.25
+          { y: 0, opacity: 1, duration: 0.75, ease: "power4.out" },
+          0.25,
         );
       }
 
@@ -531,7 +595,7 @@ const practiceAreas = [
         divider,
         mastheadIntro,
         media,
-        mediaImage,
+        ...mediaImages,
       ].filter((element): element is HTMLElement => element !== null);
 
       animated.forEach((element) => {
@@ -571,9 +635,164 @@ const practiceAreas = [
   })();
 </script>
 
+<script>
+  (() => {
+    const figureElement = document.querySelector<HTMLElement>(".hero-figure");
+    if (!figureElement) return;
+
+    const sliderFigure: HTMLElement = figureElement;
+
+    const slides = Array.from(
+      sliderFigure.querySelectorAll<HTMLElement>("[data-hero-slide]"),
+    );
+
+    if (!slides.length) return;
+
+    const DURATION = 6000;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    let index = 0;
+    let timer = 0;
+    let startStamp = 0;
+    let remaining = DURATION;
+    let autoplay = false;
+    let paused = false;
+
+    function render(): void {
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle("is-active", active);
+        if (active) {
+          slide.removeAttribute("aria-hidden");
+        } else {
+          slide.setAttribute("aria-hidden", "true");
+        }
+      });
+    }
+
+    function clearTimer(): void {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+    }
+
+    function schedule(): void {
+      clearTimer();
+      if (!autoplay || paused || reducedMotion) return;
+      startStamp = Date.now();
+      timer = window.setTimeout(() => {
+        goTo(index + 1);
+      }, remaining);
+    }
+
+    function pause(): void {
+      if (paused) return;
+      paused = true;
+      if (timer) {
+        remaining = Math.max(0, remaining - (Date.now() - startStamp));
+        clearTimer();
+      }
+    }
+
+    function resume(): void {
+      if (!paused) return;
+      paused = false;
+      schedule();
+    }
+
+    function goTo(nextIndex: number): void {
+      const total = slides.length;
+      index = ((nextIndex % total) + total) % total;
+      remaining = DURATION;
+      render();
+      schedule();
+    }
+
+    function startAutoplay(): void {
+      if (reducedMotion || autoplay) return;
+      autoplay = true;
+      remaining = DURATION;
+      schedule();
+    }
+
+    function restartActiveZoom(): void {
+      if (reducedMotion) return;
+      const image = slides[index]?.querySelector<HTMLElement>(
+        ".hero-figure-img",
+      );
+      if (!image) return;
+      image.style.animation = "none";
+      void image.offsetWidth;
+      image.style.animation = "";
+    }
+
+    sliderFigure.addEventListener("mouseenter", pause);
+    sliderFigure.addEventListener("mouseleave", resume);
+    sliderFigure.addEventListener("focusin", pause);
+    sliderFigure.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget;
+      if (!(next instanceof Node) || !sliderFigure.contains(next)) resume();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pause();
+      } else {
+        resume();
+      }
+    });
+
+    let pointerStartX: number | null = null;
+    sliderFigure.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse") return;
+      if ((event.target as HTMLElement).closest("button")) return;
+      pointerStartX = event.clientX;
+      pause();
+    });
+    sliderFigure.addEventListener("pointerup", (event) => {
+      if (pointerStartX === null) return;
+      const delta = event.clientX - pointerStartX;
+      pointerStartX = null;
+      if (Math.abs(delta) > 48) {
+        goTo(index + (delta < 0 ? 1 : -1));
+      }
+      resume();
+    });
+    sliderFigure.addEventListener("pointercancel", () => {
+      pointerStartX = null;
+      resume();
+    });
+
+    document.addEventListener("ms:intro-start", () => {
+      autoplay = false;
+      clearTimer();
+      goTo(0);
+    });
+    document.addEventListener("ms:intro-reveal", () => {
+      restartActiveZoom();
+      startAutoplay();
+    });
+    document.addEventListener("ms:intro-complete", startAutoplay);
+
+    render();
+
+    const introState = document.documentElement.dataset.intro;
+    if (introState !== "pending" && introState !== "playing") {
+      startAutoplay();
+    }
+
+    // Covers the hero fallback path, which reveals without an intro event.
+    window.setTimeout(startAutoplay, 7000);
+  })();
+</script>
+
 <style>
   .page-home {
     overflow-x: clip;
+    background: #000;
   }
 
   .page-home section[id] {
@@ -585,7 +804,8 @@ const practiceAreas = [
      ------------------------------------------------------------------------ */
 
   :global(html.hero-anim) .hero-masthead [data-hero-anim],
-  :global(html.hero-anim) .hero-figure [data-hero-anim] {
+  :global(html.hero-anim) .hero-figure [data-hero-anim],
+  :global(html.hero-anim) .hero-support [data-hero-anim] {
     visibility: hidden !important;
   }
 
@@ -593,21 +813,12 @@ const practiceAreas = [
     position: relative;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 4rem);
-    height: calc(100svh - 4rem);
     min-height: 0;
     overflow: clip;
     background-color: var(--color-bg);
     border-top: none;
     border-bottom: 1px solid var(--color-border);
     padding: 0;
-  }
-
-  @media (min-width: 1360px) {
-    .page-home .hero-band {
-      height: 100vh;
-      height: 100svh;
-    }
   }
 
   /* Masthead — top band */
@@ -618,115 +829,97 @@ const practiceAreas = [
   }
 
   .hero-masthead-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1rem, 2.4vw, 1.5rem);
-    padding-block: clamp(1.25rem, 3.2vw, 2.5rem);
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .hero-masthead-inner {
-      grid-template-columns: max-content auto minmax(0, 1fr);
-      gap: clamp(1.5rem, 2.5vw, 2rem);
-    }
-  }
-
-  .hero-masthead-left {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    align-items: center;
+    text-align: center;
+    gap: clamp(0.75rem, 1.6vw, 1.1rem);
+    padding-block: clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  /* Centred name and tagline — the grand, established masthead. */
+  .hero-masthead-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.6rem, 1.5vw, 0.9rem);
     min-width: 0;
+    text-align: center;
   }
 
   .hero-tagline {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    justify-content: center;
+    gap: 0.6rem;
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
-    line-height: 1.4;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
     text-transform: uppercase;
     color: var(--teal-text);
     margin: 0;
-  }
-
-  .hero-tagline::before {
-    content: "";
-    flex: none;
-    width: 1.75rem;
-    height: 1px;
-    margin-top: 0.55em;
-    background-color: currentColor;
-    opacity: 0.75;
-  }
-
-  .hero-name {
-    font-size: clamp(3.5rem, 7.2vw, 6.25rem);
-    line-height: 0.94;
-    letter-spacing: -0.035em;
-    color: var(--color-primary);
-    margin: 0;
-    font-weight: 700;
+    text-align: center;
     white-space: nowrap;
   }
 
-  /* Horizontal rule between the name and the introduction. */
-  .hero-divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(15, 42, 67, 0.28) 12%,
-      rgba(15, 42, 67, 0.28) 88%,
-      transparent 100%
-    );
-  }
-
-  @media (min-width: 960px) {
-    .hero-divider {
-      width: clamp(2rem, 4vw, 3rem);
-      height: 1px;
-      align-self: center;
-      background: rgba(15, 42, 67, 0.28);
-    }
-  }
-
-  .hero-masthead-right {
-    display: flex;
-    justify-content: flex-end;
-    align-self: center;
+  .hero-name {
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--color-primary);
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
     min-width: 0;
   }
 
+  /* Short centred rule under the tagline. */
+  .hero-divider {
+    width: clamp(3rem, 10vw, 5rem);
+    height: 2px;
+    margin-inline: auto;
+    background: linear-gradient(
+      90deg,
+      rgba(15, 118, 110, 0) 0%,
+      var(--color-accent) 50%,
+      rgba(15, 118, 110, 0) 100%
+    );
+    opacity: 0.9;
+  }
+
+  /* Bottom paragraph — a centred manifesto block under the slider. */
+  .hero-support {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding-block: clamp(1.75rem, 3.5vh, 2.5rem);
+    padding-inline: var(--space-2);
+  }
+
   .hero-masthead-intro {
-    font-size: clamp(1rem, 1.8vw, 1rem);
-    line-height: 1.65;
-    color: var(--color-text);
-    max-width: 44ch;
-    margin: 0;
-    text-align: right;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333333;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
     text-wrap: pretty;
   }
 
-  @media (max-width: 959px) {
-    .hero-masthead-right {
-      justify-content: flex-start;
-    }
-
-    .hero-masthead-intro {
-      text-align: left;
-    }
+  .hero-support-lead {
+    font-weight: 600;
+    color: #1e2a33;
   }
 
-  /* Full-width hero figure */
+  /* Slider — true full width, sharp corners and a tall frame so the
+     photographs breathe, with no visible border or inner frame. */
   .hero-figure {
-    flex: 1 1 auto;
+    flex: none;
+    height: clamp(340px, 66svh, 720px);
     min-height: 0;
-    margin: 0;
+    margin: clamp(0.75rem, 2vw, 1.25rem) 0;
     overflow: hidden;
+    border-radius: 0;
     background-color: #000;
     position: relative;
   }
@@ -737,47 +930,51 @@ const practiceAreas = [
     display: block;
     object-fit: cover;
     object-position: center 42%;
+    /* One warm editorial grade across all eight photographs. */
+    filter: saturate(0.92) contrast(1.06) brightness(0.99) sepia(0.12);
+    /* Slow zoom out on each slide as it becomes active. */
+    transform: scale(1.05);
+    transform-origin: center 40%;
   }
 
-  .hero-figure-caption {
+  .hero-slide.is-active .hero-figure-img {
+    animation: hero-zoom-out 6000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hero-zoom-out {
+    from {
+      transform: scale(1.05);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  /* Photograph slider */
+  .hero-slides {
     position: absolute;
-    bottom: clamp(1rem, 3vw, 2rem);
-    left: 50%;
-    width: max-content;
-    transform: translateX(-50%);
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.25rem;
-    padding: clamp(0.6rem, 1.2vw, 1rem) clamp(1rem, 2vw, 1.5rem);
-    background-color: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(8px);
-    border-radius: var(--radius);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-    text-align: center;
-    max-width: calc(100% - 2rem);
-    white-space: normal;
-    text-wrap: balance;
-    z-index: 10;
+    inset: 0;
+    touch-action: pan-y;
   }
 
-  .hero-figure-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--teal-text);
-    line-height: 1.35;
+  .hero-slide {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 1100ms;
   }
 
-  .hero-caption-short {
-    display: none;
-  }
-
-  .hero-figure-meta {
-    font-size: 0.875rem;
-    line-height: 1.5;
-    color: var(--color-muted);
+  .hero-slide.is-active {
+    z-index: 2;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
   }
 
   /* Replay button — icon only, tooltip on hover */
@@ -795,63 +992,78 @@ const practiceAreas = [
   }
 
   .hero-replay {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 48px;
     height: 48px;
-    border: 1px solid var(--color-border);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    color: var(--color-muted);
+    background-color: rgba(11, 34, 57, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    color: #ffffff;
     cursor: pointer;
     pointer-events: auto;
     transition:
-      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
       background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
       transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    opacity: 30%;
   }
 
   .hero-replay:hover {
-    border-color: rgba(15, 42, 67, 0.3);
-    background-color: var(--color-surface);
-    color: var(--color-primary);
-    transform: scale(1.05);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(11, 34, 57, 0.94);
+    transform: scale(1.06);
+    box-shadow:
+      0 16px 36px rgba(0, 0, 0, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    opacity: 100%;
   }
 
   .hero-replay:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
+  }
+
+  .hero-replay:focus-visible {
+    outline: 3px solid var(--teal-bright);
+    outline-offset: 3px;
   }
 
   .hero-replay-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .hero-replay:hover .hero-replay-icon {
-    transform: rotate(-45deg);
+  .hero-replay:hover .hero-replay-icon,
+  .hero-replay:focus-visible .hero-replay-icon {
+    transform: rotate(-360deg);
   }
 
   .hero-replay-tooltip {
     position: absolute;
-    right: 100%;
+    right: calc(100% + 12px);
     top: 50%;
-    transform: translateY(-50%);
-    margin-right: 0.75rem;
-    padding: 0.5rem 0.875rem;
-    background-color: var(--color-primary);
-    color: var(--color-surface);
+    padding: 0.5rem 0.75rem;
+    background-color: #ffffff;
+    color: var(--color-primary);
+    border: 1px solid rgba(11, 34, 57, 0.14);
     font-family: var(--font-body);
     font-size: 0.8125rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.01em;
     white-space: nowrap;
-    border-radius: var(--radius);
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -862,58 +1074,53 @@ const practiceAreas = [
     transform: translateY(-50%) translateX(8px);
   }
 
-  .hero-replay:hover .hero-replay-tooltip {
+  .hero-replay:hover .hero-replay-tooltip,
+  .hero-replay:focus-visible .hero-replay-tooltip {
     opacity: 1;
     visibility: visible;
     transform: translateY(-50%) translateX(0);
     transition-delay: 0.1s;
   }
 
-  /* Below the three-column layout, the control moves to the photo's top-right
-     so it never competes with the caption card along the bottom edge. */
-  @media (max-width: 959px) {
-    .hero-replay-wrap {
-      top: clamp(0.75rem, 2.5vw, 1.25rem);
-      right: clamp(0.75rem, 2.5vw, 1.25rem);
-      bottom: auto;
+  /* On shorter screens tighten the masthead so the taller slider still
+     leaves the opening line of the paragraph in view. */
+  @media (max-height: 820px) {
+    .hero-masthead-inner {
+      gap: 0.6rem;
+      padding-block: 0.65rem;
+    }
+
+    .hero-masthead-top {
+      gap: 0.4rem;
+    }
+
+    .hero-figure {
+      margin: 0.75rem 0;
+    }
+
+    .hero-support {
+      padding-block: 1.25rem;
     }
   }
 
   @media (max-width: 640px) {
+    .hero-masthead-top {
+      gap: 0.5rem;
+    }
+
     .hero-tagline {
       gap: 0.5rem;
-      font-size: 0.6875rem;
-      letter-spacing: 0.09em;
+      font-size: 0.625rem;
+      letter-spacing: 0.1em;
     }
 
     .hero-tagline::before {
       width: 1.25rem;
     }
 
-    .hero-figure-caption {
+    .hero-replay-wrap {
+      right: max(0.75rem, env(safe-area-inset-right, 0px));
       bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
-      gap: 0.15rem;
-      padding: 0.55rem 0.85rem;
-      max-width: calc(100% - 1.5rem);
-      border-radius: 10px;
-    }
-
-    .hero-figure-label {
-      font-size: 0.6875rem;
-      letter-spacing: 0.05em;
-    }
-
-    .hero-caption-full {
-      display: none;
-    }
-
-    .hero-caption-short {
-      display: inline;
-    }
-
-    .hero-figure-meta {
-      font-size: 0.75rem;
-      line-height: 1.4;
     }
   }
 
@@ -921,7 +1128,7 @@ const practiceAreas = [
      the web font falls back to Georgia. */
   @media (max-width: 359px) {
     .hero-name {
-      font-size: clamp(2.75rem, 15vw, 3.5rem);
+      font-size: clamp(2.25rem, 11vw, 2.5rem);
     }
   }
 
@@ -931,8 +1138,23 @@ const practiceAreas = [
       display: none;
     }
 
-    .hero-replay:hover .hero-replay-icon {
+    .hero-replay:hover .hero-replay-icon,
+    .hero-replay:focus-visible .hero-replay-icon {
       transform: none;
+    }
+
+    .hero-slide,
+    .hero-slide.is-active {
+      transform: none;
+      transition:
+        opacity 200ms linear,
+        visibility 0s linear 0s;
+    }
+
+    .hero-figure-img {
+      transform: none;
+      transition: none;
+      animation: none;
     }
   }
 
@@ -1026,7 +1248,7 @@ const practiceAreas = [
 
   .about-pullquote p {
     font-family: var(--font-heading);
-    font-style: italic;
+    font-weight: 600;
     font-size: 1.125rem;
     line-height: 1.65;
     color: var(--color-primary);
@@ -1067,7 +1289,7 @@ const practiceAreas = [
     opacity: 1;
     transform: scaleX(0.28);
     transform-origin: left;
-    transition: transform 220ms ease;
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .page-home .highlight-card:hover::before {
@@ -1146,7 +1368,7 @@ const practiceAreas = [
 
   .link-arrow {
     display: inline-block;
-    transition: transform 150ms ease;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .highlights-link:hover .link-arrow {
@@ -1257,8 +1479,10 @@ const practiceAreas = [
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    transition: border-color 180ms ease, transform 180ms ease,
-      box-shadow 180ms ease;
+    transition:
+      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .practice-item:hover {
@@ -1296,6 +1520,7 @@ const practiceAreas = [
     }
 
     .hero-replay:hover .hero-replay-icon,
+    .hero-replay:focus-visible .hero-replay-icon,
     .hero-replay:active,
     .practice-item:hover,
     .highlights-link:hover .link-arrow {
@@ -1303,5 +1528,3 @@ const practiceAreas = [
     }
   }
 </style>
-
-
