@@ -108,95 +108,52 @@ const practiceAreas = [
       aria-labelledby="hero-heading"
       data-hero
     >
-      <div class="container hero-container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-eyebrow" data-hero-anim>
-              <span class="hero-eyebrow-line" aria-hidden="true"></span>
-              <span>Social Work &middot; Mental Health &middot; Community</span>
-            </p>
-            <h1 id="hero-heading" data-hero-anim>
-              <span class="hero-title-mask">
-                <span class="hero-title-line">Manish Shah</span>
-              </span>
-            </h1>
-            <p class="hero-role" data-hero-anim>
-              Social Worker &amp; Mental Health Clinician
-            </p>
-            <p class="hero-intro" data-hero-anim>
+      <div class="hero-masthead">
+        <div class="container hero-masthead-inner">
+          <div class="hero-masthead-left">
+            <p class="hero-tagline" data-hero-anim>Social Work · Mental Health · Community</p>
+            <h1 id="hero-heading" class="hero-name" data-hero-anim>Manish Shah</h1>
+          </div>
+          <div class="hero-divider" aria-hidden="true" data-hero-anim></div>
+          <div class="hero-masthead-right">
+            <p class="hero-masthead-intro" data-hero-anim>
               I support older people and communities through compassionate mental
               health practice, psychosocial support, and person-centred care.
             </p>
-
-            <div class="hero-actions" data-hero-anim>
-              <a class="btn" href="/experience">View Experience</a>
-              <a class="btn btn-secondary" href="/gallery">View Gallery</a>
-            </div>
           </div>
-
-          <figure class="hero-figure" data-hero-anim>
-            <div class="hero-figure-frame">
-              <Image
-                src={heroImage}
-                alt="Group photograph at a United Nations Association of Australia, NSW Division community event."
-                widths={[480, 720, 960, 1280]}
-                sizes="(min-width: 960px) 520px, (min-width: 640px) 84vw, 92vw"
-                format="webp"
-                quality={82}
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-                class="hero-figure-img"
-              />
-            </div>
-            <figcaption class="hero-figure-caption">
-              <span class="hero-figure-label">
-                United Nations Association of Australia
-              </span>
-              <span class="hero-figure-meta">
-                NSW Division &middot; Community engagement and advocacy
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="hero-credentials" aria-labelledby="credentials-heading">
-          <p class="hero-aside-label" id="credentials-heading">
-            Credentials &amp; Current Role
-          </p>
-          <dl class="credential-list">
-            <div class="credential-item" data-hero-anim>
-              <dt>Qualification</dt>
-              <dd>
-                <strong>Master of Social Work (Qualifying)</strong>
-                <span>Australian College of Applied Professions (ACAP)</span>
-              </dd>
-            </div>
-            <div class="credential-item" data-hero-anim>
-              <dt>Professional Membership</dt>
-              <dd>
-                <strong>Current Member</strong>
-                <span>Australian Association of Social Workers (AASW)</span>
-              </dd>
-            </div>
-            <div class="credential-item" data-hero-anim>
-              <dt>Current Role</dt>
-              <dd>
-                <strong>Mental Health Clinician</strong>
-                <span>Older Persons' Mental Health, NSW Health</span>
-              </dd>
-            </div>
-          </dl>
         </div>
       </div>
 
-      <div class="hero-replay-wrap">
-        <div class="container">
-          <button type="button" class="hero-replay" data-intro-replay>
+      <figure class="hero-figure" data-hero-anim>
+        <Image
+          src={heroImage}
+          alt="Group photograph at a United Nations Association of Australia, NSW Division community event."
+          widths={[1280, 1600, 1920, 2400, 2880]}
+          sizes="100vw"
+          format="webp"
+          quality={82}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          class="hero-figure-img"
+        />
+        <figcaption class="hero-figure-caption" aria-hidden="true">
+          <span class="hero-figure-label">
+            <span class="hero-caption-full">United Nations Association of Australia</span>
+            <span class="hero-caption-short">UNAA · NSW Division</span>
+          </span>
+          <span class="hero-figure-meta">
+            <span class="hero-caption-full">NSW Division · Community engagement and advocacy</span>
+            <span class="hero-caption-short">Community engagement and advocacy</span>
+          </span>
+        </figcaption>
+
+        <div class="hero-replay-wrap">
+          <button type="button" class="hero-replay" data-intro-replay aria-label="Replay intro animation">
             <svg
               class="hero-replay-icon"
-              width="16"
-              height="16"
+              width="20"
+              height="20"
               viewBox="0 0 256 256"
               fill="currentColor"
               aria-hidden="true"
@@ -205,10 +162,10 @@ const practiceAreas = [
                 d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"
               />
             </svg>
-            <span>Replay intro</span>
+            <span class="hero-replay-tooltip">Replay intro</span>
           </button>
         </div>
-      </div>
+      </figure>
     </section>
 
     <section id="about" class="section about-section" aria-labelledby="about-heading">
@@ -444,18 +401,12 @@ const practiceAreas = [
       return;
     }
 
-    const eyebrow = hero.querySelector<HTMLElement>(".hero-eyebrow");
-    const eyebrowLine = hero.querySelector<HTMLElement>(".hero-eyebrow-line");
-    const heading = hero.querySelector<HTMLElement>("h1");
-    const titleLine = hero.querySelector<HTMLElement>(".hero-title-line");
-    const copy = [
-      hero.querySelector<HTMLElement>(".hero-role"),
-      hero.querySelector<HTMLElement>(".hero-intro"),
-      hero.querySelector<HTMLElement>(".hero-actions"),
-    ].filter((el): el is HTMLElement => el !== null);
+    const tagline = hero.querySelector<HTMLElement>(".hero-tagline");
+    const name = hero.querySelector<HTMLElement>(".hero-name");
+    const divider = hero.querySelector<HTMLElement>(".hero-divider");
+    const mastheadIntro = hero.querySelector<HTMLElement>(".hero-masthead-intro");
     const media = hero.querySelector<HTMLElement>(".hero-figure");
     const mediaImage = hero.querySelector<HTMLElement>(".hero-figure-img");
-    const credentials = hero.querySelectorAll<HTMLElement>(".credential-item");
 
     let gsapPromise: Promise<GsapInstance | null> | null = null;
     let timeline: GsapTimeline | null = null;
@@ -522,50 +473,44 @@ const practiceAreas = [
         );
       }
 
-      if (eyebrow) {
-        gsap.set(eyebrow, { visibility: "visible" });
+      // Masthead animations
+      if (tagline) {
+        gsap.set(tagline, { visibility: "visible" });
         nextTimeline.fromTo(
-          eyebrow,
-          { y: 12, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55 },
-          0.08
+          tagline,
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+          0.05
         );
       }
 
-      if (eyebrowLine) {
+      if (name) {
+        gsap.set(name, { visibility: "visible" });
         nextTimeline.fromTo(
-          eyebrowLine,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.8, ease: "power3.inOut" },
-          0.12
+          name,
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, ease: "power4.out" },
+          0.1
         );
       }
 
-      if (heading && titleLine) {
-        gsap.set(heading, { visibility: "visible" });
+      if (divider) {
+        gsap.set(divider, { visibility: "visible" });
         nextTimeline.fromTo(
-          titleLine,
-          { yPercent: 112 },
-          { yPercent: 0, duration: 0.9, ease: "power4.out" },
-          0.16
+          divider,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.7, ease: "power3.inOut" },
+          0.2
         );
       }
 
-      if (copy.length) {
+      if (mastheadIntro) {
+        gsap.set(mastheadIntro, { visibility: "visible" });
         nextTimeline.fromTo(
-          copy,
-          { y: 18, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.65, stagger: 0.08 },
-          0.3
-        );
-      }
-
-      if (credentials.length) {
-        nextTimeline.fromTo(
-          credentials,
-          { y: 14, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.55, stagger: 0.08 },
-          0.42
+          mastheadIntro,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: "power3.out" },
+          0.25
         );
       }
 
@@ -581,14 +526,12 @@ const practiceAreas = [
 
     function resetHero(): void {
       const animated = [
-        eyebrow,
-        eyebrowLine,
-        heading,
-        titleLine,
-        ...copy,
+        tagline,
+        name,
+        divider,
+        mastheadIntro,
         media,
         mediaImage,
-        ...Array.from(credentials),
       ].filter((element): element is HTMLElement => element !== null);
 
       animated.forEach((element) => {
@@ -638,152 +581,197 @@ const practiceAreas = [
   }
 
   /* ------------------------------------------------------------------------
-     1. Hero
+     1. Hero — Reference Layout
      ------------------------------------------------------------------------ */
 
-  :global(html.hero-anim) .hero-band [data-hero-anim] {
+  :global(html.hero-anim) .hero-masthead [data-hero-anim],
+  :global(html.hero-anim) .hero-figure [data-hero-anim] {
     visibility: hidden !important;
   }
 
   .page-home .hero-band {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 4rem);
+    height: calc(100svh - 4rem);
+    min-height: 0;
     overflow: clip;
     background-color: var(--color-bg);
     border-top: none;
     border-bottom: 1px solid var(--color-border);
-    padding-top: clamp(3.5rem, 7vw, 6rem);
-    padding-bottom: clamp(4rem, 5.5vw, 5rem);
+    padding: 0;
   }
 
-  @media (max-width: 959px) {
+  @media (min-width: 1360px) {
     .page-home .hero-band {
-      padding-bottom: 4rem;
+      height: 100vh;
+      height: 100svh;
     }
   }
 
-  .hero-container {
-    width: 100%;
+  /* Masthead — top band */
+  .hero-masthead {
+    flex: none;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
   }
 
-  .hero-grid {
+  .hero-masthead-inner {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: clamp(2rem, 5vw, 3.5rem);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2.4vw, 1.5rem);
+    padding-block: clamp(1.25rem, 3.2vw, 2.5rem);
     align-items: center;
   }
 
   @media (min-width: 960px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-      gap: clamp(2.5rem, 4vw, 3.5rem);
+    .hero-masthead-inner {
+      grid-template-columns: max-content auto minmax(0, 1fr);
+      gap: clamp(1.5rem, 2.5vw, 2rem);
     }
   }
 
-  .hero-copy {
-    max-width: 38rem;
-  }
-
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: var(--space-3);
-  }
-
-  .hero-eyebrow-line {
-    flex-shrink: 0;
-    width: 2rem;
-    height: 1px;
-    background-color: currentColor;
-    transform-origin: left center;
-  }
-
-  .hero-band h1 {
-    font-size: clamp(3.1rem, 6.4vw, 5.1rem);
-    line-height: 0.96;
-    letter-spacing: -0.04em;
-    color: var(--color-primary);
-    margin-bottom: var(--space-2);
-  }
-
-  .hero-title-mask {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-    margin-bottom: -0.08em;
-  }
-
-  .hero-title-line {
-    display: block;
-    transform-origin: left center;
-    will-change: transform;
-  }
-
-  .hero-role {
-    font-size: clamp(1.0625rem, 2vw, 1.25rem);
-    font-weight: 500;
-    color: var(--color-muted);
-    margin-bottom: var(--space-3);
-    max-width: 32ch;
-  }
-
-  .hero-intro {
-    font-size: 1.0625rem;
-    color: var(--color-text);
-    margin-bottom: var(--space-3);
-    max-width: 56ch;
-  }
-
-  .hero-actions {
+  .hero-masthead-left {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
   }
 
+  .hero-tagline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--teal-text);
+    margin: 0;
+  }
+
+  .hero-tagline::before {
+    content: "";
+    flex: none;
+    width: 1.75rem;
+    height: 1px;
+    margin-top: 0.55em;
+    background-color: currentColor;
+    opacity: 0.75;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 7.2vw, 6.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.035em;
+    color: var(--color-primary);
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Horizontal rule between the name and the introduction. */
+  .hero-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(15, 42, 67, 0.28) 12%,
+      rgba(15, 42, 67, 0.28) 88%,
+      transparent 100%
+    );
+  }
+
+  @media (min-width: 960px) {
+    .hero-divider {
+      width: clamp(2rem, 4vw, 3rem);
+      height: 1px;
+      align-self: center;
+      background: rgba(15, 42, 67, 0.28);
+    }
+  }
+
+  .hero-masthead-right {
+    display: flex;
+    justify-content: flex-end;
+    align-self: center;
+    min-width: 0;
+  }
+
+  .hero-masthead-intro {
+    font-size: clamp(1rem, 1.8vw, 1rem);
+    line-height: 1.65;
+    color: var(--color-text);
+    max-width: 44ch;
+    margin: 0;
+    text-align: right;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 959px) {
+    .hero-masthead-right {
+      justify-content: flex-start;
+    }
+
+    .hero-masthead-intro {
+      text-align: left;
+    }
+  }
+
+  /* Full-width hero figure */
   .hero-figure {
+    flex: 1 1 auto;
+    min-height: 0;
     margin: 0;
     overflow: hidden;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    box-shadow: 0 18px 45px rgba(11, 31, 51, 0.14);
-  }
-
-  .hero-figure-frame {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: #e8e4de;
+    background-color: #000;
+    position: relative;
   }
 
   .hero-figure-img {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
-    object-position: center 48%;
-    transform-origin: center;
+    object-position: center 42%;
   }
 
   .hero-figure-caption {
-    display: flex;
+    position: absolute;
+    bottom: clamp(1rem, 3vw, 2rem);
+    left: 50%;
+    width: max-content;
+    transform: translateX(-50%);
+    display: inline-flex;
     flex-direction: column;
-    gap: 0.15rem;
-    padding: 0.85rem 1rem;
-    background-color: var(--color-surface);
-    border-top: 1px solid var(--color-border);
+    align-items: center;
+    gap: 0.25rem;
+    padding: clamp(0.6rem, 1.2vw, 1rem) clamp(1rem, 2vw, 1.5rem);
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    max-width: calc(100% - 2rem);
+    white-space: normal;
+    text-wrap: balance;
+    z-index: 10;
   }
 
   .hero-figure-label {
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    line-height: 1.35;
     text-transform: uppercase;
     color: var(--teal-text);
+    line-height: 1.35;
+  }
+
+  .hero-caption-short {
+    display: none;
   }
 
   .hero-figure-meta {
@@ -792,12 +780,12 @@ const practiceAreas = [
     color: var(--color-muted);
   }
 
+  /* Replay button — icon only, tooltip on hover */
   .hero-replay-wrap {
     position: absolute;
-    right: 0;
-    bottom: 0.5rem;
-    left: 0;
-    z-index: 2;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 20;
     visibility: hidden;
     pointer-events: none;
   }
@@ -806,42 +794,38 @@ const practiceAreas = [
     visibility: visible;
   }
 
-  .hero-replay-wrap .container {
-    display: flex;
-    justify-content: flex-end;
-  }
-
   .hero-replay {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.5rem 0.75rem;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
     border: 1px solid var(--color-border);
-    border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
     color: var(--color-muted);
-    font-family: var(--font-body);
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1.25rem;
     cursor: pointer;
     pointer-events: auto;
-    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transition:
+      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
       background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   }
 
   .hero-replay:hover {
     border-color: rgba(15, 42, 67, 0.3);
     background-color: var(--color-surface);
     color: var(--color-primary);
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   }
 
   .hero-replay:active {
-    transform: translateY(1px);
+    transform: scale(0.98);
   }
 
   .hero-replay-icon {
@@ -853,77 +837,103 @@ const practiceAreas = [
     transform: rotate(-45deg);
   }
 
-  .hero-credentials {
-    display: grid;
-    gap: var(--space-2);
-    margin-top: clamp(2rem, 4vw, 3rem);
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--color-border);
+  .hero-replay-tooltip {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-right: 0.75rem;
+    padding: 0.5rem 0.875rem;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    border-radius: var(--radius);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 250ms;
+    transform: translateY(-50%) translateX(8px);
   }
 
-  @media (min-width: 960px) {
-    .hero-credentials {
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: var(--space-4);
-      align-items: start;
+  .hero-replay:hover .hero-replay-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+    transition-delay: 0.1s;
+  }
+
+  /* Below the three-column layout, the control moves to the photo's top-right
+     so it never competes with the caption card along the bottom edge. */
+  @media (max-width: 959px) {
+    .hero-replay-wrap {
+      top: clamp(0.75rem, 2.5vw, 1.25rem);
+      right: clamp(0.75rem, 2.5vw, 1.25rem);
+      bottom: auto;
     }
   }
 
-  .hero-aside-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    margin-bottom: 0;
-  }
+  @media (max-width: 640px) {
+    .hero-tagline {
+      gap: 0.5rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.09em;
+    }
 
-  .credential-list {
-    margin: 0;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
+    .hero-tagline::before {
+      width: 1.25rem;
+    }
 
-  @media (min-width: 768px) {
-    .credential-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-3);
+    .hero-figure-caption {
+      bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+      gap: 0.15rem;
+      padding: 0.55rem 0.85rem;
+      max-width: calc(100% - 1.5rem);
+      border-radius: 10px;
+    }
+
+    .hero-figure-label {
+      font-size: 0.6875rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-caption-full {
+      display: none;
+    }
+
+    .hero-caption-short {
+      display: inline;
+    }
+
+    .hero-figure-meta {
+      font-size: 0.75rem;
+      line-height: 1.4;
     }
   }
 
-  .credential-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+  /* Keep the name on a single line on the narrowest phones, including when
+     the web font falls back to Georgia. */
+  @media (max-width: 359px) {
+    .hero-name {
+      font-size: clamp(2.75rem, 15vw, 3.5rem);
+    }
   }
 
-  .credential-item dt {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-replay-tooltip {
+      display: none;
+    }
 
-  .credential-item dd {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .credential-item strong {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--color-primary);
-    line-height: 1.4;
-  }
-
-  .credential-item span {
-    font-size: 0.875rem;
-    color: var(--color-muted);
-    line-height: 1.5;
+    .hero-replay:hover .hero-replay-icon {
+      transform: none;
+    }
   }
 
   /* ------------------------------------------------------------------------

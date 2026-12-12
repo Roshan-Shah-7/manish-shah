@@ -12,6 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@lucide/astro": "^1.91.0",
     "astro": "^7.4.13",
     "gsap": "^3.15.1"
   }
