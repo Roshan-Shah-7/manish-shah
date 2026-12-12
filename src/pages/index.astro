@@ -44,6 +44,10 @@ const heroSlides = [
   },
 ];
 
+const philosophyQuote =
+  "I believe every person has a story, strengths and the right to be heard.";
+const philosophyQuoteWords = philosophyQuote.split(" ");
+
 const highlights = [
   {
     accent: "teal",
@@ -346,29 +350,37 @@ const practiceAreas = [
     >
       <div class="grain-overlay" aria-hidden="true"></div>
       <div class="container">
-        <div data-reveal>
+        <div class="philo-head">
           <span class="eyebrow eyebrow--amber">02 — Philosophy</span>
           <h2 id="approach-heading" class="heading-light">
             My Approach to Social Work
           </h2>
         </div>
 
-        <blockquote
-          class="philosophy-quote"
-          data-reveal
-          data-reveal-delay="100"
-        >
+        <blockquote class="philosophy-quote">
           <span class="quote-mark" aria-hidden="true">
             &ldquo;
           </span>
           <p>
-            I believe every person has a story, strengths and the right to be
-            heard.
+            {
+              philosophyQuoteWords.map((word, index) => (
+                <Fragment>
+                  <span class="qw">
+                    <span
+                      class="qwi"
+                      style={`--qd:${index * 70}ms`}
+                    >
+                      {word}
+                    </span>
+                  </span>{" "}
+                </Fragment>
+              ))
+            }
           </p>
         </blockquote>
 
         <div class="value-pillars">
-          <article class="value-pillar" data-reveal data-reveal-delay="180">
+          <article class="value-pillar">
             <p class="value-pillar-index">01</p>
             <h3 class="value-pillar-title">Listening</h3>
             <p>
@@ -379,7 +391,7 @@ const practiceAreas = [
             </p>
           </article>
 
-          <article class="value-pillar" data-reveal data-reveal-delay="260">
+          <article class="value-pillar">
             <p class="value-pillar-index">02</p>
             <h3 class="value-pillar-title">Empowerment</h3>
             <p>
@@ -390,7 +402,7 @@ const practiceAreas = [
             </p>
           </article>
 
-          <article class="value-pillar" data-reveal data-reveal-delay="340">
+          <article class="value-pillar">
             <p class="value-pillar-index">03</p>
             <h3 class="value-pillar-title">Justice</h3>
             <p>
@@ -430,38 +442,13 @@ const practiceAreas = [
       </div>
     </section>
 
-    <section
-      id="connect"
-      class="section cta-band"
-      aria-labelledby="connect-heading"
-    >
-      <div class="grain-overlay" aria-hidden="true"></div>
-      <div class="container cta-inner" data-reveal>
-        <div class="cta-copy">
-          <h2 id="connect-heading" class="heading-light">
-            Let's Connect
-          </h2>
-          <p class="cta-text">
-            I welcome opportunities to connect with social workers, mental
-            health professionals, community organisations, researchers and
-            people working towards positive social change.
-          </p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn btn-amber" href="mailto:shahmanish54321@gmail.com">
-            Email Me
-          </a>
-          <a class="btn btn-ghost-light" href="/gallery">
-            View Gallery
-          </a>
-        </div>
-      </div>
-    </section>
   </div>
 </BaseLayout>
 
 <script src="../scripts/home-hero.ts"></script>
 
 <script src="../scripts/home-slider.ts"></script>
+
+<script src="../scripts/philosophy-reveal.ts"></script>
 
 <!-- styles: see src/styles/home.css (imported in frontmatter) -->

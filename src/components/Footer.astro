@@ -38,6 +38,25 @@ const navLinks = [
 ---
 
 <footer class="site-footer">
+  <div class="footer-cta-band">
+    <div class="container footer-cta-inner">
+      <div class="footer-cta-copy">
+        <h2 class="footer-cta-heading">Let's Connect</h2>
+        <p class="footer-cta-text">
+          I welcome opportunities to connect with social workers, mental
+          health professionals, community organisations, researchers and
+          people working towards positive social change.
+        </p>
+      </div>
+      <div class="footer-cta-actions">
+        <a class="btn-email" href="mailto:shahmanish54321@gmail.com">
+          Email Me
+        </a>
+        <a class="btn-gallery" href="/gallery">View Gallery</a>
+      </div>
+    </div>
+  </div>
+
   <div class="footer-hero-band">
     <div class="container">
       <p class="footer-display">
@@ -175,8 +194,112 @@ const navLinks = [
 </footer>
 
 <style>
+  /* Charcoal footer finish — the site's single dark ending. */
+  .site-footer {
+    background-color: #121212;
+    color: #edeae4;
+    border-top: none;
+  }
+
+  .footer-cta-band {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding-block: var(--space-5);
+  }
+
+  .footer-cta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  @media (min-width: 900px) {
+    .footer-cta-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-cta-heading {
+    font-family: var(--font-body);
+    font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #f5f1ea;
+    margin-bottom: 0.6rem;
+  }
+
+  .footer-cta-text {
+    max-width: 52ch;
+    color: rgba(237, 234, 228, 0.72);
+    line-height: 1.7;
+    margin-bottom: 0;
+  }
+
+  .footer-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* The site's single filled accent button. */
+  .btn-email {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.8rem 1.9rem;
+    border: 1.5px solid var(--amber);
+    border-radius: 999px;
+    background-color: var(--amber);
+    color: #111111;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-email:hover {
+    background-color: #f0b254;
+    transform: translateY(-2px);
+  }
+
+  .btn-email:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-gallery {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.8rem 1.9rem;
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-gallery:hover {
+    background-color: #ffffff;
+    color: #111111;
+    transform: translateY(-2px);
+  }
+
+  .btn-gallery:active {
+    transform: translateY(0) scale(0.98);
+  }
+
   .footer-hero-band {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     padding-block: var(--space-3) var(--space-2);
     overflow: hidden;
     text-align: center;
@@ -188,13 +311,13 @@ const navLinks = [
     font-weight: 900;
     line-height: 0.92;
     letter-spacing: -0.045em;
-    color: #0a0a0a;
+    color: #f5f1ea;
     text-transform: uppercase;
     white-space: nowrap;
   }
 
   .footer-middle-band {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   .footer-columns {
@@ -207,7 +330,7 @@ const navLinks = [
   }
 
   .footer-col--left {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
 
   @media (min-width: 768px) {
@@ -221,7 +344,7 @@ const navLinks = [
 
     .footer-col--left {
       border-bottom: none;
-      border-right: 1px solid rgba(0, 0, 0, 0.14);
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
       padding-right: var(--space-4);
     }
 
@@ -239,7 +362,7 @@ const navLinks = [
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #0a0a0a;
+    color: #f5f1ea;
     margin-bottom: var(--space-2);
   }
 
@@ -262,21 +385,21 @@ const navLinks = [
     gap: 0.85rem;
     padding: 0.7rem 0.95rem;
     min-height: 52px;
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.18);
-    color: #0a0a0a;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #edeae4;
     text-decoration: none;
     transition:
-      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 220ms ease,
-      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .vertical-link-card:hover {
-    background-color: #0a0a0a;
-    border-color: #0a0a0a;
-    color: #ffffff;
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #111111;
     transform: translateX(4px);
   }
 
@@ -309,13 +432,13 @@ const navLinks = [
 
   .vlc-meta {
     font-size: 0.8125rem;
-    color: rgba(0, 0, 0, 0.68);
+    color: rgba(237, 234, 228, 0.66);
     overflow-wrap: anywhere;
-    transition: color 220ms ease;
+    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .vertical-link-card:hover .vlc-meta {
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(17, 17, 17, 0.65);
   }
 
   .vlc-arrow {
@@ -356,15 +479,25 @@ const navLinks = [
     font-weight: 900;
     line-height: 1.15;
     letter-spacing: -0.02em;
-    color: #0a0a0a;
+    color: #f5f1ea;
     text-transform: uppercase;
   }
 
   .detail-line {
     font-size: 0.875rem;
     line-height: 1.55;
-    color: rgba(0, 0, 0, 0.72);
+    color: rgba(237, 234, 228, 0.72);
     overflow-wrap: anywhere;
+  }
+
+  .detail-line a {
+    color: rgba(237, 234, 228, 0.85);
+    text-decoration-color: rgba(237, 234, 228, 0.35);
+    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .detail-line a:hover {
+    color: var(--amber);
   }
 
   .detail-line--spaced {
@@ -403,7 +536,7 @@ const navLinks = [
     font-weight: 800;
     letter-spacing: 0.04em;
     text-decoration: none;
-    color: #0a0a0a;
+    color: #edeae4;
   }
 
   .footer-inline-nav a::after {
@@ -413,7 +546,7 @@ const navLinks = [
     right: 0;
     bottom: 0.55rem;
     height: 1.5px;
-    background-color: #0a0a0a;
+    background-color: var(--amber);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -445,18 +578,20 @@ const navLinks = [
     font-size: 1.125rem;
     font-weight: 900;
     letter-spacing: -0.02em;
-    color: #0a0a0a;
+    color: #f5f1ea;
     text-transform: uppercase;
   }
 
   .footer-copy,
   .footer-role {
     font-size: 0.8125rem;
-    color: rgba(0, 0, 0, 0.68);
+    color: rgba(237, 234, 228, 0.62);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .vertical-link-card,
+    .btn-email,
+    .btn-gallery,
     .vlc-icon,
     .vlc-meta,
     .vlc-arrow,
@@ -465,6 +600,8 @@ const navLinks = [
     }
 
     .vertical-link-card:hover,
+    .btn-email:hover,
+    .btn-gallery:hover,
     .vertical-link-card:hover .vlc-icon,
     .vertical-link-card:hover .vlc-arrow {
       transform: none;
