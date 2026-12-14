@@ -105,7 +105,14 @@ const practiceAreas = [
     (() => {
       const root = document.documentElement;
       const pathname = window.location.pathname.replace(/\/index\.html$/, "/");
-      const isHome = pathname === "/";
+      // Locally the home address is "/", but on the live site it is
+      // "/manish-shah/". Both count as home, so the intro can play there.
+      // (If the site address ever changes, update this to match base
+      // in astro.config.mjs.)
+      const isHome =
+        pathname === "/" ||
+        pathname === "/manish-shah" ||
+        pathname === "/manish-shah/";
 
       const navEntry =
         typeof performance !== "undefined" &&
@@ -167,7 +174,7 @@ const practiceAreas = [
         </div>
       </div>
 
-      <figure class="hero-figure" data-hero-anim>
+      <figure class="hero-figure img-skeleton" data-hero-anim>
         <div class="hero-slides" data-hero-slider>
           {heroSlides.map((slide, index) => (
             <div

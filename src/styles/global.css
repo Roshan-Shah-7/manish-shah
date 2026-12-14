@@ -351,6 +351,37 @@ a:hover {
   transform: translateY(0);
 }
 
+/* Image loading placeholders. Wrappers marked .img-skeleton shimmer while
+   their photo is still coming down the wire (slow connections), and the
+   photo itself fades in the moment it arrives (see image-reveal.ts).
+   On fast connections you barely notice either step. */
+.img-skeleton {
+  background-color: #ededed;
+  background-image: linear-gradient(
+    100deg,
+    #ededed 40%,
+    #f8f8f8 50%,
+    #ededed 60%
+  );
+  background-size: 200% 100%;
+  animation: img-shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes img-shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+.js img.img-fade {
+  opacity: 0;
+}
+
+img.img-fade.is-loaded {
+  opacity: 1;
+  transition: opacity 600ms var(--ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -370,8 +401,7 @@ a:hover {
     transition: none;
   }
 
-  .btn:hover,
-  .card:hover {
+  .btn:hover {
     transform: none;
   }
 }

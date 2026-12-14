@@ -390,7 +390,11 @@
     padding-top: 0;
   }
 
-  .page-home .about-section {
+  /* Section rules below include the element name (section.about-section)
+     on purpose: it makes them slightly more specific, so the dark sections
+     stay dark even though the global stylesheet loads after this file
+     in the production build. */
+  .page-home section.about-section {
     position: relative;
     z-index: 2;
     background-color: #121212;
@@ -575,7 +579,7 @@
 
   /* White background. Columns separated by hairlines;
      importance comes from text weight, not colour. */
-  .page-home .highlights-section {
+  .page-home section.highlights-section {
     background-color: #ffffff;
     border: none;
   }
@@ -745,7 +749,7 @@
 
   /* 4. Philosophy: big serif quote, then three values. */
 
-  .page-home .dark-band {
+  .page-home section.dark-band {
     position: relative;
     overflow: hidden;
     /* Same charcoal as the About section.
@@ -957,7 +961,7 @@
 
   /* 5. Areas of Practice: numbered list with thin lines between rows. */
 
-  .page-home .practice-section {
+  .page-home section.practice-section {
     background-color: #ffffff;
     border-top: none;
     border-bottom: none;
