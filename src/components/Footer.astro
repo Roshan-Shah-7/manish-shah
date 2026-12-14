@@ -3,14 +3,20 @@
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+/* Email buttons open Gmail compose in a new tab. A plain mailto: link
+   silently does nothing on computers with no default mail app set up,
+   which is how most visitors will experience it. */
+const GMAIL_COMPOSE =
+  "https://mail.google.com/mail/?view=cm&fs=1&to=shahmanish54321@gmail.com";
 const currentYear = new Date().getFullYear();
 
 const connectLinks = [
   {
     label: "Email",
     meta: "shahmanish54321@gmail.com",
-    href: "mailto:shahmanish54321@gmail.com",
+    href: GMAIL_COMPOSE,
     icon: "mail",
+    external: true,
   },
   {
     label: "Phone",
@@ -54,7 +60,13 @@ const navLinks = [
         </p>
       </div>
       <div class="footer-cta-actions">
-        <a class="btn-email" href="mailto:shahmanish54321@gmail.com">
+        <a
+          class="btn-email"
+          href={GMAIL_COMPOSE}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Email Manish Shah (opens Gmail compose in a new tab)"
+        >
           Email Me
         </a>
       </div>
@@ -162,7 +174,12 @@ const navLinks = [
             <p class="detail-line">Sydney, New South Wales</p>
             <p class="detail-line">Australia</p>
             <p class="detail-line detail-line--spaced">
-              <a href="mailto:shahmanish54321@gmail.com">
+              <a
+                href={GMAIL_COMPOSE}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Email Manish Shah (opens Gmail compose in a new tab)"
+              >
                 shahmanish54321@gmail.com
               </a>
             </p>
