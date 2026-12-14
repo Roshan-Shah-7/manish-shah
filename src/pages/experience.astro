@@ -4,6 +4,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import featuredClinician from "../assets/hero4.jpeg";
 import featuredCare from "../assets/hero.jpeg";
 import featuredCommunity from "../assets/hero6.jpeg";
+import manishShahCv from "../assets/manish-shah.pdf";
+import communitySdg from "../assets/Sustainable-Development-Goals.jpeg";
+import communityNswLanguages from "../assets/NSW-International-Decade-of-Indigenous-Language.jpeg";
+import communityOcean from "../assets/Ocean-Lover-Festival.jpeg";
 
 const railLinks = [
   { id: "experience", label: "Experience" },
@@ -233,6 +237,30 @@ const credentialsLine = [
   ),
   ...qualifications,
 ].join(" · ");
+/* Community entries — real photographs added to src/assets. */
+const communityEntries = [
+  {
+    image: communitySdg,
+    alt: "Manish Shah beside United Nations Association of Australia NSW Division and Sustainable Development Goals banners at an outdoor stall by the beach.",
+    title: "Sustainable Development Goals",
+    meta: "United Nations Association of Australia, NSW Division",
+  },
+  {
+    image: communityNswLanguages,
+    alt: "The NSW International Decade of Indigenous Languages Strategy 2022-2032 document, showing Aboriginal Languages Trust and NSW Government branding.",
+    title:
+      "NSW International Decade of Indigenous Languages Strategy 2022–2032",
+    meta: "Participant · 2022–2032",
+    position: "left center",
+  },
+  {
+    image: communityOcean,
+    alt: "Manish Shah and fellow volunteers in Ocean Lovers Festival t-shirts posing in front of a festival backdrop.",
+    title: "Ocean Lover Festival 2026",
+    meta: "Volunteer · 2026",
+  },
+];
+
 ---
 
 <BaseLayout
@@ -244,28 +272,26 @@ const credentialsLine = [
       <div class="container">
         <div class="opener-row">
           <div class="opener-copy">
-            <span class="eyebrow eyebrow-mist" data-reveal>
+            <span class="eyebrow eyebrow-mist">
               Evidence of practice
             </span>
-            <h1 id="page-heading" data-reveal data-reveal-delay="80">
+            <h1 id="page-heading">
               Experience &amp; Community
             </h1>
-            <p class="page-intro" data-reveal data-reveal-delay="160">
+            <p class="page-intro">
               A summary of my professional experience, education,
               qualifications, and community engagement across mental health,
               aged care, social work, and community development.
             </p>
-            <p class="opener-meta" data-reveal data-reveal-delay="220">
+            <p class="opener-meta">
               Sydney, NSW · NSW Health · Older People's Mental Health · Social
               Work
             </p>
           </div>
           <a
             class="btn-cv"
-            href="/Manish-Shah-CV.pdf"
-            download="Manish-Shah-CV.pdf"
-            data-reveal
-            data-reveal-delay="220"
+            href={manishShahCv}
+            download="manish-shah.pdf"
           >
             Download CV
           </a>
@@ -311,7 +337,6 @@ const credentialsLine = [
                 featuredEntries.map((entry, idx) => (
                   <article
                     class={`featured-entry ${idx % 2 === 1 ? "featured-entry--reverse" : ""}`}
-                    data-reveal
                   >
                     <figure class="featured-media">
                       <Image
@@ -349,8 +374,8 @@ const credentialsLine = [
               }
             </div>
 
-            <h3 class="ledger-heading" data-reveal>Earlier Practice</h3>
-            <ol class="ledger-index" data-reveal>
+            <h3 class="ledger-heading">Earlier Practice</h3>
+            <ol class="ledger-index">
               {
                 ledgerRoles.map((role) => (
                   <li class="ledger-row">
@@ -362,7 +387,7 @@ const credentialsLine = [
               }
             </ol>
 
-            <p class="credentials-note" data-reveal>
+            <p class="credentials-note">
               Credentials — {credentialsLine}
             </p>
           </section>
@@ -379,8 +404,6 @@ const credentialsLine = [
                 skillGroups.map((group, idx) => (
                   <article
                     class="skill-group"
-                    data-reveal
-                    data-reveal-delay={String(idx * 80)}
                   >
                     <h3 class="skill-theme">{group.theme}</h3>
                     <ul>
@@ -403,7 +426,7 @@ const credentialsLine = [
             <h2 id="community-heading">
               Community Engagement and Volunteer Events
             </h2>
-            <p data-reveal>
+            <p>
               In addition to professional experience, I actively participate in
               community events, volunteering, and civic engagement. These
               experiences strengthen my understanding of social inclusion,
@@ -411,237 +434,41 @@ const credentialsLine = [
             </p>
 
             <div class="community-grid">
-              <figure class="community-card" data-reveal data-reveal-delay="0">
-                <div class="artwork-frame">
-                  <svg
-                    class="community-artwork"
-                    viewBox="0 0 400 300"
-                    role="img"
-                    aria-label="Manish Shah volunteering at Vivid Sydney 2025"
-                    xmlns="http://www.w3.org/2000/svg"
+              {
+                communityEntries.map((entry, idx) => (
+                  <figure
+                    class="community-card"
                   >
-                    <defs>
-                      <linearGradient id="vivid-bg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#0B1F33" />
-                        <stop offset="100%" stop-color="#16385C" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="400" height="300" fill="url(#vivid-bg)" />
-                    <polygon
-                      points="200,290 28,24 96,0"
-                      fill="#3E7BFA"
-                      fill-opacity="0.34"
-                    />
-                    <polygon
-                      points="200,290 156,0 244,0"
-                      fill="#C4459B"
-                      fill-opacity="0.32"
-                    />
-                    <polygon
-                      points="200,290 304,0 374,26"
-                      fill="#3FA98C"
-                      fill-opacity="0.32"
-                    />
-                    <circle
-                      cx="94"
-                      cy="92"
-                      r="26"
-                      fill="#3E7BFA"
-                      fill-opacity="0.45"
-                    />
-                    <circle
-                      cx="286"
-                      cy="76"
-                      r="32"
-                      fill="#C4459B"
-                      fill-opacity="0.38"
-                    />
-                    <circle
-                      cx="198"
-                      cy="134"
-                      r="18"
-                      fill="#3FA98C"
-                      fill-opacity="0.55"
-                    />
-                    <circle
-                      cx="148"
-                      cy="62"
-                      r="9"
-                      fill="#E8A13D"
-                      fill-opacity="0.7"
-                    />
-                    <circle
-                      cx="248"
-                      cy="158"
-                      r="12"
-                      fill="#3E7BFA"
-                      fill-opacity="0.55"
-                    />
-                    <circle
-                      cx="326"
-                      cy="176"
-                      r="15"
-                      fill="#C4459B"
-                      fill-opacity="0.45"
-                    />
-                    <circle cx="200" cy="286" r="10" fill="#E8A13D" />
-                  </svg>
-                </div>
-                <figcaption class="community-caption">
-                  <span class="community-title">Vivid Sydney 2025</span>
-                  <span class="community-meta">Volunteer &middot; 2025</span>
-                </figcaption>
-              </figure>
-
-              <figure
-                class="community-card"
-                data-reveal
-                data-reveal-delay="100"
-              >
-                <div class="artwork-frame">
-                  <svg
-                    class="community-artwork"
-                    viewBox="0 0 400 300"
-                    role="img"
-                    aria-label="Manish Shah participating in NSW International Decade of Indigenous Languages Strategy 2022-2032"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <defs>
-                      <linearGradient id="earth-bg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#8A5A22" />
-                        <stop offset="55%" stop-color="#C97F1B" />
-                        <stop offset="100%" stop-color="#E8A13D" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="400" height="300" fill="url(#earth-bg)" />
-                    <circle
-                      cx="200"
-                      cy="150"
-                      r="122"
-                      fill="none"
-                      stroke="#F7F5F1"
-                      stroke-opacity="0.28"
-                      stroke-width="2"
-                    />
-                    <circle
-                      cx="200"
-                      cy="150"
-                      r="92"
-                      fill="none"
-                      stroke="#F7F5F1"
-                      stroke-opacity="0.48"
-                      stroke-width="2.5"
-                      stroke-dasharray="10 8"
-                    />
-                    <circle
-                      cx="200"
-                      cy="150"
-                      r="62"
-                      fill="none"
-                      stroke="#177E68"
-                      stroke-opacity="0.85"
-                      stroke-width="3"
-                    />
-                    <circle
-                      cx="200"
-                      cy="150"
-                      r="34"
-                      fill="none"
-                      stroke="#F7F5F1"
-                      stroke-opacity="0.85"
-                      stroke-width="2.5"
-                    />
-                    <circle cx="200" cy="150" r="10" fill="#F7F5F1" />
-                    <circle cx="108" cy="150" r="5" fill="#F7F5F1" />
-                    <circle cx="292" cy="150" r="5" fill="#F7F5F1" />
-                    <circle cx="200" cy="58" r="5" fill="#177E68" />
-                    <circle cx="200" cy="242" r="5" fill="#177E68" />
-                    <circle cx="135" cy="85" r="4" fill="#F7F5F1" fill-opacity="0.8" />
-                    <circle cx="265" cy="215" r="4" fill="#F7F5F1" fill-opacity="0.8" />
-                  </svg>
-                </div>
-                <figcaption class="community-caption">
-                  <span class="community-title">
-                    NSW International Decade of Indigenous Languages Strategy
-                    2022–2032
-                  </span>
-                  <span class="community-meta">
-                    Participant &middot; 2022–2032
-                  </span>
-                </figcaption>
-              </figure>
-
-              <figure
-                class="community-card"
-                data-reveal
-                data-reveal-delay="200"
-              >
-                <div class="artwork-frame">
-                  <svg
-                    class="community-artwork"
-                    viewBox="0 0 400 300"
-                    role="img"
-                    aria-label="Manish Shah volunteering at Ocean Lover Festival 2026"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <defs>
-                      <linearGradient id="ocean-sky" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#0B1F33" />
-                        <stop offset="100%" stop-color="#0E3A5C" />
-                      </linearGradient>
-                    </defs>
-                    <rect width="400" height="300" fill="url(#ocean-sky)" />
-                    <circle
-                      cx="306"
-                      cy="74"
-                      r="34"
-                      fill="#E8A13D"
-                      fill-opacity="0.92"
-                    />
-                    <circle
-                      cx="306"
-                      cy="74"
-                      r="48"
-                      fill="#E8A13D"
-                      fill-opacity="0.18"
-                    />
-                    <path
-                      d="M0 170 Q 75 138 150 168 T 300 166 T 400 158 L 400 300 L 0 300 Z"
-                      fill="#177E68"
-                      fill-opacity="0.72"
-                    />
-                    <path
-                      d="M0 205 Q 90 176 180 206 T 360 202 L 400 198 L 400 300 L 0 300 Z"
-                      fill="#3FA98C"
-                      fill-opacity="0.65"
-                    />
-                    <path
-                      d="M0 242 Q 100 220 200 244 T 400 238 L 400 300 L 0 300 Z"
-                      fill="#0E3A5C"
-                    />
-                    <circle cx="78" cy="186" r="4" fill="#EAF0EE" fill-opacity="0.8" />
-                    <circle cx="116" cy="212" r="3" fill="#EAF0EE" fill-opacity="0.75" />
-                    <circle cx="242" cy="196" r="4.5" fill="#EAF0EE" fill-opacity="0.8" />
-                    <circle cx="332" cy="222" r="3.5" fill="#EAF0EE" fill-opacity="0.7" />
-                  </svg>
-                </div>
-                <figcaption class="community-caption">
-                  <span class="community-title">Ocean Lover Festival 2026</span>
-                  <span class="community-meta">Volunteer &middot; 2026</span>
-                </figcaption>
-              </figure>
+                    <div class="community-photo-frame">
+                      <Image
+                        src={entry.image}
+                        alt={entry.alt}
+                        widths={[480, 800, 1280]}
+                        sizes="(min-width: 768px) 33vw, 92vw"
+                        format="webp"
+                        quality={80}
+                        loading="lazy"
+                        decoding="async"
+                        class="community-photo"
+                        style={entry.position ? `object-position: ${entry.position}` : undefined}
+                      />
+                    </div>
+                    <figcaption class="community-caption">
+                      <span class="community-title">{entry.title}</span>
+                      <span class="community-meta">{entry.meta}</span>
+                    </figcaption>
+                  </figure>
+                ))
+              }
             </div>
-
-            <p class="community-note">
-              Photographs from these events will be added with appropriate
-              consent.
-            </p>
           </section>
         </div>
       </div>
     </div>
   </div>
 </BaseLayout>
+
+<script src="../scripts/experience-anim.ts"></script>
 
 <style>
   .page-experience {
@@ -1037,7 +864,7 @@ const credentialsLine = [
      7. Community Engagement Event Cards
      ------------------------------------------------------------------------ */
 
-  /* Image-first: artwork fills the figure, caption sits quietly beneath. */
+  /* Image-first: the photograph fills the figure, caption beneath. */
   .community-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1061,13 +888,13 @@ const credentialsLine = [
     box-shadow: none;
   }
 
-  .artwork-frame {
+  .community-photo-frame {
     overflow: hidden;
     aspect-ratio: 4 / 3;
     border-radius: 10px;
   }
 
-  .community-artwork {
+  .community-photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1075,7 +902,7 @@ const credentialsLine = [
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .community-card:hover .community-artwork {
+  .community-card:hover .community-photo {
     transform: scale(1.03);
   }
 
@@ -1103,21 +930,15 @@ const credentialsLine = [
     color: #888888;
   }
 
-  .community-note {
-    margin-top: var(--space-3);
-    color: #888888;
-    font-size: 0.9375rem;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .community-artwork,
+    .community-photo,
     .rail-link,
     .btn-cv,
     .featured-media img {
       transition: none;
     }
 
-    .community-card:hover .community-artwork,
+    .community-card:hover .community-photo,
     .btn-cv:hover {
       transform: none;
     }
