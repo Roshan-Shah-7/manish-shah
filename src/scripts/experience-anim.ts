@@ -1,6 +1,5 @@
 /* Animations for the Experience page.
-   Everything slides up gently when it appears. Photos also drift slowly
-   inside their frames while you scroll (parallax). People who prefer
+   Everything slides up gently when it appears. People who prefer
    less movement get no animation at all. */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -72,9 +71,8 @@ if (root && !root.dataset.gsEntranceBound) {
     });
 
     /* 3. Featured entries. The photo unclips and settles while the words
-       beside it rise, then the serif pull-line arrives last. Afterwards
-       the photo keeps drifting very slowly inside its frame as you scroll
-       (parallax) — the frame is scaled up a little so no edges show. */
+    /* 3. Featured entries. The photo unclips and settles while the words
+       beside it rise, then the serif pull-line arrives last. */
     gsap.utils.toArray<HTMLElement>(".featured-entry").forEach((entry) => {
       const media = entry.querySelector(".featured-media");
       const img = entry.querySelector(".featured-media img");
@@ -82,8 +80,6 @@ if (root && !root.dataset.gsEntranceBound) {
         ".featured-domain, .featured-title, .featured-meta, .featured-desc"
       );
       const pull = entry.querySelector(".featured-pull");
-
-      if (img) gsap.set(img, { scale: 1.15 });
 
       gsap
         .timeline({
@@ -96,30 +92,13 @@ if (root && !root.dataset.gsEntranceBound) {
           duration: 1,
           ease: "power3.inOut",
         })
-        .from(img, { scale: 1.3, duration: 1.4 }, 0)
+        .from(img, { scale: 1.16, duration: 1.4 }, 0)
         .from(
           copyParts,
           { y: 28, opacity: 0, duration: 0.8, stagger: 0.09 },
           0.2
         )
         .from(pull, { y: 20, opacity: 0, duration: 0.8 }, "-=0.45");
-
-      if (img) {
-        gsap.fromTo(
-          img,
-          { yPercent: -5 },
-          {
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: entry,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
-      }
     });
 
     /* 4. Older jobs list: heading first, then each row rises in order. */
@@ -166,8 +145,8 @@ if (root && !root.dataset.gsEntranceBound) {
       });
     }
 
-    /* 6. Community photos. The intro line rises, cards stagger up, and
-       each photo then drifts gently inside its frame while you scroll. */
+    /* 6. Community photos. The intro line rises, then the cards stagger
+       up with a gentle zoom as they arrive. */
     const communityIntro = document.querySelector("#community > p");
     if (communityIntro) slideUp(communityIntro, communityIntro);
 
@@ -190,27 +169,12 @@ if (root && !root.dataset.gsEntranceBound) {
       communityCards.forEach((card) => {
         const photo = card.querySelector(".community-photo");
         if (photo) {
-          gsap.set(photo, { scale: 1.12 });
           gsap.from(photo, {
-            scale: 1.22,
+            scale: 1.14,
             duration: 1.3,
             ease: "power3.out",
             scrollTrigger: { trigger: card, start: "top 90%", once: true },
           });
-          gsap.fromTo(
-            photo,
-            { yPercent: -4 },
-            {
-              yPercent: 4,
-              ease: "none",
-              scrollTrigger: {
-                trigger: card,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
         }
       });
     }

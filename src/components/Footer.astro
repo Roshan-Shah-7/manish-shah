@@ -200,6 +200,12 @@ const navLinks = [
     background-color: #121212;
     color: #edeae4;
     border-top: none;
+    font-size: 0.9375rem;
+  }
+
+  .site-footer :focus-visible {
+    outline: 2px solid #f5f1ea;
+    outline-offset: 3px;
   }
 
   .footer-cta-band {
@@ -295,6 +301,7 @@ const navLinks = [
     white-space: nowrap;
     text-align: center;
     transform: translateY(22%);
+    margin: 0;
     animation: footer-sign-drift 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
 
@@ -496,6 +503,7 @@ const navLinks = [
     line-height: 1.55;
     color: rgba(237, 234, 228, 0.72);
     overflow-wrap: anywhere;
+    margin: 0;
   }
 
   .detail-line a {
@@ -588,12 +596,14 @@ const navLinks = [
     letter-spacing: -0.02em;
     color: #f5f1ea;
     text-transform: uppercase;
+    margin: 0;
   }
 
   .footer-copy,
   .footer-role {
     font-size: 0.8125rem;
     color: rgba(237, 234, 228, 0.62);
+    margin: 0;
   }
 
   @media (prefers-reduced-motion: reduce) {

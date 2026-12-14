@@ -1,37 +1,98 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/gallery.css";
 
-const collections = [
-  {
-    title: "Community events",
-    detail: "Gatherings, celebrations and shared milestones.",
-  },
-  {
-    title: "Professional practice",
-    detail: "Learning, supervision and multidisciplinary teamwork.",
-  },
-  {
-    title: "Advocacy and research",
-    detail: "Conversations, forums and work towards social change.",
-  },
-  {
-    title: "Education and training",
-    detail: "Workshops, presentations and professional development.",
-  },
-  {
-    title: "Volunteering",
-    detail: "Time given to community organisations and local initiatives.",
-  },
-  {
-    title: "Everyday moments",
-    detail: "The quieter parts of connection, care and community.",
-  },
+/* Gallery page: just photos, in a mixed-size wall with no captions.
+   Clicking a photo opens the viewer (see gallery-lightbox.ts). */
+
+/* Every photo dropped into src/assets/gallery appears here automatically,
+   in filename order (1, 2, 4, 6, 7 ...). */
+const galleryModules = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/gallery/*.jpeg",
+  { eager: true }
+);
+const galleryPhotos = Object.entries(galleryModules)
+  .sort(([a], [b]) => {
+    const num = (key: string) =>
+      parseInt(key.split("/").pop()?.replace(/\D/g, "") || "0", 10);
+    return num(a) - num(b);
+  })
+  .map(([key, mod]) => ({ src: mod.default, key }));
+
+/* Older photos from the main assets folder, included as well. */
+import heroPhoto from "../assets/hero.jpeg";
+import hero2Photo from "../assets/hero2.jpeg";
+import hero4Photo from "../assets/hero4.jpeg";
+import hero5Photo from "../assets/hero5.jpeg";
+import hero6Photo from "../assets/hero6.jpeg";
+import hero7Photo from "../assets/hero7.jpeg";
+import groupNightPhoto from "../assets/groupNight2.jpeg";
+import portraitPhoto from "../assets/manish.jpeg";
+import nswLanguagesPhoto from "../assets/NSW-International-Decade-of-Indigenous-Language.jpeg";
+import oceanPhoto from "../assets/Ocean-Lover-Festival.jpeg";
+import sdgPhoto from "../assets/Sustainable-Development-Goals.jpeg";
+
+const rootPhotos = [
+  { src: heroPhoto, alt: "Group photograph at a United Nations Association of Australia, NSW Division community event." },
+  { src: hero2Photo, alt: "Graduates in caps and gowns holding certificates in front of an ACAP University College backdrop." },
+  { src: hero4Photo, alt: "Colleagues seated around a table with coffee and food, smiling for a photograph." },
+  { src: hero5Photo, alt: "A group holding certificates at a Bronze Program graduation ceremony." },
+  { src: hero6Photo, alt: "Volunteers in matching pink jackets taking a group selfie on a paved walkway at night." },
+  { src: hero7Photo, alt: "Volunteers in matching pink jackets taking a selfie beside illuminated sculptures at night." },
+  { src: groupNightPhoto, alt: "Volunteers in matching pink jackets taking a group selfie outdoors at night, arms raised." },
+  { src: portraitPhoto, alt: "Portrait of Manish Shah." },
+  { src: nswLanguagesPhoto, alt: "The NSW International Decade of Indigenous Languages Strategy 2022-2032 document, showing Aboriginal Languages Trust and NSW Government branding." },
+  { src: oceanPhoto, alt: "Manish Shah and fellow volunteers in Ocean Lovers Festival t-shirts posing in front of a festival backdrop." },
+  { src: sdgPhoto, alt: "Manish Shah beside United Nations Association of Australia NSW Division and Sustainable Development Goals banners at an outdoor stall by the beach." },
 ];
+
+/* Short alt text per gallery file, so screen readers describe each photo. */
+const galleryAlts: Record<string, string> = {
+  "1.jpeg": "Group selfie with volunteers outdoors in daylight.",
+  "2.jpeg": "Group selfie of volunteers in Ocean Lovers Festival t-shirts.",
+  "4.jpeg": "Volunteers in white t-shirts posing at the Ocean Lovers Festival backdrop.",
+  "6.jpeg": "Outdoor festival stall under a white tent by the sea.",
+  "7.jpeg": "Selfie with two people in front of a United Nations banner.",
+  "8.jpeg": "A large conference audience seated at round tables.",
+  "10.jpeg": "Two people posing in front of a United Nations Association banner indoors.",
+  "11.jpeg": "Graduates in caps and gowns holding certificates at ACAP.",
+  "12.jpeg": "Graduates in caps and gowns holding certificates at ACAP.",
+  "13.jpeg": "People talking at a conference networking session over tables.",
+  "14.jpeg": "People talking at a conference networking session over tables.",
+  "15.jpeg": "People talking at a conference networking session over tables.",
+  "16.jpeg": "A woman presenting at a stall while a man stands beside her.",
+  "17.jpeg": "Three people standing behind a presentation table at a conference.",
+  "21.jpeg": "Volunteers in pink jackets taking a selfie outdoors at night.",
+  "22.jpeg": "Close-up of a medal on a blue ribbon.",
+  "23.jpeg": "Volunteers in red jackets posing under a festival tent.",
+  "24.jpeg": "Portrait of a volunteer in a pink jacket at night.",
+  "25.jpeg": "Two people standing indoors near a presentation screen.",
+  "28.jpeg": "Panel of speakers seated on a festival stage.",
+  "30.jpeg": "Festival stage with Aboriginal Languages banner, seen from the side.",
+  "31.jpeg": "Large crowd gathered inside a festival hall.",
+  "32.jpeg": "Selfie of two people in front of an Aboriginal Languages festival banner.",
+  "33.jpeg": "Graduation ceremony: receiving a certificate on stage.",
+  "35.jpeg": "Graduates in caps and gowns holding certificates at ACAP.",
+  "36.jpeg": "Portrait in graduation gown in front of an ACAP backdrop.",
+  "37.jpeg": "Portrait in graduation gown in front of an ACAP backdrop.",
+  "38.jpeg": "Three graduates in caps and gowns in front of an ACAP backdrop.",
+};
+
+const galleryEntries = galleryPhotos.map(({ src, key }) => ({
+  src,
+  alt:
+    galleryAlts[key.split("/").pop() || ""] ||
+    "Photograph from Manish Shah's community and professional work.",
+}));
+
+const photos = [...galleryEntries, ...rootPhotos];
 ---
 
 <BaseLayout
   title="Gallery | Manish Shah"
-  description="A growing gallery of photographs from Manish Shah's community engagement, professional practice and advocacy work."
+  description="Photographs from Manish Shah's community engagement, professional practice and advocacy work."
 >
   <div class="page-gallery">
     <section class="section gallery-hero" aria-labelledby="page-heading">
@@ -42,62 +103,34 @@ const collections = [
         </h1>
         <p class="gallery-lead" data-reveal data-reveal-delay="160">
           A visual record of community engagement, professional practice and
-          advocacy. Photographs will be added here with consent as the
-          collection grows.
+          advocacy.
         </p>
       </div>
     </section>
 
-    <section
-      class="section gallery-collection"
-      aria-labelledby="collection-heading"
-    >
+    <section class="section gallery-collection" aria-label="Photographs">
       <div class="container">
-        <div class="collection-header" data-reveal>
-          <div>
-            <span class="eyebrow">Collection in progress</span>
-            <h2 id="collection-heading">A gallery taking shape</h2>
-          </div>
-          <p class="collection-note">
-            Each series will hold moments from community life and professional
-            work. Images will be shared with the consent of the people and
-            organisations represented.
-          </p>
-        </div>
-
         <ul class="gallery-grid">
           {
-            collections.map((item, index) => (
-              <li
-                class="gallery-card"
-                data-reveal
-                data-reveal-delay={String((index % 3) * 80)}
-              >
-                <div class="gallery-frame" aria-hidden="true">
-                  <span class="gallery-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <svg
-                    class="gallery-icon"
-                    width="28"
-                    height="28"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <circle cx="8.5" cy="8.5" r="1.5" />
-                    <path d="m21 15-5-5L5 21" />
-                  </svg>
-                  <span class="gallery-status">Photographs coming soon</span>
-                </div>
-                <div class="gallery-card-copy">
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </div>
+            photos.map((photo, index) => (
+              <li class="gallery-item" data-reveal data-reveal-delay={String((index % 3) * 80)}>
+                <button
+                  type="button"
+                  class="g-thumb"
+                  data-gallery-item
+                  aria-label={`View photograph ${index + 1} of ${photos.length}`}
+                >
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[480, 800, 1200, 1600]}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 92vw"
+                    format="webp"
+                    quality={78}
+                    loading={index < 6 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </button>
               </li>
             ))
           }
@@ -105,159 +138,54 @@ const collections = [
       </div>
     </section>
   </div>
+
+  <!-- Photo viewer: opens when a thumbnail is clicked. -->
+  <div
+    class="lightbox"
+    data-gallery-lightbox
+    role="dialog"
+    aria-modal="true"
+    aria-label="Photo viewer"
+    hidden
+  >
+    <div class="lightbox-backdrop" data-lightbox-close />
+    {/* One single photo element for the whole open/close cycle, so the
+        growing animation never has to swap to a differently-sized copy. */}
+    <img class="lightbox-photo" data-lightbox-photo alt="" />
+    <p class="lightbox-count" data-lightbox-count />
+    <button
+      type="button"
+      class="lightbox-btn lightbox-close"
+      data-lightbox-close-btn
+      aria-label="Close photo viewer"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="lightbox-btn lightbox-prev"
+      data-lightbox-prev
+      aria-label="Previous photograph"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="lightbox-btn lightbox-next"
+      data-lightbox-next
+      aria-label="Next photograph"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m9 18 6-6-6-6" />
+      </svg>
+    </button>
+  </div>
 </BaseLayout>
 
-<style>
-  /* Gallery page: heading at the top, photo placeholders in a grid below.
-     When real photos arrive, they go inside .gallery-frame. */
-  .page-gallery {
-    overflow-x: clip;
-  }
+<script src="../scripts/gallery-lightbox.ts"></script>
 
-  /* Page heading area. */
-
-  .gallery-hero {
-    background-color: var(--color-bg);
-    border-top: none;
-    border-bottom: 1px solid rgba(23, 126, 104, 0.22);
-  }
-
-  .gallery-hero-inner {
-    padding-block: clamp(1rem, 4vw, 3rem);
-  }
-
-  .gallery-hero h1 {
-    max-width: 16ch;
-    font-size: clamp(2.5rem, 5.4vw, 4.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    margin-bottom: var(--space-2);
-    text-wrap: balance;
-  }
-
-  .gallery-lead {
-    max-width: 58ch;
-    font-size: 1.0625rem;
-    color: var(--color-muted);
-    margin-bottom: 0;
-    text-wrap: pretty;
-  }
-
-  .gallery-collection {
-    background-color: var(--color-bg);
-    border-top: none;
-    border-bottom: none;
-  }
-
-  .collection-header {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-2);
-    align-items: end;
-    margin-bottom: var(--space-4);
-  }
-
-  @media (min-width: 768px) {
-    .collection-header {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-      gap: var(--space-4);
-    }
-  }
-
-  .collection-header h2 {
-    margin-bottom: 0;
-  }
-
-  .collection-note {
-    max-width: 46ch;
-    color: var(--color-muted);
-    margin-bottom: 0;
-  }
-
-  /* Photo grid: one column on phones, two on small tablets, three on desktop. */
-  .gallery-grid {
-    list-style: none;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-    margin: 0;
-    padding: 0;
-  }
-
-  @media (min-width: 640px) {
-    .gallery-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 960px) {
-    .gallery-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  .gallery-card {
-    margin-top: 0;
-    overflow: hidden;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    box-shadow: 0 2px 10px rgba(15, 42, 67, 0.05);
-  }
-
-  .gallery-frame {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    aspect-ratio: 4 / 3;
-    padding: var(--space-2);
-    background-color: #ece8e1;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-muted);
-  }
-
-  .gallery-index {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--teal-text);
-  }
-
-  .gallery-icon {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: rgba(15, 42, 67, 0.32);
-  }
-
-  .gallery-status {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-  }
-
-  .gallery-card-copy {
-    padding: var(--space-2);
-  }
-
-  .gallery-card-copy h3 {
-    font-family: var(--font-heading);
-    font-size: 1.1875rem;
-    line-height: 1.3;
-    margin-bottom: 0.35rem;
-  }
-
-  .gallery-card-copy p {
-    font-size: 0.9375rem;
-    line-height: 1.55;
-    color: var(--color-muted);
-    margin-bottom: 0;
-  }
-
-</style>
+<!-- This page's styles live in src/styles/gallery.css. -->
