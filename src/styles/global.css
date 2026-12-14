@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Global Stylesheet — Calm Clinical Design System
-   ========================================================================== */
+/* Site-wide basics: colours, fonts, spacing, and pieces every page shares. */
 
 :root {
   --color-primary: #0B2239;
@@ -42,9 +40,7 @@
   --space-5: 3rem;
 }
 
-/* --------------------------------------------------------------------------
-   Reset & Box Sizing
-   -------------------------------------------------------------------------- */
+/* Start clean: consistent sizing, no default margins. */
 
 *,
 *::before,
@@ -85,9 +81,7 @@ select {
   color: inherit;
 }
 
-/* --------------------------------------------------------------------------
-   Base Typography & Document Body
-   -------------------------------------------------------------------------- */
+/* How text looks everywhere: font, sizes, spacing. */
 
 body {
   min-height: 100vh;
@@ -168,9 +162,7 @@ li + li {
   margin-top: 0.35rem;
 }
 
-/* --------------------------------------------------------------------------
-   Links & Accessible Focus States
-   -------------------------------------------------------------------------- */
+/* Link colours and the clear outline keyboard users see. */
 
 a {
   color: var(--color-primary);
@@ -190,9 +182,7 @@ a:hover {
   border-radius: 4px;
 }
 
-/* --------------------------------------------------------------------------
-   Skip Link
-   -------------------------------------------------------------------------- */
+/* 'Skip to content' link (keyboard users only). */
 
 .skip-link {
   position: absolute;
@@ -214,9 +204,7 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* --------------------------------------------------------------------------
-   Layout Container, Sections & Hero Surface
-   -------------------------------------------------------------------------- */
+/* Page width and section spacing. */
 
 .container {
   width: 100%;
@@ -235,8 +223,7 @@ a:hover {
   flex: 1;
 }
 
-/* The navigation is a fixed glass pill centred at the top, so keep page
-   content clear of it on every viewport. */
+/* The nav pill floats at the top, so pages leave space for it. */
 .site-main {
   padding-top: 4rem;
 }
@@ -273,9 +260,7 @@ a:hover {
     );
 }
 
-/* --------------------------------------------------------------------------
-   Site Header & Navigation (Minimal Monochrome + Scroll Glass)
-   -------------------------------------------------------------------------- */
+/* Header and navigation. */
 
 .site-header {
   position: sticky;
@@ -390,9 +375,7 @@ a:hover {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Site Footer (Minimal Editorial Monochrome)
-   -------------------------------------------------------------------------- */
+/* Footer colours (the footer layout lives in Footer.astro). */
 
 .site-footer {
   background-color: var(--color-bg);
@@ -421,9 +404,7 @@ a:hover {
   margin: 0;
 }
 
-/* --------------------------------------------------------------------------
-   Buttons
-   -------------------------------------------------------------------------- */
+/* Buttons used across the site. */
 
 .btn {
   display: inline-flex;
@@ -531,9 +512,7 @@ a:hover {
   outline-color: #ffffff;
 }
 
-/* --------------------------------------------------------------------------
-   Shared Content Elements
-   -------------------------------------------------------------------------- */
+/* Small shared pieces: labels, pills and tags. */
 
 .eyebrow--amber {
   color: var(--amber);
@@ -606,9 +585,7 @@ a:hover {
   flex-shrink: 0;
 }
 
-/* --------------------------------------------------------------------------
-   Reusable Card Components
-   -------------------------------------------------------------------------- */
+/* Cards used on several pages. */
 
 .card {
   position: relative;
@@ -664,9 +641,7 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* --------------------------------------------------------------------------
-   Scroll-Reveal Motion System
-   -------------------------------------------------------------------------- */
+/* Fade-up effect when things scroll into view. */
 
 [data-reveal] {
   opacity: 1;

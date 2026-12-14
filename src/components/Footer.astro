@@ -195,7 +195,7 @@ const navLinks = [
 </footer>
 
 <style>
-  /* Charcoal footer finish — the site's single dark ending. */
+  /* Footer: dark charcoal, same as the About and Philosophy sections. */
   .site-footer {
     background-color: #121212;
     color: #edeae4;
@@ -246,7 +246,7 @@ const navLinks = [
     flex-shrink: 0;
   }
 
-  /* The site's single filled accent button. */
+  /* Email button — the only filled orange button on the site. */
   .btn-email {
     display: inline-flex;
     align-items: center;
@@ -272,8 +272,10 @@ const navLinks = [
     transform: translateY(0) scale(0.98);
   }
 
-  /* Whispered signature: outline-only wordmark clipped by the bottom edge,
-     after the legal bar. Invitation -> details -> farewell. */
+  /* The giant THANK YOU at the very bottom. Only an outline, clipped by
+     the page edge, so it feels like a quiet signature. It drifts very
+     slowly side to side all the time, with a tiny glitch every 12 seconds
+     so it feels alive but never distracting. */
   .footer-farewell-band {
     overflow: hidden;
     padding-top: var(--space-3);
@@ -287,12 +289,39 @@ const navLinks = [
     font-weight: 900;
     line-height: 0.82;
     letter-spacing: -0.045em;
-    /* Fallback for engines without text-stroke support */
+    /* Plain soft colour for browsers without outline-text support */
     color: rgba(245, 241, 234, 0.14);
     text-transform: uppercase;
     white-space: nowrap;
     text-align: center;
     transform: translateY(22%);
+    animation: footer-sign-drift 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  @keyframes footer-sign-drift {
+    0%,
+    100% {
+      transform: translate(-14px, 22%);
+    }
+    38% {
+      transform: translate(14px, 22%);
+    }
+    /* brief little glitch: quick jitter, then back to drifting */
+    74% {
+      transform: translate(-10px, 22%);
+      -webkit-text-stroke-color: rgba(245, 241, 234, 0.28);
+    }
+    77% {
+      transform: translate(-17px, 22%);
+      -webkit-text-stroke-color: rgba(245, 241, 234, 0.55);
+    }
+    80% {
+      transform: translate(-8px, 22%);
+      -webkit-text-stroke-color: rgba(245, 241, 234, 0.28);
+    }
+    83% {
+      transform: translate(-13px, 22%);
+    }
   }
 
   .footer-middle-band {
@@ -568,6 +597,10 @@ const navLinks = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .footer-display {
+      animation: none;
+    }
+
     .vertical-link-card,
     .btn-email,
     .vlc-icon,

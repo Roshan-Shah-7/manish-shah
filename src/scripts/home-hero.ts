@@ -1,4 +1,6 @@
-/* Hero GSAP reveal — extracted from src/pages/index.astro */
+/* Home page opening animation.
+   After the intro finishes, the name, tagline and photos slide in.
+   Pressing the replay button runs the same animation again. */
   import type { gsap as gsapValue } from "gsap";
 
   type GsapInstance = typeof gsapValue;
@@ -81,11 +83,11 @@
           },
           0,
         );
-        // Hand the corners back to the stylesheet radius once revealed.
+        // Remove the temporary reveal mask once the photos are in.
         nextTimeline.set(media, { clearProps: "clipPath" }, 1);
       }
 
-      // Masthead animations
+      // Name, tagline and divider entrance.
       if (tagline) {
         gsap.set(tagline, { visibility: "visible" });
         nextTimeline.fromTo(
@@ -162,7 +164,7 @@
         timeline = null;
       }
 
-      // Match the first-load state so every replay animates from the start.
+      // Reset everything so a replay starts from the same beginning.
       resetHero();
       root.classList.add("hero-anim");
 

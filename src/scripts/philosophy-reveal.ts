@@ -1,8 +1,7 @@
-/* Philosophy staggered reveal — fires once when the section enters the
-   viewport. Quiet editorial entrance: header rises, orange rule draws down,
-   serif quote words mask-reveal in reading order, pillars follow in sequence.
-   All motion uses the site's shared easing/duration family in home.css.
-   Under prefers-reduced-motion the final state is shown immediately. */
+/* Philosophy section entrance.
+   Runs once, when the section scrolls into view: heading rises, the orange
+   line draws down, the serif quote appears word by word, then the three
+   values follow. People who prefer less movement see it straight away. */
 (() => {
   const section = document.querySelector<HTMLElement>(".dark-band");
   if (!section || section.classList.contains("is-inview")) return;

@@ -1,8 +1,7 @@
-/* Experience page GSAP animations.
-   One shared motion family (power4.out slide-ups, fired once via
-   ScrollTrigger) with a different flavour per section:
-   opener timeline, featured clip-reveals, ledger/skill/card staggers.
-   Under prefers-reduced-motion nothing is hidden or moved. */
+/* Animations for the Experience page.
+   Everything slides up gently when it appears. Photos also drift slowly
+   inside their frames while you scroll (parallax). People who prefer
+   less movement get no animation at all. */
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -37,7 +36,7 @@ if (root && !root.dataset.gsEntranceBound) {
         },
       });
 
-    /* 1. Editorial opener — load timeline, staggered slide-up. */
+    /* 1. Page top: title, intro and button slide up one after another. */
     gsap
       .timeline({ defaults: { ease: EASE } })
       .from(".page-head .eyebrow-mist", { y: 18, opacity: 0, duration: 0.7 })
@@ -67,13 +66,15 @@ if (root && !root.dataset.gsEntranceBound) {
         "-=0.5"
       );
 
-    /* 2. Every section heading slides up once on entry. */
+    /* 2. Each section heading slides up once when it appears. */
     gsap.utils.toArray<HTMLElement>(".exp-section > h2").forEach((h2) => {
       slideUp(h2, h2);
     });
 
-    /* 3. Featured entries — image unclips/scales while the copy and the
-       serif pull-line rise in sequence. Alternating layout via CSS. */
+    /* 3. Featured entries. The photo unclips and settles while the words
+       beside it rise, then the serif pull-line arrives last. Afterwards
+       the photo keeps drifting very slowly inside its frame as you scroll
+       (parallax) — the frame is scaled up a little so no edges show. */
     gsap.utils.toArray<HTMLElement>(".featured-entry").forEach((entry) => {
       const media = entry.querySelector(".featured-media");
       const img = entry.querySelector(".featured-media img");
@@ -81,6 +82,8 @@ if (root && !root.dataset.gsEntranceBound) {
         ".featured-domain, .featured-title, .featured-meta, .featured-desc"
       );
       const pull = entry.querySelector(".featured-pull");
+
+      if (img) gsap.set(img, { scale: 1.15 });
 
       gsap
         .timeline({
@@ -93,24 +96,33 @@ if (root && !root.dataset.gsEntranceBound) {
           duration: 1,
           ease: "power3.inOut",
         })
-        .from(
-          img,
-          { scale: 1.16, duration: 1.4 },
-          0
-        )
+        .from(img, { scale: 1.3, duration: 1.4 }, 0)
         .from(
           copyParts,
           { y: 28, opacity: 0, duration: 0.8, stagger: 0.09 },
           0.2
         )
-        .from(
-          pull,
-          { y: 20, opacity: 0, duration: 0.8 },
-          "-=0.45"
+        .from(pull, { y: 20, opacity: 0, duration: 0.8 }, "-=0.45");
+
+      if (img) {
+        gsap.fromTo(
+          img,
+          { yPercent: -5 },
+          {
+            yPercent: 5,
+            ease: "none",
+            scrollTrigger: {
+              trigger: entry,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
         );
+      }
     });
 
-    /* 4. Ledger index — heading, then rows stagger up in order. */
+    /* 4. Older jobs list: heading first, then each row rises in order. */
     slideUp(".ledger-heading", ".ledger-heading");
 
     const ledgerRows = gsap.utils.toArray<HTMLElement>(".ledger-row");
@@ -135,7 +147,7 @@ if (root && !root.dataset.gsEntranceBound) {
       duration: 0.9,
     });
 
-    /* 5. Skills — themed groups stagger up. */
+    /* 5. Skills: the four groups rise one after another. */
     const skillGroups = gsap.utils.toArray<HTMLElement>(".skill-group");
     if (skillGroups.length) {
       gsap.set(skillGroups, { y: 26, opacity: 0 });
@@ -154,7 +166,8 @@ if (root && !root.dataset.gsEntranceBound) {
       });
     }
 
-    /* 6. Community — intro line rises; cards stagger with artwork zoom. */
+    /* 6. Community photos. The intro line rises, cards stagger up, and
+       each photo then drifts gently inside its frame while you scroll. */
     const communityIntro = document.querySelector("#community > p");
     if (communityIntro) slideUp(communityIntro, communityIntro);
 
@@ -177,12 +190,27 @@ if (root && !root.dataset.gsEntranceBound) {
       communityCards.forEach((card) => {
         const photo = card.querySelector(".community-photo");
         if (photo) {
+          gsap.set(photo, { scale: 1.12 });
           gsap.from(photo, {
-            scale: 1.14,
+            scale: 1.22,
             duration: 1.3,
             ease: "power3.out",
             scrollTrigger: { trigger: card, start: "top 90%", once: true },
           });
+          gsap.fromTo(
+            photo,
+            { yPercent: -4 },
+            {
+              yPercent: 4,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
         }
       });
     }

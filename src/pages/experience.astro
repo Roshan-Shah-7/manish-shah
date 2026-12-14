@@ -165,8 +165,8 @@ const qualifications = [
   "NSW P1 Provisional Driver Licence",
 ];
 
-/* Featured entries: the first three roles, pictured, each closing with a
-   serif "what stayed with me" pull-line. */
+/* The first three jobs, shown big with a photo each.
+   Each one ends with a short serif line about what stayed with me. */
 const featuredEntries = [
   {
     role: experienceGroups[0].roles[0],
@@ -194,14 +194,14 @@ const featuredEntries = [
   },
 ];
 
-/* Remaining roles as a compressed hairline ledger index. */
+/* The other jobs as a simple list with thin lines. */
 const ledgerRoles = experienceGroups
   .slice(3)
   .flatMap((group) =>
     group.roles.map((role) => ({ ...role, domain: group.domain }))
   );
 
-/* Skills regrouped into a 2x2 themed grid. */
+/* Skills grouped into four themes. */
 const skillGroups = [
   {
     theme: "Assessment and Planning",
@@ -229,7 +229,8 @@ const skillGroups = [
   },
 ];
 
-/* All credentials as a single quiet footnote line. */
+/* Education and certificates squeezed into one small grey line
+     at the end of the Experience section. */
 const credentialsLine = [
   ...education.map(
     (item) =>
@@ -237,7 +238,7 @@ const credentialsLine = [
   ),
   ...qualifications,
 ].join(" · ");
-/* Community entries — real photographs added to src/assets. */
+/* Community photos. To change one, replace its file in src/assets. */
 const communityEntries = [
   {
     image: communitySdg,
@@ -479,9 +480,7 @@ const communityEntries = [
     scroll-margin-top: 5.5rem;
   }
 
-  /* ------------------------------------------------------------------------
-     1. Editorial opener on a fully light canvas
-     ------------------------------------------------------------------------ */
+  /* 1. Page top: title, intro, grey summary line, Download CV button. */
 
   .page-experience .page-head {
     background-color: #ffffff;
@@ -557,9 +556,7 @@ const communityEntries = [
     transform: translateY(0) scale(0.98);
   }
 
-  /* ------------------------------------------------------------------------
-     2. Sticky Rail + Workspace
-     ------------------------------------------------------------------------ */
+  /* 2. Contents list on the left (desktop only) and the main column. */
 
   .experience-workspace {
     background-color: #ffffff;
@@ -596,7 +593,7 @@ const communityEntries = [
     }
   }
 
-  /* Quiet rail: small grey text, a thin indicator line — nothing boxy. */
+  /* Quiet contents list: small grey links, orange tick shows where you are. */
   .rail-heading {
     font-size: 0.75rem;
     font-weight: 700;
@@ -661,9 +658,7 @@ const communityEntries = [
     scroll-margin-top: 5.5rem;
   }
 
-  /* ------------------------------------------------------------------------
-     3. Featured Entries — alternating photo/text, serif pull-line ending
-     ------------------------------------------------------------------------ */
+  /* 3. Main jobs: photo alternating with text, ending in a serif quote line. */
 
   .featured-list {
     display: flex;
@@ -740,7 +735,7 @@ const communityEntries = [
     margin-bottom: 0;
   }
 
-  /* Serif pull-line, anchored by a short orange rule. */
+  /* The closing quote line of each main job, under a short orange rule. */
   .featured-pull {
     margin-top: 1.75rem;
     padding-top: 1.25rem;
@@ -757,9 +752,7 @@ const communityEntries = [
     margin-bottom: 0;
   }
 
-  /* ------------------------------------------------------------------------
-     4. Earlier Practice — hairline ledger index
-     ------------------------------------------------------------------------ */
+  /* 4. Older jobs as a list with thin lines. The year turns orange on hover. */
 
   .ledger-heading {
     font-size: 0.8125rem;
@@ -811,7 +804,7 @@ const communityEntries = [
     color: #888888;
   }
 
-  /* All credentials as one quiet grey footnote line. */
+  /* Education and certificates as one small grey footnote line. */
   .credentials-note {
     margin-top: var(--space-4);
     font-size: 0.8125rem;
@@ -819,9 +812,7 @@ const communityEntries = [
     color: #999999;
   }
 
-  /* ------------------------------------------------------------------------
-     5. Professional Skills — 2x2 themed grid
-     ------------------------------------------------------------------------ */
+  /* 5. Skills in four groups. */
 
   .skills-grid {
     display: grid;
@@ -860,11 +851,9 @@ const communityEntries = [
     font-size: 0.9375rem;
   }
 
-  /* ------------------------------------------------------------------------
-     7. Community Engagement Event Cards
-     ------------------------------------------------------------------------ */
+  /* 6. Community photos, caption under each one. */
 
-  /* Image-first: the photograph fills the figure, caption beneath. */
+  /* Photo fills its frame; caption sits quietly underneath. */
   .community-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -952,9 +941,7 @@ const communityEntries = [
     pageRoot.dataset.bound = "true";
 
 
-    // Scrollspy for the quiet desktop rail (fires once per crossing,
-    // no scroll listeners).
-    // 2. Scrollspy for desktop rail
+    // Highlight the contents link for the section currently on screen.
     const sections = Array.from(
       pageRoot.querySelectorAll("[data-spy-section]")
     );

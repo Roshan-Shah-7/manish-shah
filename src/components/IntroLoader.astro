@@ -54,6 +54,8 @@ const sentence = `${quote} — Mahatma Gandhi`;
 </div>
 
 <style>
+  /* Opening screen: two white panels split apart to reveal the page,
+     with the quote written across the middle in cursive. */
   .intro-loader {
     position: fixed;
     inset: 0;
@@ -407,8 +409,8 @@ const sentence = `${quote} — Mahatma Gandhi`;
       skipButton.addEventListener("click", dismiss);
       window.addEventListener("keydown", onKeyDown);
       window.addEventListener("pagehide", onPageHide);
-      // Safety net only: must outlast the full timeline (~6.5s) so it never
-      // cuts the animation short. Skipping is handled by dismiss().
+      // Safety net only: it must last longer than the animation (about
+      // 6.5 seconds) so it never cuts the intro short by mistake.
       watchdog = window.setTimeout(complete, 12000);
 
       const gsap = await loadGsap();
@@ -422,12 +424,12 @@ const sentence = `${quote} — Mahatma Gandhi`;
       try {
         sessionStorage.setItem("ms-intro-played", "1");
       } catch {
-        // Storage can be unavailable; the intro still behaves correctly.
+        // If the browser blocks storage, the intro still works fine.
       }
 
       const perCopy = Math.max(1, Math.floor(words.length / 2));
 
-      // Explicitly restore every animated start value so replays match the first run.
+      // Reset every starting value, so replays look like the first run.
       gsap.set(words, { opacity: 0, y: 18, filter: "blur(3px)" });
       gsap.set(topPanel, { yPercent: 0, opacity: 1 });
       gsap.set(bottomPanel, { yPercent: 0, opacity: 1 });
@@ -453,7 +455,7 @@ const sentence = `${quote} — Mahatma Gandhi`;
           },
           0.4
         )
-        // Hold the finished quote still so there is time to read it.
+        // Hold the finished quote still for a few seconds so people can read it.
         .to(skipButton, { autoAlpha: 0, duration: 0.25 }, 5.2)
         .to(seam, { scaleX: 1, duration: 0.9, ease: "power3.inOut" }, 4.6)
         .to(

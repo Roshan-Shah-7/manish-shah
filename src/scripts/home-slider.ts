@@ -1,4 +1,9 @@
-/* Hero image slider (autoplay, swipe, zoom) — extracted from src/pages/index.astro */
+/* Home hero slider.
+   Changes photos on its own every 6 seconds, lets people swipe on phones,
+   pauses while the mouse or keyboard is over it, and slowly zooms each
+   photo out while it is on screen. At the end of this file there is also a
+   gentle parallax: as the dark About section slides up over the hero, the
+   photos drift a little slower than the page, which adds depth. */
   (() => {
     const figureElement = document.querySelector<HTMLElement>(".hero-figure");
     if (!figureElement) return;
@@ -55,7 +60,8 @@
 
         if (previousTimer) window.clearTimeout(previousTimer);
 
-        // Freeze the outgoing frame through the fade, then reset it unseen.
+        // Keep the old photo still underneath during the fade, then quietly
+        // reset its zoom while nobody can see it.
         const outgoingZoom = zoomAnims.get(previous);
         previousTimer = window.setTimeout(() => {
           slides.forEach((slide) => slide.classList.remove("is-prev"));
@@ -185,6 +191,37 @@
       startAutoplay();
     }
 
-    // Covers the hero fallback path, which reveals without an intro event.
+    // If the hero appears without an intro (fallback path), start anyway.
     window.setTimeout(startAutoplay, 7000);
+
+    /* Parallax: while the dark About section covers the pinned hero, the
+       photos drift up slightly slower than the page. The wrapper is scaled
+       a touch larger first so no edges show while it moves. The per-photo
+       zoom animation stays untouched — it lives on the <img> inside. */
+    if (!reducedMotion) {
+      const slidesWrap =
+        sliderFigure.querySelector<HTMLElement>(".hero-slides");
+      const cinematicWrap =
+        sliderFigure.closest<HTMLElement>(".cinematic-wrap");
+      if (slidesWrap && cinematicWrap) {
+        void (async () => {
+          const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+            import("gsap"),
+            import("gsap/ScrollTrigger"),
+          ]);
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.set(slidesWrap, { scale: 1.12, yPercent: -3 });
+          gsap.to(slidesWrap, {
+            yPercent: 3,
+            ease: "none",
+            scrollTrigger: {
+              trigger: cinematicWrap,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        })();
+      }
+    }
   })();
