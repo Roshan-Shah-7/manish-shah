@@ -7,9 +7,9 @@ Health Clinician. Built with [Astro](https://astro.build).
 
 | Route         | Description                                                        |
 | :------------ | :----------------------------------------------------------------- |
-| `/`           | Home — hero, about, current roles, philosophy, areas of practice    |
-| `/experience` | Experience timeline, education, skills, qualifications, community   |
-| `/gallery`    | Gallery collection, ready for photographs and community moments     |
+| `/`           | Home — hero slider, dark About, current practice, philosophy, areas |
+| `/experience` | Featured roles, earlier jobs ledger, skills, community photos      |
+| `/gallery`    | Full-width photo wall with click-to-enlarge viewer                 |
 | `/404`        | Not-found page                                                      |
 
 ## Project Structure
@@ -17,10 +17,12 @@ Health Clinician. Built with [Astro](https://astro.build).
 ```text
 public/            Static assets served as-is (favicon, robots.txt)
 src/assets/        Images processed and optimised by Astro
+                   (gallery/ photos appear on the Gallery page automatically)
 src/components/    Header, Footer and intro loader
 src/layouts/       Shared HTML shell, meta tags and scroll-reveal script
-src/pages/         Routes (index, experience, gallery, 404)
-src/styles/        Global design tokens, layout, buttons and shared elements
+src/pages/         Routes (index, experience, gallery, 404) — markup + data only
+src/styles/        global.css (shared) + one stylesheet per page
+src/scripts/       Page behaviour (animations, slider, viewer, scrollspy)
 ```
 
 ## Commands
@@ -48,15 +50,27 @@ astro dev stop
 - **Portrait and hero photograph** — replace `src/assets/manish.jpeg` or
   `src/assets/hero.jpeg`; Astro regenerates responsive WebP versions at build
   time.
-- **Gallery** — add photographs and captions to `src/pages/gallery.astro`.
+- **Gallery** — drop photographs into `src/assets/gallery/`; they appear on
+  the Gallery page automatically, in filename order. No captions are shown.
 - **Design tokens** — colours, spacing and fonts are defined in
   `src/styles/global.css`.
 - **Contact** — email and phone links open the visitor's mail or phone app.
   Nothing is submitted to or stored on the site.
 
-## Deployment
+## Deployment (GitHub Pages)
 
-`npm run build` produces a fully static site in `dist/` that can be deployed to
-any static host (Netlify, Cloudflare Pages, GitHub Pages, Vercel, etc.). Set the
-`site` option in `astro.config.mjs` to your production URL when it is available
-so canonical and social metadata can be generated.
+The site deploys itself: every push to `main` triggers
+`.github/workflows/deploy.yml`, which builds the site and publishes it to
+**https://roshan-shah-7.github.io/manish-shah/**
+
+One-time setup (only if it isn't already done): in the GitHub repo go to
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Because this is a project site, it lives under the `/manish-shah/` path.
+That is configured in `astro.config.mjs` (`site` + `base`), and internal
+links are built from `import.meta.env.BASE_URL`, so routes work both
+locally and live. If a custom domain is ever connected, change `site` to
+that domain and remove `base`.
+
+`npm run build` still produces the same static site in `dist/` for any
+other static host, subject to the same `site`/`base` settings.

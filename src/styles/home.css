@@ -173,7 +173,7 @@
     z-index: 3;
     opacity: 1;
     visibility: visible;
-    animation: hero-fade-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hero-fade-in 1100ms var(--ease-out) both;
   }
 
   @keyframes hero-fade-in {
@@ -215,10 +215,10 @@
     cursor: pointer;
     pointer-events: auto;
     transition:
-      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-color 300ms var(--ease-out),
+      background-color 300ms var(--ease-out),
+      transform 300ms var(--ease-out),
+      box-shadow 300ms var(--ease-out);
     box-shadow:
       0 12px 28px rgba(0, 0, 0, 0.3),
       inset 0 1px 0 rgba(255, 255, 255, 0.18);
@@ -249,7 +249,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 500ms var(--ease-out);
   }
 
   .hero-replay:hover .hero-replay-icon,
@@ -276,8 +276,8 @@
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 250ms var(--ease-out),
+      transform 250ms var(--ease-out),
       visibility 0s linear 250ms;
     transform: translateY(-50%) translateX(8px);
   }
@@ -444,8 +444,8 @@
     filter: grayscale(1) contrast(1.06);
     transform: scale(1.01);
     transition:
-      filter 700ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
   }
 
   .about-portrait-card:hover .about-portrait-img,
@@ -605,7 +605,7 @@
     display: flex;
     flex-direction: column;
     padding: 2rem 0;
-    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background-color 350ms var(--ease-out);
   }
 
   .highlight-col + .highlight-col {
@@ -633,8 +633,8 @@
       border-top: none;
       border-left: 1px solid #e0e0e0;
       transition:
-        background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-left-color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+        background-color 350ms var(--ease-out),
+        border-left-color 350ms var(--ease-out);
     }
 
     /* Hover: the divider next to the hovered column turns black. */
@@ -671,7 +671,7 @@
     line-height: 1.25;
     letter-spacing: -0.015em;
     margin-bottom: 0.6rem;
-    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 350ms var(--ease-out);
   }
 
   .highlight-col:hover .highlight-title {
@@ -719,9 +719,9 @@
     font-weight: 700;
     text-decoration: none;
     transition:
-      background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 350ms var(--ease-out),
+      color 350ms var(--ease-out),
+      transform 350ms var(--ease-out);
   }
 
   .highlights-link:hover {
@@ -736,7 +736,7 @@
 
   .link-arrow {
     display: inline-block;
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 300ms var(--ease-out);
   }
 
   .highlights-link:hover .link-arrow {
@@ -828,18 +828,18 @@
     opacity: 0;
     transform: translateY(24px);
     transition:
-      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
   }
 
   .js .dark-band .philosophy-quote::before {
     transform: scaleY(0);
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 150ms;
+    transition: transform 900ms var(--ease-out) 150ms;
   }
 
   .js .dark-band .qwi {
     transform: translateY(115%);
-    transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 800ms var(--ease-out);
     transition-delay: calc(250ms + var(--qd, 0ms));
   }
 
@@ -847,8 +847,8 @@
     opacity: 0;
     transform: translateY(28px);
     transition:
-      opacity 750ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 750ms var(--ease-out),
+      transform 750ms var(--ease-out);
   }
 
   .js .dark-band.is-inview .philo-head,
@@ -1003,7 +1003,7 @@
     line-height: 1.4;
     color: #888888;
     flex-shrink: 0;
-    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: color 300ms var(--ease-out);
   }
 
   .practice-name {
@@ -1011,7 +1011,7 @@
     font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.45;
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 300ms var(--ease-out);
   }
 
   .practice-item:hover .practice-index {

@@ -11,6 +11,11 @@ import hero4Image from "../assets/hero4.jpeg";
 import hero5Image from "../assets/hero5.jpeg";
 import hero7Image from "../assets/hero7.jpeg";
 
+/* Site root path (includes the /manish-shah/ prefix on GitHub Pages). */
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 const heroSlides = [
   {
     src: heroImage,
@@ -333,7 +338,7 @@ const practiceAreas = [
         </div>
 
         <p class="highlights-link-wrap" data-reveal>
-          <a class="highlights-link" href="/experience">
+          <a class="highlights-link" href={`${base}experience`}>
             <span>View full experience</span>
             <span class="link-arrow" aria-hidden="true">
               &rarr;

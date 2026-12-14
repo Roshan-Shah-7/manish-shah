@@ -1,4 +1,8 @@
 ---
+/* Footer shown on every page: contact row, details, legal line, signature. */
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 const currentYear = new Date().getFullYear();
 
 const connectLinks = [
@@ -32,9 +36,9 @@ const focusLines = [
 ];
 
 const navLinks = [
-  { href: "/", label: "HOME" },
-  { href: "/experience", label: "EXPERIENCE & COMMUNITY" },
-  { href: "/gallery", label: "GALLERY" },
+  { href: base, label: "HOME" },
+  { href: `${base}experience`, label: "EXPERIENCE & COMMUNITY" },
+  { href: `${base}gallery`, label: "GALLERY" },
 ];
 ---
 
@@ -265,8 +269,8 @@ const navLinks = [
     font-weight: 700;
     text-decoration: none;
     transition:
-      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
   }
 
   .btn-email:hover {
@@ -302,7 +306,7 @@ const navLinks = [
     text-align: center;
     transform: translateY(22%);
     margin: 0;
-    animation: footer-sign-drift 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    animation: footer-sign-drift 12s var(--ease-out) infinite;
   }
 
   @keyframes footer-sign-drift {
@@ -405,10 +409,10 @@ const navLinks = [
     color: #edeae4;
     text-decoration: none;
     transition:
-      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out),
+      border-color 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
   }
 
   .vertical-link-card:hover {
@@ -423,7 +427,7 @@ const navLinks = [
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 220ms var(--ease-out);
   }
 
   .vertical-link-card:hover .vlc-icon {
@@ -449,7 +453,7 @@ const navLinks = [
     font-size: 0.8125rem;
     color: rgba(237, 234, 228, 0.66);
     overflow-wrap: anywhere;
-    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: color 300ms var(--ease-out);
   }
 
   .vertical-link-card:hover .vlc-meta {
@@ -460,7 +464,7 @@ const navLinks = [
     font-size: 1rem;
     font-weight: 700;
     flex-shrink: 0;
-    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 220ms var(--ease-out);
   }
 
   .vertical-link-card:hover .vlc-arrow {
@@ -509,7 +513,7 @@ const navLinks = [
   .detail-line a {
     color: rgba(237, 234, 228, 0.85);
     text-decoration-color: rgba(237, 234, 228, 0.35);
-    transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: color 300ms var(--ease-out);
   }
 
   .detail-line a:hover {
@@ -565,7 +569,7 @@ const navLinks = [
     background-color: var(--amber);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 200ms var(--ease-out);
   }
 
   .footer-inline-nav a:hover::after {

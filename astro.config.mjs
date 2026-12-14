@@ -3,7 +3,10 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  // Set this to the production URL (for example "https://manishshah.com.au")
-  // so canonical URLs and social metadata can use absolute links.
-  // site: "https://example.com",
+  // Live address on GitHub Pages. This repo is a project site, so the
+  // site lives under the /manish-shah/ path rather than the root.
+  // If a custom domain is ever connected, change these two lines:
+  // site = that domain, and remove base (or set it to the domain root).
+  site: 'https://roshan-shah-7.github.io/manish-shah',
+  base: '/manish-shah',
 });

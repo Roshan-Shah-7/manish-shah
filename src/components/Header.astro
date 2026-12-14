@@ -1,12 +1,21 @@
 ---
 /* Top navigation pill, shown on every page. The current page is highlighted. */
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/experience", label: "Experience & Community" },
-  { href: "/gallery", label: "Gallery" },
+  { path: "", href: base, label: "Home" },
+  { path: "experience", href: `${base}experience`, label: "Experience & Community" },
+  { path: "gallery", href: `${base}gallery`, label: "Gallery" },
 ];
+
+// Path inside the site (without the base), for spotting the current page.
+const baseNoSlash = base.replace(/\/$/, "");
+const sitePath = currentPath.startsWith(baseNoSlash)
+  ? currentPath.slice(baseNoSlash.length).replace(/^\//, "")
+  : currentPath.replace(/^\//, "");
 ---
 
 <header class="site-header" data-site-header>
@@ -14,7 +23,7 @@ const navLinks = [
     <ul>
       {
         navLinks.map((link) => {
-          const isActive = currentPath === link.href;
+          const isActive = sitePath === link.path;
           return (
             <li>
               <a
@@ -89,9 +98,9 @@ const navLinks = [
     text-decoration: none;
     white-space: nowrap;
     transition:
-      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      background-color 300ms var(--ease-out),
+      color 300ms var(--ease-out),
+      transform 300ms var(--ease-out);
   }
 
   .site-nav a:hover {

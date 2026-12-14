@@ -1,6 +1,10 @@
 ---
 /* Page shown when a link leads nowhere. Offers the three real pages. */
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <BaseLayout
@@ -17,9 +21,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           to the homepage or continue exploring my experience and gallery.
         </p>
         <div class="not-found-actions">
-          <a class="btn" href="/">Back to Home</a>
-          <a class="btn btn-secondary" href="/experience">View Experience</a>
-          <a class="btn btn-secondary" href="/gallery">View Gallery</a>
+          <a class="btn" href={base}>Back to Home</a>
+          <a class="btn btn-secondary" href={`${base}experience`}>View Experience</a>
+          <a class="btn btn-secondary" href={`${base}gallery`}>View Gallery</a>
         </div>
       </div>
     </section>
