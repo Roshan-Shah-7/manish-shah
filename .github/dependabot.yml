@@ -1,0 +1,17 @@
+# Keeps the site's code (Astro, GSAP, Lucide) and the deployment
+# workflow up to date with small weekly pull requests.
+# Review and merge them in the repo's Pull requests tab.
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

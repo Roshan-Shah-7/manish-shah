@@ -593,7 +593,7 @@
   }
 
   .page-home .highlights-section .eyebrow {
-    color: #888888;
+    color: #767676;
   }
 
   .section-header {
@@ -658,7 +658,7 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #888888;
+    color: #767676;
     margin-bottom: 0.9rem;
   }
 
@@ -972,7 +972,7 @@
   }
 
   .page-home .practice-section .eyebrow {
-    color: #888888;
+    color: #767676;
   }
 
   .practice-grid {
@@ -1005,7 +1005,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.4;
-    color: #888888;
+    color: #767676;
     flex-shrink: 0;
     transition: color 300ms var(--ease-out);
   }
