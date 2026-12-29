@@ -15,9 +15,20 @@ const galleryModules = import.meta.glob<{ default: ImageMetadata }>(
 );
 const galleryPhotos = Object.entries(galleryModules)
   .sort(([a], [b]) => {
-    const num = (key: string) =>
-      parseInt(key.split("/").pop()?.replace(/\D/g, "") || "0", 10);
-    return num(a) - num(b);
+    // Numbered files (1.jpeg, 2.jpeg ...) come first in numeric order.
+    // Named files with no leading number (M_S_W_Mega1.jpeg ...) follow,
+    // sorted alphabetically — their digits are part of the name, not an order.
+    const base = (key: string) => key.split("/").pop() || "";
+    const leadNum = (key: string) => {
+      const match = base(key).match(/^\d+/);
+      return match ? parseInt(match[0], 10) : null;
+    };
+    const numA = leadNum(a);
+    const numB = leadNum(b);
+    if (numA !== null && numB !== null) return numA - numB;
+    if (numA !== null) return -1;
+    if (numB !== null) return 1;
+    return base(a).localeCompare(base(b));
   })
   .map(([key, mod]) => ({ src: mod.default, key }));
 
@@ -78,6 +89,14 @@ const galleryAlts: Record<string, string> = {
   "36.jpeg": "Portrait in graduation gown in front of an ACAP backdrop.",
   "37.jpeg": "Portrait in graduation gown in front of an ACAP backdrop.",
   "38.jpeg": "Three graduates in caps and gowns in front of an ACAP backdrop.",
+  "M_S_W_Mega1.jpeg":
+    "Manish Shah teaching a leadership session to school students in a classroom in Dhangadhi, Nepal.",
+  "M_S_W_Mega2.jpeg":
+    "Manish Shah smiling while presenting a leadership lesson to students in Dhangadhi, Nepal.",
+  "M_S_W_Mega3.jpeg":
+    "Manish Shah pointing to a slide on the qualities of a leader during a school training in Dhangadhi, Nepal.",
+  "M_S_W_Mega4.jpeg":
+    "Manish Shah presenting the Child Helpline Nepal mobile app to students in Dhangadhi, Nepal.",
 };
 
 const galleryEntries = galleryPhotos.map(({ src, key }) => ({
